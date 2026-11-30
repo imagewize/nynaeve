@@ -142,6 +142,8 @@ npm run build
 
 Latest versions of Chrome, Firefox, Safari, and Edge
 
+Want an AI agent workflow for building block themes like this at your agency? [Imagewize sets it up at a fixed price](https://imagewize.com/claude-code-setup-wordpress-agencies/).
+
 ## License
 
 MIT
