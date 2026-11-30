@@ -59,14 +59,15 @@ function imagewize_newsletter_signup(WP_REST_Request $request): WP_REST_Response
     }
 
     // Limit confirmation emails: a forged signup makes Brevo email a stranger.
+    // Only the counters are read here; they are written below once we know the
+    // request will actually be sent, so a failed Brevo call or missing config
+    // does not lock the visitor out.
     $ip_key = 'nl_ip_'.md5($_SERVER['REMOTE_ADDR'] ?? 'unknown');
     $mail_key = 'nl_em_'.md5(strtolower($email));
     $ip_hits = (int) get_transient($ip_key);
     if ($ip_hits >= 5 || get_transient($mail_key)) {
         return $fail('Too many attempts. Please try again later.', 429);
     }
-    set_transient($ip_key, $ip_hits + 1, HOUR_IN_SECONDS);
-    set_transient($mail_key, 1, HOUR_IN_SECONDS);
 
     $api_key = imagewize_newsletter_setting('BREVO_API_KEY');
     $list_id = (int) imagewize_newsletter_setting('BREVO_LIST_ID');
@@ -78,6 +79,12 @@ function imagewize_newsletter_signup(WP_REST_Request $request): WP_REST_Response
 
         return $fail('The signup is not available right now. Please try again later.', 503);
     }
+
+    // Config is present, so this counts as a real attempt: increment the
+    // per-IP counter now. The per-email counter is only set once Brevo has
+    // accepted the signup (below), so a Brevo timeout or 5xx leaves the
+    // visitor free to retry.
+    set_transient($ip_key, $ip_hits + 1, HOUR_IN_SECONDS);
 
     $response = wp_remote_post('https://api.brevo.com/v3/contacts/doubleOptinConfirmation', [
         'timeout' => 10,
@@ -108,11 +115,15 @@ function imagewize_newsletter_signup(WP_REST_Request $request): WP_REST_Response
     // who is already subscribed. Match "already", not "exist": Brevo's
     // "An active DOI template does not exist" must stay an error.
     if ($code >= 200 && $code < 300) {
+        set_transient($mail_key, 1, HOUR_IN_SECONDS);
+
         return $done;
     }
 
     $body = (string) wp_remote_retrieve_body($response);
     if ($code === 400 && stripos($body, 'already') !== false) {
+        set_transient($mail_key, 1, HOUR_IN_SECONDS);
+
         return $done;
     }
 
