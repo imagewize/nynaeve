@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.8.3
+Stable tag: 4.8.4
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.8.4 - 11/30/26 =
+* FIX: Newsletter signup rate limits are now counted only after Brevo accepts the signup, so a Brevo timeout, 5xx or missing config (503) no longer locks the visitor out for an hour with 429.
 
 = 4.8.3 - 11/26/26 =
 * FIX: Feature Cards icons no longer turn into invalid Image blocks after save and reload.

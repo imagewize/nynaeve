@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.8.4] - 2026-11-30
+
+### Fixed
+
+- Newsletter signup endpoint (`app/newsletter.php`): the per-email (`nl_em_*`) and per-IP (`nl_ip_*`) rate-limit transients were written before the config check and the Brevo call, so a Brevo timeout, a 5xx or missing settings (503) still counted as an attempt and the retry hit the per-email transient and got `429 Too many attempts` for an hour. `nl_em_*` is now set only on a 2xx or the treated-as-success "already exists" 400; `nl_ip_*` is incremented only after the config check, so the 503 path is not counted. Brevo failure paths remain logged to `error.log` and leave the email free to retry. Fixes #177.
+
 ## [4.8.3] - 2026-11-26
 
 ### Fixed
