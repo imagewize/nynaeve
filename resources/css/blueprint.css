@@ -66,7 +66,10 @@ body.page-blueprint {
   h1, h2, h3 { font-family: var(--font-montserrat); font-weight: 800; }
   .bp-hero { padding-top: 5rem; }
   :is(p, li, td) { color: inherit; }
-  main a { color: var(--bp-line); }
+  /* Beats the theme's content-link rule (:is(.entry-content, ...) a:not(.wp-element-button)),
+     which would otherwise keep body links in the theme blue on the navy. */
+  main a:not(.wp-element-button) { color: var(--bp-line); }
+  main a:not(.wp-element-button):hover { color: var(--bp-line-hover); }
   :focus-visible { outline: 2px solid var(--bp-amber); outline-offset: 3px; }
 
   /* Hero text */
@@ -81,12 +84,8 @@ body.page-blueprint {
   .bp-then { color: var(--bp-ink-dim); }
   .bp-price-line strong { color: var(--wp--preset--color--base); }
 
-  /* Buttons: the mockup's square-ish 6px corners and bold Montserrat, not the theme pill */
-  .wp-block-button .wp-block-button__link {
-    padding: 14px 24px;
-    border-radius: 6px;
-    font: 700 1rem / 1 var(--font-montserrat);
-  }
+  /* The mockup's 44px button needs line-height 1; the global button style leaves it inherited */
+  .wp-block-button .wp-block-button__link { line-height: 1; }
 
   /* Cyan accent button; the theme's outline style stays an outline */
   .wp-block-button:not(.is-style-outline) .wp-block-button__link {

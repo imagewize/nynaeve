@@ -17,6 +17,24 @@
           }
         }
       },
+      "button": {
+        "border": {
+          "radius": "6px"
+        },
+        "spacing": {
+          "padding": {
+            "top": "0.875rem",
+            "right": "1.5rem",
+            "bottom": "0.875rem",
+            "left": "1.5rem"
+          }
+        },
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--montserrat)",
+          "fontSize": "1rem",
+          "fontWeight": "700"
+        }
+      },
       "heading": {
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--open-sans)"

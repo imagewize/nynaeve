@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.9.0
+Stable tag: 4.10.0
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,10 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.10.0 - 12/01/26 =
+* FEATURE: Buttons are now defined once in theme.json: 6px corners, Montserrat 700, 14px by 24px padding. WordPress core's pill default no longer applies, so every core Button on the site changes shape.
+* FIXED: Body links on the Blueprint template were the theme blue instead of the cyan accent, because the theme's content-link rule outranked the Blueprint rule. Links and their hover now use the accent colour.
 
 = 4.9.0 - 12/01/26 =
 * FEATURE: Blueprint page template: a dark blueprint look for landing pages with a slim header (logo, three anchors, one button) and a slim footer. It is scoped to the template, so every other page looks the same.

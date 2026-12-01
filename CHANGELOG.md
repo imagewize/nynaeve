@@ -4,6 +4,25 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.10.0] - 2026-12-01
+
+### Added
+
+- **Button element styles in `theme.json`** (`styles.elements.button`): border radius `6px`, padding `0.875rem 1.5rem`, Montserrat (`font-family--montserrat`) 1rem, weight 700. No line height: setting it globally shortened buttons whose patterns set their own padding. Until now Nynaeve defined no button shape, so core buttons fell back to WordPress's fully rounded pill. Matches the Blueprint mockup. Fixes #181.
+
+### Changed
+
+- Every core Button on the site changes from a pill to 6px corners (colours and the outline variant are unchanged). `resources/css/blueprint.css` no longer carries its own button shape; it keeps the colour overrides, line-height 1 for the 44px mockup button and the full-width package buttons.
+
+### Technical
+
+- `update-compare` on `imagewize.test`, 4.9.0 vs this branch, 11 pages at desktop and mobile (22 shots): contact 0%, about desktop 0.01%, home desktop 0.38%, services desktop 0.42%, cases desktop 0.03%. Mobile moves where plain core buttons changed font: `cases` hero buttons wrap to three rows (page 70px taller), `about`, `home`, `services` shift by 8 to 90px. Buttons with their own pattern radius, colour and padding are unchanged. A first run with `lineHeight: 1` in `theme.json` shortened every pattern button, so line height stays inherited and is set only on the Blueprint template.
+
+### Fixed
+
+- Blueprint links (`resources/css/blueprint.css`): `body.page-blueprint main a` (specificity 0,1,2) lost to the theme's `:is(.e-content, .entry-content, ...) a:not(.wp-element-button)` (0,2,1), so body links, the form's privacy link and card links stayed `--color-primary` (#017cb6) on the navy. The rule is now `main a:not(.wp-element-button)` with a hover colour.
+
+
 ## [4.9.0] - 2026-12-01
 
 ### Added
