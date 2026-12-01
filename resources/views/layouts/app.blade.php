@@ -7,6 +7,9 @@
     @php(wp_head())
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @if (\App\is_blueprint_template())
+      @vite(['resources/css/blueprint.css'])
+    @endif
   </head>
 
   <body @php(body_class())>

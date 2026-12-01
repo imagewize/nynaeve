@@ -1,0 +1,179 @@
+/**
+ * Blueprint page styles
+ *
+ * Loaded only by the Blueprint page template (see layouts/app.blade.php).
+ * Everything is scoped under body.page-blueprint so no other page changes.
+ * Source of truth for the look: the blueprint mockup in seo-strategy.
+ *
+ * Contrast on --bp (#0a2540): ink 12.8, ink-dim 7.1, line 8.8, amber 8.8,
+ * green 10.7. --line-dim (2.3) is for borders only, never for text.
+ */
+
+@font-face {
+  font-display: swap;
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url('@fonts/jetbrains-mono-latin-400.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  src: url('@fonts/jetbrains-mono-latin-600.woff2') format('woff2');
+}
+
+body.page-blueprint {
+  --bp: #0a2540;
+  --bp-2: #0e3358;
+  --line: #5fd0ff;
+  --line-dim: #2a5f86;
+  --ink: #d8ecfb;
+  --ink-dim: #8fb4d0;
+  --amber: #ffb454;
+  --green: #5ef0a6;
+  --bp-mono: "JetBrains Mono", Menlo, monospace;
+
+  background-color: var(--bp);
+  background-image:
+    linear-gradient(rgba(95, 208, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(95, 208, 255, .07) 1px, transparent 1px),
+    linear-gradient(rgba(95, 208, 255, .14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(95, 208, 255, .14) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+html:has(body.page-blueprint) {
+  scroll-behavior: smooth;
+}
+
+body.page-blueprint a {
+  color: var(--line);
+}
+
+body.page-blueprint :focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+body.page-blueprint code {
+  font-family: var(--bp-mono);
+  font-size: .88em;
+}
+
+/* Shared wrapper and logo */
+body.page-blueprint .bp-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+body.page-blueprint .bp-logo {
+  font: 800 1.2rem Montserrat, system-ui, sans-serif;
+  color: #fff;
+  text-decoration: none;
+}
+body.page-blueprint .bp-logo span {
+  color: var(--line);
+}
+
+/* Buttons */
+body.page-blueprint .bp-btn {
+  display: inline-block;
+  padding: 14px 24px;
+  border-radius: 6px;
+  font: 700 1rem/1 Montserrat, sans-serif;
+  text-decoration: none;
+  transition: transform .15s, background .15s;
+}
+body.page-blueprint .bp-btn-primary {
+  background: var(--line);
+  color: #04233c;
+}
+body.page-blueprint .bp-btn-primary:hover {
+  background: #8fe0ff;
+  transform: translateY(-1px);
+}
+body.page-blueprint .bp-btn-ghost {
+  border: 2px solid var(--line-dim);
+  color: var(--ink);
+}
+body.page-blueprint .bp-btn-ghost:hover {
+  border-color: var(--line);
+}
+body.page-blueprint .bp-btn-sm {
+  padding: 10px 16px;
+  margin-left: 20px;
+}
+
+/* Header */
+body.page-blueprint .bp-header {
+  border-bottom: 1px solid var(--line-dim);
+}
+body.page-blueprint .bp-header .bp-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+body.page-blueprint .bp-nav-link {
+  margin-left: 20px;
+  padding: 12px 0;
+  display: inline-block;
+  color: var(--ink-dim);
+  text-decoration: none;
+  font-size: .95rem;
+}
+body.page-blueprint .bp-nav-link:hover {
+  color: var(--line);
+}
+@media (max-width: 640px) {
+  body.page-blueprint .bp-nav-link {
+    display: none;
+  }
+}
+
+/* Footer */
+body.page-blueprint .bp-footer {
+  border-top: 1px solid var(--line-dim);
+  padding: 28px 0;
+  font-size: .85rem;
+  color: var(--ink-dim);
+}
+body.page-blueprint .bp-footer .bp-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+  justify-content: space-between;
+}
+body.page-blueprint .bp-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+body.page-blueprint .bp-footer nav a {
+  color: var(--ink-dim);
+  text-decoration: none;
+  padding: 8px 0;
+}
+body.page-blueprint .bp-footer nav a:hover {
+  color: var(--line);
+}
+body.page-blueprint .bp-copy {
+  font: 400 .78rem var(--bp-mono);
+  color: var(--ink-dim);
+}
+
+/* Reduced motion: no smooth scroll or hover lift */
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.page-blueprint) {
+    scroll-behavior: auto;
+  }
+  body.page-blueprint .bp-btn {
+    transition: none;
+  }
+}
