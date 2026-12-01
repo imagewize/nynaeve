@@ -1,4 +1,4 @@
-<header class="banner border-b border-(--bp-line-dim)">
+<header class="banner border-b border-(--bp-line-dim) bg-(--bp)!">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
     <a class="font-montserrat text-xl font-extrabold text-white no-underline" href="{{ home_url('/') }}">image<span class="text-(--bp-line)">wize</span></a>
     <nav class="flex items-center gap-5" aria-label="{{ __('Page sections') }}">

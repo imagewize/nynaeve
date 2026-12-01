@@ -63,7 +63,8 @@ body.page-blueprint {
   color: var(--bp-ink);
 
   :where(h1, h2, h3, h4) { color: var(--wp--preset--color--base); }
-  a { color: var(--bp-line); }
+  :is(p, li, td) { color: inherit; }
+  main a { color: var(--bp-line); }
   :focus-visible { outline: 2px solid var(--bp-amber); outline-offset: 3px; }
 
   /* Hero text */
@@ -162,7 +163,8 @@ body.page-blueprint {
   /* Contact Form 7 */
   .bp-form .wpcf7-form { display: grid; gap: 1rem; }
   .bp-form .wpcf7-form p { margin: 0; }
-  .bp-form .bp-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+  .bp-form .bp-row > p { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+  .bp-form .bp-row br { display: none; }
   .bp-form label {
     display: block;
     font: 600 var(--wp--preset--font-size--xs) / 1.3 var(--bp-mono);
