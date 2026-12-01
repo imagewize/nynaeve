@@ -1,12 +1,24 @@
 /**
  * Blueprint page styles
  *
- * Loaded only by the Blueprint page template (see layouts/app.blade.php).
- * Everything is scoped under body.page-blueprint so no other page changes.
- * Source of truth for the look: the blueprint mockup in seo-strategy.
+ * Loaded only by the Blueprint page template (see layouts/app.blade.php) and
+ * scoped under body.page-blueprint, so no other page changes. Header and
+ * footer use Tailwind utilities in their Blade views; this file holds the
+ * page layer: tokens, paper background and styling hooks for core blocks.
  *
- * Contrast on --bp (#0a2540): ink 12.8, ink-dim 7.1, line 8.8, amber 8.8,
- * green 10.7. --line-dim (2.3) is for borders only, never for text.
+ * Reused theme tokens: base (white text), main (text on the cyan accent).
+ * Own tokens below exist only because the navy palette is not in theme.json.
+ * Contrast on --bp: ink 12.8, ink-dim 7.1, line 8.8, amber 8.8, green 10.7.
+ * --bp-line-dim (2.3) is for borders only, never text.
+ *
+ * Class contract for the page (core blocks plus a class):
+ *   .bp-eyebrow, .bp-lead, .bp-price-line   text in the hero
+ *   .bp-titleblock                          core/table spec block
+ *   .bp-card, .bp-ref                       card column, corner letter
+ *   .bp-pkg(--featured), .bp-price, .bp-then  package card (inside pricing-tiers)
+ *   .bp-num, .bp-teacher                    proof numbers, callout
+ *   .bp-faq                                 group of core/details
+ *   .bp-form                                group holding the CF7 shortcode
  */
 
 @font-face {
@@ -24,374 +36,178 @@
   src: url('@fonts/jetbrains-mono-latin-600.woff2') format('woff2');
 }
 
-body.page-blueprint {
-  --bp: #0a2540;
-  --bp-2: #0e3358;
-  --line: #5fd0ff;
-  --line-dim: #2a5f86;
-  --ink: #d8ecfb;
-  --ink-dim: #8fb4d0;
-  --amber: #ffb454;
-  --green: #5ef0a6;
-  --bp-mono: "JetBrains Mono", Menlo, monospace;
-
-  background-color: var(--bp);
-  background-image:
-    linear-gradient(rgba(95, 208, 255, .07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(95, 208, 255, .07) 1px, transparent 1px),
-    linear-gradient(rgba(95, 208, 255, .14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(95, 208, 255, .14) 1px, transparent 1px);
-  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
-  color: var(--ink);
-  overflow-x: hidden;
-}
-
 html:has(body.page-blueprint) {
   scroll-behavior: smooth;
 }
 
-body.page-blueprint a {
-  color: var(--line);
-}
+body.page-blueprint {
+  --bp: #0a2540;
+  --bp-line: #5fd0ff;
+  --bp-line-hover: #8fe0ff;
+  --bp-line-dim: #2a5f86;
+  --bp-ink: #d8ecfb;
+  --bp-ink-dim: #8fb4d0;
+  --bp-amber: #ffb454;
+  --bp-panel: rgb(6 28 50 / .6);
+  --bp-grid-fine: rgb(95 208 255 / .07);
+  --bp-grid-coarse: rgb(95 208 255 / .14);
+  --bp-mono: 'JetBrains Mono', var(--font-menlo);
 
-body.page-blueprint :focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 3px;
-}
+  background-color: var(--bp);
+  background-image:
+    linear-gradient(var(--bp-grid-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-fine) 1px, transparent 1px),
+    linear-gradient(var(--bp-grid-coarse) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-coarse) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  color: var(--bp-ink);
 
-body.page-blueprint code {
-  font-family: var(--bp-mono);
-  font-size: .88em;
-}
+  :where(h1, h2, h3, h4) { color: var(--wp--preset--color--base); }
+  a { color: var(--bp-line); }
+  :focus-visible { outline: 2px solid var(--bp-amber); outline-offset: 3px; }
 
-/* Shared wrapper and logo */
-body.page-blueprint .bp-wrap {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
-body.page-blueprint .bp-logo {
-  font: 800 1.2rem Montserrat, system-ui, sans-serif;
-  color: #fff;
-  text-decoration: none;
-}
-body.page-blueprint .bp-logo span {
-  color: var(--line);
-}
-
-/* Buttons */
-body.page-blueprint .bp-btn {
-  display: inline-block;
-  padding: 14px 24px;
-  border-radius: 6px;
-  font: 700 1rem/1 Montserrat, sans-serif;
-  text-decoration: none;
-  transition: transform .15s, background .15s;
-}
-body.page-blueprint .bp-btn-primary {
-  background: var(--line);
-  color: #04233c;
-}
-body.page-blueprint .bp-btn-primary:hover {
-  background: #8fe0ff;
-  transform: translateY(-1px);
-}
-body.page-blueprint .bp-btn-ghost {
-  border: 2px solid var(--line-dim);
-  color: var(--ink);
-}
-body.page-blueprint .bp-btn-ghost:hover {
-  border-color: var(--line);
-}
-body.page-blueprint .bp-btn-sm {
-  padding: 10px 16px;
-  margin-left: 20px;
-}
-
-/* Header */
-body.page-blueprint .bp-header {
-  border-bottom: 1px solid var(--line-dim);
-}
-body.page-blueprint .bp-header .bp-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 64px;
-}
-body.page-blueprint .bp-nav-link {
-  margin-left: 20px;
-  padding: 12px 0;
-  display: inline-block;
-  color: var(--ink-dim);
-  text-decoration: none;
-  font-size: .95rem;
-}
-body.page-blueprint .bp-nav-link:hover {
-  color: var(--line);
-}
-@media (max-width: 640px) {
-  body.page-blueprint .bp-nav-link {
-    display: none;
+  /* Hero text */
+  .bp-eyebrow {
+    font: 600 var(--wp--preset--font-size--sm) / 1 var(--bp-mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--bp-line);
   }
-}
+  .bp-lead,
+  .bp-price-line,
+  .bp-then { color: var(--bp-ink-dim); }
+  .bp-price-line strong { color: var(--wp--preset--color--base); }
 
-/* Footer */
-body.page-blueprint .bp-footer {
-  border-top: 1px solid var(--line-dim);
-  padding: 28px 0;
-  font-size: .85rem;
-  color: var(--ink-dim);
-}
-body.page-blueprint .bp-footer .bp-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-  align-items: center;
-  justify-content: space-between;
-}
-body.page-blueprint .bp-footer nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-}
-body.page-blueprint .bp-footer nav a {
-  color: var(--ink-dim);
-  text-decoration: none;
-  padding: 8px 0;
-}
-body.page-blueprint .bp-footer nav a:hover {
-  color: var(--line);
-}
-body.page-blueprint .bp-copy {
-  font: 400 .78rem var(--bp-mono);
-  color: var(--ink-dim);
-}
+  /* Cyan accent button; the theme's outline style stays an outline */
+  .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+    background: var(--bp-line);
+    border-color: var(--bp-line);
+    color: var(--wp--preset--color--main);
+  }
+  .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+    background: var(--bp-line-hover);
+    border-color: var(--bp-line-hover);
+  }
+  .wp-block-button.is-style-outline .wp-block-button__link {
+    background: transparent;
+    border-color: var(--bp-line-dim);
+    color: var(--bp-ink);
+  }
+  .wp-block-button.is-style-outline .wp-block-button__link:hover { border-color: var(--bp-line); }
 
-/* -----------------------------------------------------------------------------
- * Sections: core blocks plus bp-* class hooks (the class contract for the page)
- *
- *  .bp-section            core/group around each section (padding)
- *  .bp-hero               core/group: .bp-eyebrow, h1, .bp-lead, .bp-ctas (core/buttons),
- *                         .bp-price-line, .bp-titleblock (core/table)
- *  .bp-cards / .bp-card   core/columns / core/column; .bp-ref = corner letter paragraph
- *  .bp-pkgs / .bp-pkg     core/columns / core/column; .bp-pkg--featured, .bp-price, .bp-then
- *  .bp-proof / .bp-num    core/columns of cards; big number paragraph
- *  .bp-teacher            core/group callout
- *  .bp-faq                core/group of core/details
- *  .bp-form               core/group holding the Contact Form 7 shortcode
- * -------------------------------------------------------------------------- */
+  /* Spec table */
+  .bp-titleblock table { width: auto; border-collapse: collapse; font: 400 var(--wp--preset--font-size--xs) / 1.4 var(--bp-mono); color: var(--bp-ink-dim); }
+  .bp-titleblock td { border: 1px solid var(--bp-line-dim); padding: .4rem .75rem; }
 
-body.page-blueprint .bp-section {
-  padding: 64px 16px;
-}
-body.page-blueprint .bp-section > *,
-body.page-blueprint .bp-hero > * {
-  max-width: 1180px;
-  margin-left: auto;
-  margin-right: auto;
-}
+  /* Cards, packages, proof */
+  .bp-card,
+  .bp-pkg {
+    position: relative;
+    border: 1px solid var(--bp-line-dim);
+    border-radius: .5rem;
+    background: var(--bp-panel);
+  }
+  .bp-card p { color: var(--bp-ink-dim); }
+  .bp-ref {
+    position: absolute;
+    top: .6rem;
+    right: .9rem;
+    margin: 0;
+    font: 400 var(--wp--preset--font-size--xs) var(--bp-mono);
+    color: var(--bp-ink-dim);
+  }
+  .bp-num { color: var(--bp-line); }
+  .bp-pkg--featured {
+    border: 2px solid var(--bp-line);
+    box-shadow: 0 0 40px -12px var(--bp-line);
+  }
+  .bp-pkg--featured::before {
+    content: 'Most useful';
+    position: absolute;
+    top: -.75rem;
+    left: 1.4rem;
+    padding: .25rem .65rem;
+    border-radius: 999px;
+    background: var(--bp-line);
+    color: var(--wp--preset--color--main);
+    font: 700 var(--wp--preset--font-size--xs) var(--font-montserrat);
+  }
+  .bp-price { color: var(--wp--preset--color--base); }
+  .bp-teacher {
+    border-left: 4px solid var(--bp-line);
+    border-radius: 0 .5rem .5rem 0;
+    background: rgb(95 208 255 / .08);
+  }
 
-body.page-blueprint h1,
-body.page-blueprint h2,
-body.page-blueprint h3 {
-  font-family: Montserrat, system-ui, sans-serif;
-  color: #fff;
-  line-height: 1.2;
-}
-body.page-blueprint h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; letter-spacing: -.02em; }
-body.page-blueprint h2 { font-size: clamp(1.5rem, 3.4vw, 2.25rem); font-weight: 700; }
-body.page-blueprint h3 { font-size: 1.1rem; font-weight: 700; }
-body.page-blueprint .bp-muted,
-body.page-blueprint .bp-lead,
-body.page-blueprint .bp-price-line,
-body.page-blueprint .bp-then {
-  color: var(--ink-dim);
-}
-body.page-blueprint .bp-lead { font-size: 1.2rem; max-width: 40em; }
-body.page-blueprint .bp-price-line strong { color: #fff; }
+  /* FAQ: core/details */
+  .bp-faq details { border-bottom: 1px solid var(--bp-line-dim); padding-block: .75rem; }
+  .bp-faq summary {
+    position: relative;
+    min-height: 44px;
+    padding-block: .9rem;
+    padding-right: 1.75rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    color: var(--wp--preset--color--base);
+  }
+  .bp-faq summary::-webkit-details-marker { display: none; }
+  .bp-faq summary::after { content: '+'; position: absolute; right: 0; top: .6rem; font-size: var(--wp--preset--font-size--2xl); color: var(--bp-line); }
+  .bp-faq details[open] summary::after { content: '\2013'; }
+  .bp-faq details p { color: var(--bp-ink-dim); }
 
-body.page-blueprint .bp-eyebrow {
-  font: 600 .78rem/1 var(--bp-mono);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--line);
-  margin-bottom: 14px;
+  /* Contact Form 7 */
+  .bp-form .wpcf7-form { display: grid; gap: 1rem; }
+  .bp-form .wpcf7-form p { margin: 0; }
+  .bp-form label {
+    display: block;
+    font: 600 var(--wp--preset--font-size--xs) / 1.3 var(--bp-mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--bp-ink-dim);
+  }
+  .bp-form :is(input[type='text'], input[type='email'], input[type='url'], select, textarea) {
+    display: block;
+    width: 100%;
+    margin-top: .4rem;
+    padding: .75rem .9rem;
+    border: 1px solid var(--bp-line-dim);
+    border-radius: .4rem;
+    background: var(--bp-panel);
+    color: var(--bp-ink);
+    font: 400 var(--wp--preset--font-size--base) var(--font-open-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .bp-form :is(input, select, textarea):focus { border-color: var(--bp-line); }
+  .bp-form .wpcf7-acceptance label {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    font: 400 var(--wp--preset--font-size--sm) / 1.5 var(--font-open-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .bp-form input[type='checkbox'] { margin-top: .25rem; accent-color: var(--bp-line); }
+  .bp-form .wpcf7-submit {
+    justify-self: start;
+    cursor: pointer;
+    border: 0;
+    border-radius: .4rem;
+    padding: .9rem 1.5rem;
+    background: var(--bp-line);
+    color: var(--wp--preset--color--main);
+    font: 700 var(--wp--preset--font-size--base) / 1 var(--font-montserrat);
+  }
+  .bp-form .wpcf7-submit:hover { background: var(--bp-line-hover); }
+  .bp-form .wpcf7-response-output { margin: 0; border-color: var(--bp-line-dim); color: var(--bp-ink); }
+  .bp-form .wpcf7-not-valid-tip { color: var(--bp-amber); }
 }
-
-body.page-blueprint .bp-hero { padding: 64px 16px 24px; }
-body.page-blueprint .bp-ctas { gap: 12px; margin: 26px auto 16px; }
-body.page-blueprint .bp-ctas .wp-block-button__link {
-  padding: 14px 24px;
-  border-radius: 6px;
-  font: 700 1rem/1 Montserrat, sans-serif;
-  background: var(--line);
-  color: #04233c;
-  border: 2px solid var(--line);
-}
-body.page-blueprint .bp-ctas .wp-block-button__link:hover { background: #8fe0ff; border-color: #8fe0ff; }
-body.page-blueprint .bp-ctas .is-style-outline .wp-block-button__link {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--line-dim);
-}
-body.page-blueprint .bp-ctas .is-style-outline .wp-block-button__link:hover { border-color: var(--line); }
-
-/* Title block (spec table) */
-body.page-blueprint .bp-titleblock { margin-top: 18px; width: auto; display: inline-block; }
-body.page-blueprint .bp-titleblock table { border-collapse: collapse; font: 400 .72rem/1.4 var(--bp-mono); color: var(--ink-dim); }
-body.page-blueprint .bp-titleblock td { border: 1px solid var(--line-dim); padding: 6px 12px; }
-
-/* Cards (Why setup matters, data choice, skills, proof) */
-body.page-blueprint .bp-cards,
-body.page-blueprint .bp-proof { gap: 16px; }
-body.page-blueprint .bp-card {
-  border: 1px solid var(--line-dim);
-  background: rgba(6, 28, 50, .55);
-  border-radius: 8px;
-  padding: 22px;
-  position: relative;
-}
-body.page-blueprint .bp-card p { color: var(--ink-dim); }
-body.page-blueprint .bp-ref {
-  position: absolute;
-  top: 10px;
-  right: 14px;
-  margin: 0;
-  font: 400 .72rem var(--bp-mono);
-  color: var(--ink-dim);
-}
-body.page-blueprint .bp-num {
-  font: 800 2rem Montserrat, sans-serif;
-  color: var(--line) !important;
-  line-height: 1;
-  margin-bottom: 8px;
-}
-body.page-blueprint .bp-teacher {
-  margin-top: 24px;
-  padding: 22px;
-  border-left: 4px solid var(--line);
-  background: rgba(95, 208, 255, .08);
-  border-radius: 0 8px 8px 0;
-}
-
-/* Packages */
-body.page-blueprint .bp-pkgs { gap: 18px; align-items: stretch; }
-body.page-blueprint .bp-pkg {
-  border: 1px solid var(--line-dim);
-  border-radius: 8px;
-  padding: 26px;
-  background: rgba(6, 28, 50, .7);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-body.page-blueprint .bp-pkg--featured {
-  border: 2px solid var(--line);
-  box-shadow: 0 0 40px -12px rgba(95, 208, 255, .5);
-}
-body.page-blueprint .bp-pkg--featured::before {
-  content: "Most useful";
-  position: absolute;
-  top: -12px;
-  left: 22px;
-  background: var(--line);
-  color: #04233c;
-  font: 700 .75rem Montserrat, sans-serif;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-body.page-blueprint .bp-price { font: 800 2.2rem Montserrat, sans-serif; color: #fff; margin: 6px 0 0; }
-body.page-blueprint .bp-then { font-size: .88rem; margin-bottom: 16px; }
-body.page-blueprint .bp-pkg ul { padding-left: 1.1em; margin: 0 0 20px; flex: 1; }
-body.page-blueprint .bp-pkg li { margin-bottom: 6px; }
-body.page-blueprint .bp-pkg .wp-block-buttons { margin-top: auto; }
-body.page-blueprint .bp-pkg .wp-block-button__link { width: 100%; text-align: center; }
-
-/* FAQ: core/details */
-body.page-blueprint .bp-faq details {
-  border-bottom: 1px solid var(--line-dim);
-  padding: 12px 0;
-}
-body.page-blueprint .bp-faq summary {
-  cursor: pointer;
-  font: 700 1.05rem Montserrat, sans-serif;
-  color: #fff;
-  list-style: none;
-  position: relative;
-  padding: 14px 28px 14px 0;
-  min-height: 44px;
-}
-body.page-blueprint .bp-faq summary::-webkit-details-marker { display: none; }
-body.page-blueprint .bp-faq summary::after { content: "+"; position: absolute; right: 0; top: 10px; font-size: 1.4rem; color: var(--line); }
-body.page-blueprint .bp-faq details[open] summary::after { content: "\2013"; }
-body.page-blueprint .bp-faq details p { margin: 10px 0 0; color: var(--ink-dim); }
-
-/* Contact Form 7 inside .bp-form */
-body.page-blueprint .bp-form { border-top: 1px solid var(--line-dim); }
-body.page-blueprint .bp-form .wpcf7-form { display: grid; gap: 16px; text-align: left; margin-top: 26px; }
-body.page-blueprint .bp-form .wpcf7-form p { margin: 0; }
-body.page-blueprint .bp-form label {
-  display: block;
-  font: 600 .78rem/1.3 var(--bp-mono);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-}
-body.page-blueprint .bp-form input[type=text],
-body.page-blueprint .bp-form input[type=email],
-body.page-blueprint .bp-form input[type=url],
-body.page-blueprint .bp-form select,
-body.page-blueprint .bp-form textarea {
-  display: block;
-  width: 100%;
-  margin-top: 6px;
-  padding: 12px 14px;
-  border: 1px solid var(--line-dim);
-  border-radius: 6px;
-  background: rgba(6, 28, 50, .7);
-  color: var(--ink);
-  font: 400 1rem "Open Sans", sans-serif;
-  text-transform: none;
-  letter-spacing: 0;
-}
-body.page-blueprint .bp-form input:focus,
-body.page-blueprint .bp-form select:focus,
-body.page-blueprint .bp-form textarea:focus { border-color: var(--line); outline: 2px solid var(--amber); outline-offset: 2px; }
-body.page-blueprint .bp-form .wpcf7-acceptance label {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  font: 400 .88rem/1.5 "Open Sans", sans-serif;
-  text-transform: none;
-  letter-spacing: 0;
-}
-body.page-blueprint .bp-form input[type=checkbox] { margin-top: 4px; accent-color: var(--line); }
-body.page-blueprint .bp-form .wpcf7-submit {
-  justify-self: start;
-  border: 0;
-  cursor: pointer;
-  padding: 14px 24px;
-  border-radius: 6px;
-  background: var(--line);
-  color: #04233c;
-  font: 700 1rem/1 Montserrat, sans-serif;
-}
-body.page-blueprint .bp-form .wpcf7-submit:hover { background: #8fe0ff; }
-body.page-blueprint .bp-form .wpcf7-response-output { color: var(--ink); border-color: var(--line-dim); margin: 0; }
-body.page-blueprint .bp-form .wpcf7-not-valid-tip { color: var(--amber); }
 
 @media (max-width: 781px) {
-  body.page-blueprint .bp-section { padding: 44px 16px; }
   body.page-blueprint .bp-form .wpcf7-submit { justify-self: stretch; }
 }
 
-/* Reduced motion: no smooth scroll or hover lift */
 @media (prefers-reduced-motion: reduce) {
-  html:has(body.page-blueprint) {
-    scroll-behavior: auto;
-  }
-  body.page-blueprint .bp-btn {
-    transition: none;
-  }
+  html:has(body.page-blueprint) { scroll-behavior: auto; }
 }

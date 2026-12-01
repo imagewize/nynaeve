@@ -1,13 +1,12 @@
-<footer class="content-info bp-footer">
-  <div class="bp-wrap">
-    <a class="bp-logo" href="{{ home_url('/') }}">image<span>wize</span></a>
-    <nav aria-label="{{ __('Footer') }}">
-      <a href="{{ home_url('/') }}">{{ __('More about Imagewize') }}</a>
-      <a href="{{ home_url('/contact/') }}">{{ __('Contact') }}</a>
-      <a href="{{ home_url('/privacy-policy/') }}">{{ __('Privacy') }}</a>
-      <a href="{{ home_url('/terms-and-conditions/') }}">{{ __('Terms') }}</a>
+<footer class="content-info border-t border-(--bp-line-dim) py-7 text-sm text-(--bp-ink-dim)">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-7 gap-y-3 px-4">
+    <a class="font-montserrat text-xl font-extrabold text-white no-underline" href="{{ home_url('/') }}">image<span class="text-(--bp-line)">wize</span></a>
+    <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="{{ __('Footer') }}">
+      @foreach ([['/', 'More about Imagewize'], ['/contact/', 'Contact'], ['/privacy-policy/', 'Privacy'], ['/terms-and-conditions/', 'Terms']] as [$path, $label])
+        <a class="py-2 text-(--bp-ink-dim) no-underline hover:text-(--bp-line)" href="{{ home_url($path) }}">{{ __($label) }}</a>
+      @endforeach
     </nav>
-    <span class="bp-copy">&copy; {{ date('Y') }} Imagewize</span>
+    <span class="font-menlo text-xs">&copy; {{ date('Y') }} Imagewize</span>
   </div>
 </footer>
 
