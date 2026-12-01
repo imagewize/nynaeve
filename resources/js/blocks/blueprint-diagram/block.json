@@ -1,0 +1,65 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "imagewize/blueprint-diagram",
+    "version": "1.0.0",
+    "title": "Blueprint Diagram",
+    "category": "nynaeve/content",
+    "icon": "networking",
+    "description": "Chip-die style diagram: four inputs feed a core, outputs pass a check and a human gate. Server-rendered SVG with a list version for phones.",
+    "keywords": ["diagram", "blueprint", "flow", "pipeline"],
+    "example": {},
+    "textdomain": "nynaeve",
+    "editorStyle": "file:./editor.css",
+    "style": "file:./style.css",
+    "render": "file:./render.php",
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"],
+        "anchor": true,
+        "spacing": { "margin": true, "padding": true }
+    },
+    "attributes": {
+        "title": { "type": "string", "default": "Blueprint of the agent setup" },
+        "description": { "type": "string", "default": "Four inputs (your repo, model choice, house rules, WordPress skills) feed the agent core. Its output passes a screenshot comparison and a human approval gate before staging and production." },
+        "labelInputs": { "type": "string", "default": "INPUTS · WHAT YOU GIVE ME" },
+        "labelCore": { "type": "string", "default": "AGENT CORE" },
+        "labelOutputs": { "type": "string", "default": "OUTPUTS · WHAT SHIPS" },
+        "coreTitle": { "type": "string", "default": "AGENT CORE" },
+        "coreSub": { "type": "string", "default": "Claude Code · Vibe · local" },
+        "coreStages": { "type": "array", "items": { "type": "string" }, "default": ["PLAN", "EDIT", "TEST", "VERIFY"] },
+        "coreNote": { "type": "string", "default": "runs on staging only" },
+        "coreMobile": { "type": "string", "default": "plan, edit, test, verify, on staging only." },
+        "inputs": {
+            "type": "array",
+            "default": [
+                { "title": "Your repo", "sub": "theme · plugins · Woo", "tag": "STEP 1", "mobile": "theme, plugins, WooCommerce. Step 1." },
+                { "title": "Model choice", "sub": "local · EU · US", "tag": "STEP 2", "mobile": "local, EU or US provider. Step 2." },
+                { "title": "House rules", "sub": "AGENTS.md · never-touch", "tag": "STEP 3", "mobile": "AGENTS.md, what it must never touch. Step 3." },
+                { "title": "WP skills", "sub": "blocks · patterns · SEO", "tag": "STEP 4", "mobile": "blocks, patterns, update rounds, SEO. Step 4." }
+            ]
+        },
+        "outputs": {
+            "type": "array",
+            "default": [
+                { "title": "Staging", "sub": "changes land here first", "tag": "", "mobile": "", "gate": false },
+                { "title": "Screenshot diff", "sub": "before/after · 0.5% limit", "tag": "STEP 5", "mobile": "before and after, 0.5% limit. Step 5.", "gate": false },
+                { "title": "Human gate", "sub": "Deploy? [y/N]", "tag": "", "mobile": "Deploy? [y/N]. Nothing ships without a yes.", "gate": true },
+                { "title": "Production", "sub": "only after a person says y", "tag": "", "mobile": "after a person on your team says y.", "gate": false }
+            ]
+        },
+        "training": { "type": "string", "default": "STEP 6 · LIVE TRAINING ON GOOGLE MEET · YOUR TEAM RUNS THE CORE ON YOUR OWN REPO" },
+        "trainingMobileTitle": { "type": "string", "default": "Live training" },
+        "trainingMobile": { "type": "string", "default": "Google Meet, your own repo. Step 6." },
+        "mobileLabel": { "type": "string", "default": "The same flow as a list" },
+        "legend": {
+            "type": "array",
+            "default": [
+                { "kind": "in", "text": "request going in" },
+                { "kind": "out", "text": "verified result going out" },
+                { "kind": "setup", "text": "setup step" },
+                { "kind": "train", "text": "training" }
+            ]
+        }
+    }
+}
