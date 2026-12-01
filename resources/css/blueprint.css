@@ -63,6 +63,8 @@ body.page-blueprint {
   color: var(--bp-ink);
 
   :where(h1, h2, h3, h4) { color: var(--wp--preset--color--base); }
+  h1, h2, h3 { font-family: var(--font-montserrat); font-weight: 800; }
+  .bp-hero { padding-top: 5rem; }
   :is(p, li, td) { color: inherit; }
   main a { color: var(--bp-line); }
   :focus-visible { outline: 2px solid var(--bp-amber); outline-offset: 3px; }
@@ -78,6 +80,13 @@ body.page-blueprint {
   .bp-price-line,
   .bp-then { color: var(--bp-ink-dim); }
   .bp-price-line strong { color: var(--wp--preset--color--base); }
+
+  /* Buttons: the mockup's square-ish 6px corners and bold Montserrat, not the theme pill */
+  .wp-block-button .wp-block-button__link {
+    padding: 14px 24px;
+    border-radius: 6px;
+    font: 700 1rem / 1 var(--font-montserrat);
+  }
 
   /* Cyan accent button; the theme's outline style stays an outline */
   .wp-block-button:not(.is-style-outline) .wp-block-button__link {
@@ -99,6 +108,11 @@ body.page-blueprint {
   /* Spec table */
   .bp-titleblock table { width: auto; border-collapse: collapse; font: 400 var(--wp--preset--font-size--xs) / 1.4 var(--bp-mono); color: var(--bp-ink-dim); }
   .bp-titleblock td { border: 1px solid var(--bp-line-dim); padding: .4rem .75rem; }
+
+  /* The pricing-tiers wrapper saves with has-base-background-color (its default),
+     which core applies with !important. That is the only !important in this file:
+     it has to beat the preset's own to keep the navy page showing through. */
+  .wp-block-imagewize-pricing-tiers.has-base-background-color { background-color: transparent !important; }
 
   /* Cards, packages, proof */
   .bp-card,
