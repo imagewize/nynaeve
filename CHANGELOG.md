@@ -11,12 +11,18 @@ All notable changes to the Nynaeve theme will be documented in this file.
 - **Blueprint page template** (`resources/views/template-blueprint.blade.php`, `Template Name: Blueprint`). `app/filters.php` gains `is_blueprint_template()` and a `body_class` filter that adds `page-blueprint`. `resources/views/layouts/app.blade.php` includes `sections/header-blueprint.blade.php` and `sections/footer-blueprint.blade.php` only for that template and loads `blueprint.css` only there; every other page keeps the standard header and footer.
 - **Blueprint header and footer** (`resources/views/sections/header-blueprint.blade.php`, `footer-blueprint.blade.php`): slim header with logo, three anchor links and one CTA; slim footer with logo, four links, copyright and the back-to-top button. Tailwind utilities only.
 - **`resources/css/blueprint.css`**: a separate Vite entry (`vite.config.js`), nested under `body.page-blueprint`. Own tokens for the navy palette (not in `theme.json`), theme tokens (`base`, `main`, font sizes) elsewhere, no `!important`, no side padding (core supplies it). Styling hooks for core blocks: `bp-eyebrow`, `bp-lead`, `bp-card`, `bp-ref`, `bp-pkg`, `bp-num`, `bp-teacher`, `bp-faq` (core Details), `bp-form` (Contact Form 7). Text pairs checked for WCAG AA against `#0a2540`.
-- **`imagewize/blueprint-diagram` block** (`resources/js/blocks/blueprint-diagram/`): dynamic block (`render.php`, `save` returns null). Server-rendered SVG with four inputs, a core, four outputs, STEP tags and a training band; under 760px a list replaces the SVG. All copy is block attributes with editor sidebar fields and a server-side preview. Static; animation is a follow-up.
+- **`imagewize/blueprint-diagram` block** (`resources/js/blocks/blueprint-diagram/`): dynamic block (`render.php`, `save` returns null). Server-rendered SVG with four inputs, a core, four outputs, STEP tags and a training band; under 760px a list replaces the SVG. All copy is block attributes with editor sidebar fields and a server-side preview.
+- **Blueprint Diagram motion** (`resources/js/blocks/blueprint-diagram/view.js`, `style.css`): dashed traces flow and the ring turns (CSS); amber and green packets travel the traces, the blocks glow in turn and the core pulses (vanilla JS on `getPointAtLength`, no GSAP). Runs only while the diagram is on screen; skipped under `prefers-reduced-motion`; the SVG is complete without it. `render.php` adds the packet circles, `.hl` outlines and the core pulse rect.
 - **JetBrains Mono 400 and 600** (`resources/fonts/jetbrains-mono-latin-*.woff2`, SIL OFL, Latin subset from `@fontsource/jetbrains-mono` 5.3.0).
 
 ### Technical
 
-- Verified on `imagewize.test`: page renders with the Blueprint class, no horizontal overflow at 390, 768 and 1280px, wide rows keep 16 to 24px gutters, diagram/list swap at 760px.
+- Verified on `imagewize.test` (Dec 1): page renders with the Blueprint class, diagram, form and FAQPage JSON-LD; no horizontal overflow at 390, 768 and 1280px; diagram/list swap at 760px.
+- Diagram motion checked in Chromium: packets follow the traces, no console errors.
+- Page draft passes Sentinel (without the trailing JSON-LD `wp:html` block, the known false positive). The `pricing-tiers` wrapper must carry `has-base-background-color has-background` to validate; `blueprint.css` neutralises that white with one scoped `!important` (core applies the preset with `!important`).
+- Block editor: 159 blocks on the page, 0 invalid, 0 missing, no console errors.
+- `update-compare` (production-equivalent theme 4.8.4 vs this branch, local, 9 pages at desktop and mobile): 0 of 18 shots over 0.5%. Blade's compiled-view cache must be cleared (`wp acorn view:clear`) after swapping theme files, or the compare reads stale layouts.
+- Matched the mockup: hero top padding, Montserrat 800 headings, 6px square-ish buttons (`blueprint.css`).
 
 ## [4.8.4] - 2026-11-30
 
