@@ -4,6 +4,20 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.9.0] - 2026-12-01
+
+### Added
+
+- **Blueprint page template** (`resources/views/template-blueprint.blade.php`, `Template Name: Blueprint`). `app/filters.php` gains `is_blueprint_template()` and a `body_class` filter that adds `page-blueprint`. `resources/views/layouts/app.blade.php` includes `sections/header-blueprint.blade.php` and `sections/footer-blueprint.blade.php` only for that template and loads `blueprint.css` only there; every other page keeps the standard header and footer.
+- **Blueprint header and footer** (`resources/views/sections/header-blueprint.blade.php`, `footer-blueprint.blade.php`): slim header with logo, three anchor links and one CTA; slim footer with logo, four links, copyright and the back-to-top button. Tailwind utilities only.
+- **`resources/css/blueprint.css`**: a separate Vite entry (`vite.config.js`), nested under `body.page-blueprint`. Own tokens for the navy palette (not in `theme.json`), theme tokens (`base`, `main`, font sizes) elsewhere, no `!important`, no side padding (core supplies it). Styling hooks for core blocks: `bp-eyebrow`, `bp-lead`, `bp-card`, `bp-ref`, `bp-pkg`, `bp-num`, `bp-teacher`, `bp-faq` (core Details), `bp-form` (Contact Form 7). Text pairs checked for WCAG AA against `#0a2540`.
+- **`imagewize/blueprint-diagram` block** (`resources/js/blocks/blueprint-diagram/`): dynamic block (`render.php`, `save` returns null). Server-rendered SVG with four inputs, a core, four outputs, STEP tags and a training band; under 760px a list replaces the SVG. All copy is block attributes with editor sidebar fields and a server-side preview. Static; animation is a follow-up.
+- **JetBrains Mono 400 and 600** (`resources/fonts/jetbrains-mono-latin-*.woff2`, SIL OFL, Latin subset from `@fontsource/jetbrains-mono` 5.3.0).
+
+### Technical
+
+- Verified on `imagewize.test`: page renders with the Blueprint class, no horizontal overflow at 390, 768 and 1280px, wide rows keep 16 to 24px gutters, diagram/list swap at 760px.
+
 ## [4.8.4] - 2026-11-30
 
 ### Fixed
