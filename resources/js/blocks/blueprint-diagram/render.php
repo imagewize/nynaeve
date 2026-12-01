@@ -5,7 +5,6 @@
  *
  * @var array $attributes Block attributes.
  */
-
 $a = $attributes;
 $e = static fn ($v) => esc_html((string) $v);
 
@@ -66,69 +65,69 @@ $wrapper = get_block_wrapper_attributes(['class' => 'bpd']);
     <text class="t-xs t-dim" x="960" y="30"><?php echo $e($a['labelOutputs'] ?? ''); ?></text>
 
     <g class="trace">
-      <?php foreach ($left_traces as $i => $d) : ?>
+      <?php foreach ($left_traces as $i => $d) { ?>
         <path id="<?php echo $uid; ?>-L<?php echo $i + 1; ?>" d="<?php echo $d; ?>"/>
-      <?php endforeach; ?>
-      <?php foreach ($right_traces as $i => $d) : ?>
+      <?php } ?>
+      <?php foreach ($right_traces as $i => $d) { ?>
         <path id="<?php echo $uid; ?>-R<?php echo $i + 1; ?>" d="<?php echo $d; ?>"/>
-      <?php endforeach; ?>
+      <?php } ?>
     </g>
 
     <circle class="ring" cx="600" cy="310" r="150"/>
     <rect class="core" x="470" y="170" width="260" height="280" rx="10"/>
     <rect class="core-in" x="490" y="190" width="220" height="240" rx="6"/>
     <g class="pin">
-      <?php foreach ([226, 286, 326, 386] as $py) : ?>
+      <?php foreach ([226, 286, 326, 386] as $py) { ?>
         <rect x="464" y="<?php echo $py; ?>" width="12" height="8"/>
         <rect x="724" y="<?php echo $py; ?>" width="12" height="8"/>
-      <?php endforeach; ?>
+      <?php } ?>
     </g>
     <text class="t-big" x="600" y="255" text-anchor="middle"><?php echo $e($a['coreTitle'] ?? ''); ?></text>
     <text class="t-sm t-dim" x="600" y="278" text-anchor="middle"><?php echo $e($a['coreSub'] ?? ''); ?></text>
-    <?php foreach ($stages as $i => $stage) :
+    <?php foreach ($stages as $i => $stage) {
         $sx = $i % 2 === 0 ? 510 : 610;
         $sy = $i < 2 ? 298 : 344; ?>
       <rect class="blk" x="<?php echo $sx; ?>" y="<?php echo $sy; ?>" width="80" height="34" rx="3"/>
       <text class="t-sm" x="<?php echo $sx + 40; ?>" y="<?php echo $sy + 22; ?>" text-anchor="middle"><?php echo $e($stage); ?></text>
-    <?php endforeach; ?>
+    <?php } ?>
     <text class="t-xs t-dim" x="600" y="410" text-anchor="middle"><?php echo $e($a['coreNote'] ?? ''); ?></text>
 
     <?php
     foreach ($inputs as $i => $item) {
         echo $block((array) $item, 40, 190, $rows[$i], true);
     }
-    foreach ($outputs as $i => $item) {
-        echo $block((array) $item, 960, 200, $rows[$i], false);
-    }
-    ?>
+foreach ($outputs as $i => $item) {
+    echo $block((array) $item, 960, 200, $rows[$i], false);
+}
+?>
 
-    <?php if (! empty($a['training'])) : ?>
+    <?php if (! empty($a['training'])) { ?>
       <rect class="tag-train" x="260" y="520" width="680" height="24" rx="12"/>
       <text class="t-xs t-amber" x="600" y="536" text-anchor="middle"><?php echo $e($a['training']); ?></text>
-    <?php endif; ?>
+    <?php } ?>
   </svg>
 
   <div class="bpd__mob" role="group" aria-label="<?php echo esc_attr($a['mobileLabel'] ?? ''); ?>">
     <ol>
-      <?php foreach ($inputs as $item) : ?>
+      <?php foreach ($inputs as $item) { ?>
         <li><b><?php echo $e($item['title'] ?? ''); ?></b><span><?php echo $e($item['mobile'] ?? ''); ?></span></li>
-      <?php endforeach; ?>
+      <?php } ?>
       <li class="core"><b><?php echo $e($a['coreTitle'] ?? ''); ?></b><span><?php echo $e($a['coreMobile'] ?? ''); ?></span></li>
-      <?php foreach ($outputs as $item) :
+      <?php foreach ($outputs as $item) {
           if (empty($item['mobile'])) {
               continue;
           } ?>
         <li<?php echo ! empty($item['gate']) ? ' class="gate"' : ''; ?>><b><?php echo $e($item['title'] ?? ''); ?></b><span><?php echo $e($item['mobile']); ?></span></li>
-      <?php endforeach; ?>
-      <?php if (! empty($a['trainingMobile'])) : ?>
+      <?php } ?>
+      <?php if (! empty($a['trainingMobile'])) { ?>
         <li><b><?php echo $e($a['trainingMobileTitle'] ?? ''); ?></b><span><?php echo $e($a['trainingMobile']); ?></span></li>
-      <?php endif; ?>
+      <?php } ?>
     </ol>
   </div>
 
   <div class="bpd__legend" aria-hidden="true">
-    <?php foreach ((array) ($a['legend'] ?? []) as $l) : ?>
+    <?php foreach ((array) ($a['legend'] ?? []) as $l) { ?>
       <span><i class="bpd-key bpd-key--<?php echo esc_attr($l['kind'] ?? 'in'); ?>"></i><?php echo $e($l['text'] ?? ''); ?></span>
-    <?php endforeach; ?>
+    <?php } ?>
   </div>
 </div>
