@@ -150,6 +150,8 @@ body.page-blueprint {
   .bp-pkg { display: flex; flex-direction: column; }
   .bp-pkg ul { flex: 1; }
   .bp-pkg .wp-block-buttons { margin-top: auto; }
+  .bp-pkg .wp-block-button { flex: 1 1 100%; }
+  .bp-pkg .wp-block-button__link { display: block; width: 100%; text-align: center; }
   .bp-price { color: var(--wp--preset--color--base); }
   .bp-teacher {
     border-left: 4px solid var(--bp-line);
