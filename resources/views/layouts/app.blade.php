@@ -17,7 +17,7 @@
         {{ __('Skip to content') }}
       </a>
 
-      @include('sections.header')
+      @include(\App\is_blueprint_template() ? 'sections.header-blueprint' : 'sections.header')
 
       <main id="main" class="main">
         @yield('content')
@@ -29,7 +29,7 @@
         </aside>
       @endif
 
-      @include('sections.footer')
+      @include(\App\is_blueprint_template() ? 'sections.footer-blueprint' : 'sections.footer')
     </div>
 
     @php(do_action('get_footer'))
