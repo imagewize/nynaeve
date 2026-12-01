@@ -13,6 +13,7 @@
     "editorStyle": "file:./editor.css",
     "style": "file:./style.css",
     "render": "file:./render.php",
+    "viewScript": "file:./view.js",
     "supports": {
         "html": false,
         "align": ["wide", "full"],
@@ -21,15 +22,15 @@
     },
     "attributes": {
         "title": { "type": "string", "default": "Blueprint of the agent setup" },
-        "description": { "type": "string", "default": "Four inputs (your repo, model choice, house rules, WordPress skills) feed the agent core. Its output passes a screenshot comparison and a human approval gate before staging and production." },
+        "description": { "type": "string", "default": "Four inputs (your repo, model choice, house rules, WordPress skills) feed the agent core. Its output passes a screenshot comparison and a human approval gate before anything reaches production." },
         "labelInputs": { "type": "string", "default": "INPUTS · WHAT YOU GIVE ME" },
         "labelCore": { "type": "string", "default": "AGENT CORE" },
         "labelOutputs": { "type": "string", "default": "OUTPUTS · WHAT SHIPS" },
         "coreTitle": { "type": "string", "default": "AGENT CORE" },
         "coreSub": { "type": "string", "default": "Claude Code · Vibe · local" },
         "coreStages": { "type": "array", "items": { "type": "string" }, "default": ["PLAN", "EDIT", "TEST", "VERIFY"] },
-        "coreNote": { "type": "string", "default": "runs on staging only" },
-        "coreMobile": { "type": "string", "default": "plan, edit, test, verify, on staging only." },
+        "coreNote": { "type": "string", "default": "runs on local or staging only" },
+        "coreMobile": { "type": "string", "default": "plan, edit, test, verify, on a local copy or staging only." },
         "inputs": {
             "type": "array",
             "default": [

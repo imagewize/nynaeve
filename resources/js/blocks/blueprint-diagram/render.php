@@ -31,8 +31,9 @@ $right_traces = [
 
 $block = static function (array $item, int $x, int $w, int $y, bool $tag_on_left) use ($e) {
     $gate = ! empty($item['gate']);
-    $out = '<g class="bpd-block'.($gate ? ' bpd-block--gate' : '').'">';
+    $out = '<g class="bpd-block '.($tag_on_left ? 'bpd-in' : 'bpd-out').($gate ? ' bpd-block--gate' : '').'">';
     $out .= '<rect class="blk" x="'.$x.'" y="'.$y.'" width="'.$w.'" height="70" rx="6"/>';
+    $out .= '<rect class="hl" x="'.$x.'" y="'.$y.'" width="'.$w.'" height="70" rx="6"/>';
     if ($gate) {
         $out .= '<rect class="gate" x="'.$x.'" y="'.$y.'" width="'.$w.'" height="70" rx="6"/>';
     }
@@ -66,14 +67,15 @@ $wrapper = get_block_wrapper_attributes(['class' => 'bpd']);
 
     <g class="trace">
       <?php foreach ($left_traces as $i => $d) { ?>
-        <path id="<?php echo $uid; ?>-L<?php echo $i + 1; ?>" d="<?php echo $d; ?>"/>
+        <path id="<?php echo $uid; ?>-L<?php echo $i + 1; ?>" data-lane="L<?php echo $i + 1; ?>" d="<?php echo $d; ?>"/>
       <?php } ?>
       <?php foreach ($right_traces as $i => $d) { ?>
-        <path id="<?php echo $uid; ?>-R<?php echo $i + 1; ?>" d="<?php echo $d; ?>"/>
+        <path id="<?php echo $uid; ?>-R<?php echo $i + 1; ?>" data-lane="R<?php echo $i + 1; ?>" d="<?php echo $d; ?>"/>
       <?php } ?>
     </g>
 
     <circle class="ring" cx="600" cy="310" r="150"/>
+    <rect class="corepulse" x="470" y="170" width="260" height="280" rx="10"/>
     <rect class="core" x="470" y="170" width="260" height="280" rx="10"/>
     <rect class="core-in" x="490" y="190" width="220" height="240" rx="6"/>
     <g class="pin">
@@ -100,6 +102,13 @@ foreach ($outputs as $i => $item) {
     echo $block((array) $item, 960, 200, $rows[$i], false);
 }
 ?>
+
+    <?php for ($i = 1; $i <= 4; $i++) { ?>
+      <circle class="packet" data-lane="L<?php echo $i; ?>" r="5" cx="0" cy="0" opacity="0"/>
+    <?php } ?>
+    <?php for ($i = 1; $i <= 4; $i++) { ?>
+      <circle class="packet g" data-lane="R<?php echo $i; ?>" r="5" cx="0" cy="0" opacity="0"/>
+    <?php } ?>
 
     <?php if (! empty($a['training'])) { ?>
       <rect class="tag-train" x="260" y="520" width="680" height="24" rx="12"/>

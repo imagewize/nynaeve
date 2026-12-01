@@ -25,11 +25,20 @@
 .bpd__die .t-sm { font-size: 11px; }
 .bpd__die .t-xs { font-size: 9.5px; letter-spacing: .08em; }
 .bpd__die .blk { fill: rgba(14, 51, 88, .85); stroke: var(--bpd-line-dim); stroke-width: 1.5; }
-.bpd__die .trace { fill: none; stroke: var(--bpd-line); stroke-width: 1.5; stroke-dasharray: 4 8; opacity: .6; }
+.bpd__die .trace { fill: none; stroke: var(--bpd-line); stroke-width: 1.5; stroke-dasharray: 4 8; opacity: .6; animation: bpd-flow 1.4s linear infinite; }
 .bpd__die .core { fill: rgba(1, 124, 182, .16); stroke: var(--bpd-line); stroke-width: 2; }
 .bpd__die .core-in { fill: none; stroke: var(--bpd-line-dim); stroke-width: 1; }
 .bpd__die .pin { fill: var(--bpd-line); }
-.bpd__die .ring { fill: none; stroke: var(--bpd-line); stroke-width: 1; stroke-dasharray: 3 9; }
+.bpd__die .ring { fill: none; stroke: var(--bpd-line); stroke-width: 1; stroke-dasharray: 3 9; transform-origin: 600px 310px; animation: bpd-spin 24s linear infinite; }
+.bpd__die .hl { fill: none; stroke: var(--bpd-line); stroke-width: 2.5; opacity: 0; }
+.bpd__die .corepulse { fill: var(--bpd-line); opacity: 0; }
+.bpd__die .packet { fill: var(--bpd-amber); }
+.bpd__die .packet.g { fill: var(--bpd-green); }
+@keyframes bpd-flow { to { stroke-dashoffset: -24; } }
+@keyframes bpd-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .bpd__die .trace, .bpd__die .ring { animation: none; }
+}
 .bpd__die .gate { fill: none; stroke: var(--bpd-amber); stroke-width: 2; }
 .bpd__die .tag-setup { fill: rgba(94, 240, 166, .15); stroke: var(--bpd-green); stroke-width: 1; }
 .bpd__die .tag-train { fill: rgba(255, 180, 84, .15); stroke: var(--bpd-amber); stroke-width: 1; }
