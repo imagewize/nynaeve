@@ -168,6 +168,224 @@ body.page-blueprint .bp-copy {
   color: var(--ink-dim);
 }
 
+/* -----------------------------------------------------------------------------
+ * Sections: core blocks plus bp-* class hooks (the class contract for the page)
+ *
+ *  .bp-section            core/group around each section (padding)
+ *  .bp-hero               core/group: .bp-eyebrow, h1, .bp-lead, .bp-ctas (core/buttons),
+ *                         .bp-price-line, .bp-titleblock (core/table)
+ *  .bp-cards / .bp-card   core/columns / core/column; .bp-ref = corner letter paragraph
+ *  .bp-pkgs / .bp-pkg     core/columns / core/column; .bp-pkg--featured, .bp-price, .bp-then
+ *  .bp-proof / .bp-num    core/columns of cards; big number paragraph
+ *  .bp-teacher            core/group callout
+ *  .bp-faq                core/group of core/details
+ *  .bp-form               core/group holding the Contact Form 7 shortcode
+ * -------------------------------------------------------------------------- */
+
+body.page-blueprint .bp-section {
+  padding: 64px 16px;
+}
+body.page-blueprint .bp-section > *,
+body.page-blueprint .bp-hero > * {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.page-blueprint h1,
+body.page-blueprint h2,
+body.page-blueprint h3 {
+  font-family: Montserrat, system-ui, sans-serif;
+  color: #fff;
+  line-height: 1.2;
+}
+body.page-blueprint h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; letter-spacing: -.02em; }
+body.page-blueprint h2 { font-size: clamp(1.5rem, 3.4vw, 2.25rem); font-weight: 700; }
+body.page-blueprint h3 { font-size: 1.1rem; font-weight: 700; }
+body.page-blueprint .bp-muted,
+body.page-blueprint .bp-lead,
+body.page-blueprint .bp-price-line,
+body.page-blueprint .bp-then {
+  color: var(--ink-dim);
+}
+body.page-blueprint .bp-lead { font-size: 1.2rem; max-width: 40em; }
+body.page-blueprint .bp-price-line strong { color: #fff; }
+
+body.page-blueprint .bp-eyebrow {
+  font: 600 .78rem/1 var(--bp-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--line);
+  margin-bottom: 14px;
+}
+
+body.page-blueprint .bp-hero { padding: 64px 16px 24px; }
+body.page-blueprint .bp-ctas { gap: 12px; margin: 26px auto 16px; }
+body.page-blueprint .bp-ctas .wp-block-button__link {
+  padding: 14px 24px;
+  border-radius: 6px;
+  font: 700 1rem/1 Montserrat, sans-serif;
+  background: var(--line);
+  color: #04233c;
+  border: 2px solid var(--line);
+}
+body.page-blueprint .bp-ctas .wp-block-button__link:hover { background: #8fe0ff; border-color: #8fe0ff; }
+body.page-blueprint .bp-ctas .is-style-outline .wp-block-button__link {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-dim);
+}
+body.page-blueprint .bp-ctas .is-style-outline .wp-block-button__link:hover { border-color: var(--line); }
+
+/* Title block (spec table) */
+body.page-blueprint .bp-titleblock { margin-top: 18px; width: auto; display: inline-block; }
+body.page-blueprint .bp-titleblock table { border-collapse: collapse; font: 400 .72rem/1.4 var(--bp-mono); color: var(--ink-dim); }
+body.page-blueprint .bp-titleblock td { border: 1px solid var(--line-dim); padding: 6px 12px; }
+
+/* Cards (Why setup matters, data choice, skills, proof) */
+body.page-blueprint .bp-cards,
+body.page-blueprint .bp-proof { gap: 16px; }
+body.page-blueprint .bp-card {
+  border: 1px solid var(--line-dim);
+  background: rgba(6, 28, 50, .55);
+  border-radius: 8px;
+  padding: 22px;
+  position: relative;
+}
+body.page-blueprint .bp-card p { color: var(--ink-dim); }
+body.page-blueprint .bp-ref {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  margin: 0;
+  font: 400 .72rem var(--bp-mono);
+  color: var(--ink-dim);
+}
+body.page-blueprint .bp-num {
+  font: 800 2rem Montserrat, sans-serif;
+  color: var(--line) !important;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+body.page-blueprint .bp-teacher {
+  margin-top: 24px;
+  padding: 22px;
+  border-left: 4px solid var(--line);
+  background: rgba(95, 208, 255, .08);
+  border-radius: 0 8px 8px 0;
+}
+
+/* Packages */
+body.page-blueprint .bp-pkgs { gap: 18px; align-items: stretch; }
+body.page-blueprint .bp-pkg {
+  border: 1px solid var(--line-dim);
+  border-radius: 8px;
+  padding: 26px;
+  background: rgba(6, 28, 50, .7);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+body.page-blueprint .bp-pkg--featured {
+  border: 2px solid var(--line);
+  box-shadow: 0 0 40px -12px rgba(95, 208, 255, .5);
+}
+body.page-blueprint .bp-pkg--featured::before {
+  content: "Most useful";
+  position: absolute;
+  top: -12px;
+  left: 22px;
+  background: var(--line);
+  color: #04233c;
+  font: 700 .75rem Montserrat, sans-serif;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+body.page-blueprint .bp-price { font: 800 2.2rem Montserrat, sans-serif; color: #fff; margin: 6px 0 0; }
+body.page-blueprint .bp-then { font-size: .88rem; margin-bottom: 16px; }
+body.page-blueprint .bp-pkg ul { padding-left: 1.1em; margin: 0 0 20px; flex: 1; }
+body.page-blueprint .bp-pkg li { margin-bottom: 6px; }
+body.page-blueprint .bp-pkg .wp-block-buttons { margin-top: auto; }
+body.page-blueprint .bp-pkg .wp-block-button__link { width: 100%; text-align: center; }
+
+/* FAQ: core/details */
+body.page-blueprint .bp-faq details {
+  border-bottom: 1px solid var(--line-dim);
+  padding: 12px 0;
+}
+body.page-blueprint .bp-faq summary {
+  cursor: pointer;
+  font: 700 1.05rem Montserrat, sans-serif;
+  color: #fff;
+  list-style: none;
+  position: relative;
+  padding: 14px 28px 14px 0;
+  min-height: 44px;
+}
+body.page-blueprint .bp-faq summary::-webkit-details-marker { display: none; }
+body.page-blueprint .bp-faq summary::after { content: "+"; position: absolute; right: 0; top: 10px; font-size: 1.4rem; color: var(--line); }
+body.page-blueprint .bp-faq details[open] summary::after { content: "\2013"; }
+body.page-blueprint .bp-faq details p { margin: 10px 0 0; color: var(--ink-dim); }
+
+/* Contact Form 7 inside .bp-form */
+body.page-blueprint .bp-form { border-top: 1px solid var(--line-dim); }
+body.page-blueprint .bp-form .wpcf7-form { display: grid; gap: 16px; text-align: left; margin-top: 26px; }
+body.page-blueprint .bp-form .wpcf7-form p { margin: 0; }
+body.page-blueprint .bp-form label {
+  display: block;
+  font: 600 .78rem/1.3 var(--bp-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+body.page-blueprint .bp-form input[type=text],
+body.page-blueprint .bp-form input[type=email],
+body.page-blueprint .bp-form input[type=url],
+body.page-blueprint .bp-form select,
+body.page-blueprint .bp-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-dim);
+  border-radius: 6px;
+  background: rgba(6, 28, 50, .7);
+  color: var(--ink);
+  font: 400 1rem "Open Sans", sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+body.page-blueprint .bp-form input:focus,
+body.page-blueprint .bp-form select:focus,
+body.page-blueprint .bp-form textarea:focus { border-color: var(--line); outline: 2px solid var(--amber); outline-offset: 2px; }
+body.page-blueprint .bp-form .wpcf7-acceptance label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font: 400 .88rem/1.5 "Open Sans", sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+body.page-blueprint .bp-form input[type=checkbox] { margin-top: 4px; accent-color: var(--line); }
+body.page-blueprint .bp-form .wpcf7-submit {
+  justify-self: start;
+  border: 0;
+  cursor: pointer;
+  padding: 14px 24px;
+  border-radius: 6px;
+  background: var(--line);
+  color: #04233c;
+  font: 700 1rem/1 Montserrat, sans-serif;
+}
+body.page-blueprint .bp-form .wpcf7-submit:hover { background: #8fe0ff; }
+body.page-blueprint .bp-form .wpcf7-response-output { color: var(--ink); border-color: var(--line-dim); margin: 0; }
+body.page-blueprint .bp-form .wpcf7-not-valid-tip { color: var(--amber); }
+
+@media (max-width: 781px) {
+  body.page-blueprint .bp-section { padding: 44px 16px; }
+  body.page-blueprint .bp-form .wpcf7-submit { justify-self: stretch; }
+}
+
 /* Reduced motion: no smooth scroll or hover lift */
 @media (prefers-reduced-motion: reduce) {
   html:has(body.page-blueprint) {
