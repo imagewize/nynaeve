@@ -346,6 +346,7 @@ wp acorn acf:cache                  # Cache ACF Composer fields
 ### Available Custom Blocks
 
 - `imagewize/about` — About section with image and content
+- `imagewize/blueprint-diagram` — Dynamic SVG flow diagram (inputs, core, outputs) with a phone list; used with the Blueprint page template (`template-blueprint.blade.php`, body class `page-blueprint`, styles in `resources/css/blueprint.css`)
 - `imagewize/carousel` — Image carousel
 - `imagewize/case-studies` — Portfolio grid with featured highlight
 - `imagewize/contact-section` — Dark contact section with Contact Form 7 form card

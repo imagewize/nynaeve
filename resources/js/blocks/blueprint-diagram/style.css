@@ -1,0 +1,107 @@
+.wp-block-imagewize-blueprint-diagram {
+  --bpd-line: #5fd0ff;
+  --bpd-line-dim: #2a5f86;
+  --bpd-ink: #d8ecfb;
+  --bpd-ink-dim: #8fb4d0;
+  --bpd-amber: #ffb454;
+  --bpd-green: #5ef0a6;
+  --bpd-bg: #0a2540;
+  color: var(--bpd-ink);
+}
+
+.bpd__die {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--bpd-line-dim);
+  border-radius: 6px;
+  background: rgba(6, 28, 50, .55);
+}
+.bpd__die text { font-family: "JetBrains Mono", Menlo, monospace; fill: var(--bpd-ink); }
+.bpd__die .t-dim { fill: var(--bpd-ink-dim); }
+.bpd__die .t-amber { fill: var(--bpd-amber); }
+.bpd__die .t-green { fill: var(--bpd-green); }
+.bpd__die .t-big { font-size: 15px; font-weight: 700; }
+.bpd__die .t-sm { font-size: 11px; }
+.bpd__die .t-xs { font-size: 9.5px; letter-spacing: .08em; }
+.bpd__die .blk { fill: rgba(14, 51, 88, .85); stroke: var(--bpd-line-dim); stroke-width: 1.5; }
+.bpd__die .trace { fill: none; stroke: var(--bpd-line); stroke-width: 1.5; stroke-dasharray: 4 8; opacity: .6; animation: bpd-flow 1.4s linear infinite; }
+.bpd__die .core { fill: rgba(1, 124, 182, .16); stroke: var(--bpd-line); stroke-width: 2; }
+.bpd__die .core-in { fill: none; stroke: var(--bpd-line-dim); stroke-width: 1; }
+.bpd__die .pin { fill: var(--bpd-line); }
+.bpd__die .ring { fill: none; stroke: var(--bpd-line); stroke-width: 1; stroke-dasharray: 3 9; transform-origin: 600px 310px; animation: bpd-spin 24s linear infinite; }
+.bpd__die .hl { fill: none; stroke: var(--bpd-line); stroke-width: 2.5; opacity: 0; }
+.bpd__die .corepulse { fill: var(--bpd-line); opacity: 0; }
+.bpd__die .packet { fill: var(--bpd-amber); }
+.bpd__die .packet.g { fill: var(--bpd-green); }
+@keyframes bpd-flow { to { stroke-dashoffset: -24; } }
+@keyframes bpd-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .bpd__die .trace, .bpd__die .ring { animation: none; }
+}
+.bpd__die .gate { fill: none; stroke: var(--bpd-amber); stroke-width: 2; }
+.bpd__die .tag-setup { fill: rgba(94, 240, 166, .15); stroke: var(--bpd-green); stroke-width: 1; }
+.bpd__die .tag-train { fill: rgba(255, 180, 84, .15); stroke: var(--bpd-amber); stroke-width: 1; }
+
+.bpd__mob { display: none; }
+
+.bpd__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 14px;
+  font: 400 .8rem "JetBrains Mono", Menlo, monospace;
+  color: var(--bpd-ink-dim);
+}
+.bpd-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.bpd-key--in { background: var(--bpd-amber); }
+.bpd-key--out { background: var(--bpd-green); }
+.bpd-key--setup { background: rgba(94, 240, 166, .4); border: 1px solid var(--bpd-green); }
+.bpd-key--train { background: rgba(255, 180, 84, .4); border: 1px solid var(--bpd-amber); }
+
+/* Phone: the list replaces the SVG (also the no-JS reading order) */
+@media (max-width: 760px) {
+  .bpd__die { display: none; }
+  .bpd__mob {
+    display: block;
+    border: 1px solid var(--bpd-line-dim);
+    border-radius: 6px;
+    background: rgba(6, 28, 50, .55);
+    padding: 20px 20px 20px 44px;
+    position: relative;
+  }
+  .bpd__mob::before {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 28px;
+    bottom: 28px;
+    width: 2px;
+    background: repeating-linear-gradient(var(--bpd-line) 0 6px, transparent 6px 14px);
+  }
+  .bpd__mob ol { list-style: none; margin: 0; padding: 0; }
+  .bpd__mob li { position: relative; padding: 0 0 18px; margin: 0; }
+  .bpd__mob li:last-child { padding-bottom: 0; }
+  .bpd__mob li::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bpd-bg);
+    border: 2px solid var(--bpd-line);
+  }
+  .bpd__mob li.core::before { background: var(--bpd-line); }
+  .bpd__mob li.gate::before { border-color: var(--bpd-amber); background: var(--bpd-amber); }
+  .bpd__mob b { display: block; font: 700 .95rem Montserrat, sans-serif; color: #fff; }
+  .bpd__mob span { font-size: .88rem; color: var(--bpd-ink-dim); }
+}
