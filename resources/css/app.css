@@ -43,6 +43,9 @@
  *    "static" means the utility classes are pre-generated rather than created on-demand.
  */
 @import "tailwindcss" theme(static);
+
+/* Unified button rules, shared with the block editor (resources/css/editor.css) */
+@import './buttons.css';
 @source "../views/";
 @source "../../app/";
 
