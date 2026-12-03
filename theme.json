@@ -19,20 +19,24 @@
       },
       "button": {
         "border": {
-          "radius": "6px"
+          "radius": "10px"
+        },
+        "color": {
+          "background": "var(--wp--preset--color--cta)",
+          "text": "var(--wp--preset--color--base)"
         },
         "spacing": {
           "padding": {
-            "top": "0.875rem",
-            "right": "1.5rem",
-            "bottom": "0.875rem",
-            "left": "1.5rem"
+            "top": "0.8125rem",
+            "right": "1.625rem",
+            "bottom": "0.8125rem",
+            "left": "1.625rem"
           }
         },
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--montserrat)",
-          "fontSize": "1rem",
-          "fontWeight": "700"
+          "fontSize": "0.9375rem",
+          "fontWeight": "600"
         }
       },
       "heading": {
@@ -93,7 +97,9 @@
         { "color": "#ebeced", "name": "Border Light", "slug": "border-light" },
         { "color": "#cbcbcb", "name": "Border Dark", "slug": "border-dark" },
         { "color": "#f97316", "name": "Accent Orange", "slug": "accent-orange" },
-        { "color": "#1a2332", "name": "Dark", "slug": "dark" }
+        { "color": "#1a2332", "name": "Dark", "slug": "dark" },
+        { "color": "#2563eb", "name": "Action", "slug": "cta" },
+        { "color": "#1d4ed8", "name": "Action Dark", "slug": "cta-dark" }
       ]
     },
     "custom": {

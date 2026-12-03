@@ -977,6 +977,53 @@ body .gform_wrapper .gform_body {
   border-color: var(--wp--preset--color--main, #1E1E26);
 }
 
+/* Unified button system (Dec 2026): the service-hero button is the standard.
+ * Existing content carries inline border-radius/padding (5px, 8px, 0.5rem, 10px)
+ * and `has-primary-background-color`, which beat the theme.json defaults, so the
+ * rules below use !important on purpose. Remove them once the content is re-saved
+ * without inline overrides. Blueprint keeps its own look; minimal / x-small and
+ * deliberately coloured buttons (has-background with a custom colour) are left alone. */
+body:not(.page-blueprint) .wp-block-button:not(.is-style-minimal):not(.has-x-small-font-size) > .wp-block-button__link {
+  border-radius: 10px !important;
+  padding: 0.8125rem 1.625rem !important;
+}
+
+body:not(.page-blueprint) .wp-block-button:not(.is-style-outline) > .wp-block-button__link:not(.has-background),
+body:not(.page-blueprint) .wp-block-button:not(.is-style-outline) > .wp-block-button__link.has-primary-background-color {
+  background-color: var(--wp--preset--color--cta) !important;
+  color: var(--wp--preset--color--base) !important;
+}
+
+body:not(.page-blueprint) .wp-block-button:not(.is-style-outline) > .wp-block-button__link:not(.has-background):hover,
+body:not(.page-blueprint) .wp-block-button:not(.is-style-outline) > .wp-block-button__link.has-primary-background-color:hover {
+  background-color: var(--wp--preset--color--cta-dark) !important;
+  filter: none;
+  box-shadow: 0 4px 20px rgb(37 99 235 / 0.35);
+}
+
+/* Blue CTA bar: the primary button is white, the secondary is a white outline */
+body .wp-block-imagewize-cta-block-blue .wp-block-buttons .wp-block-button:not(.is-style-outline) > .wp-block-button__link.wp-element-button {
+  background-color: var(--wp--preset--color--base) !important;
+  color: var(--wp--preset--color--main) !important;
+}
+
+body .wp-block-imagewize-cta-block-blue .wp-block-buttons .wp-block-button:not(.is-style-outline) > .wp-block-button__link.wp-element-button:hover {
+  background-color: var(--wp--preset--color--primary-accent) !important;
+  color: var(--wp--preset--color--main) !important;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.2);
+}
+
+body .wp-block-imagewize-cta-block-blue .wp-block-buttons .wp-block-button.is-style-outline > .wp-block-button__link.wp-element-button {
+  background-color: transparent !important;
+  border: 2px solid var(--wp--preset--color--base);
+  color: var(--wp--preset--color--base) !important;
+}
+
+body .wp-block-imagewize-cta-block-blue .wp-block-buttons .wp-block-button.is-style-outline > .wp-block-button__link.wp-element-button:hover {
+  background-color: var(--wp--preset--color--base) !important;
+  color: var(--wp--preset--color--main) !important;
+}
+
 /* Support for x-small font size class used in Moiraine patterns */
 .wp-block-button.has-x-small-font-size .wp-block-button__link {
   font-size: 0.75rem;

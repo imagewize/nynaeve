@@ -85,7 +85,7 @@ body.page-blueprint {
   .bp-price-line strong { color: var(--wp--preset--color--base); }
 
   /* The mockup's 44px button needs line-height 1; the global button style leaves it inherited */
-  .wp-block-button .wp-block-button__link { line-height: 1; }
+  .wp-block-button .wp-block-button__link { line-height: 1; border-radius: 6px; }
 
   /* Cyan accent button; the theme's outline style stays an outline */
   .wp-block-button:not(.is-style-outline) .wp-block-button__link {
