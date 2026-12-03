@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.11.1] - 2026-12-03
+
+### Documentation
+
+- **`README.md`**: one line above the License section linking the Imagewize AI agent setup page for agencies.
+
 ## [4.11.0] - 2026-12-03
 
 ### Added
