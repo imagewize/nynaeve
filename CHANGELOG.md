@@ -23,7 +23,7 @@ All notable changes to the Nynaeve theme will be documented in this file.
 ### Technical
 
 - `resources/css/blueprint.css` pins `border-radius: 6px` on its buttons so the Blueprint page keeps the shape it had under 4.10.0. Its cyan fill and outline colours are unchanged.
-- Checked on `imagewize.test` after a production DB and uploads pull: computed styles on `/`, `/services/managed-wordpress-hosting/`, `/themes/` and the AI agent landing page, plus screenshots of the hosting CTA bar, pricing cards and `/themes/` outlines. Not checked: `/woocommerce/` (0 buttons found locally), the block editor view, mobile widths. No `update-compare` run.
+- Checked on `imagewize.test` after a production DB and uploads pull: computed styles on `/`, `/services/managed-wordpress-hosting/`, `/services/woocommerce/` (12 buttons, all 10px and 13px 26px), `/themes/` and the AI agent landing page, plus screenshots of the hosting and WooCommerce hero, pricing cards and CTA bars, and the `/themes/` outlines. Not checked: the block editor view, mobile widths. No `update-compare` run.
 - Audit: `results/audits/button-audit-2026-12-03.md` in the seo-strategy repo.
 
 ## [4.10.0] - 2026-12-01
