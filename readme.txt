@@ -28,6 +28,7 @@ Export the database first and verify each dry-run count before dropping --dry-ru
 * FEATURE: One button style across the site, taken from the service hero: 10px corners, 13px by 26px padding, Montserrat 600 at 15px, white text on a new Action blue (#2563eb, with a darker hover). It is added to the editor palette as Action and Action Dark.
 * FEATURE: Existing buttons follow it without re-saving pages. Inline corner radii (5px, 8px, 0.5rem) and padding on page and post buttons are overridden, and primary-filled buttons turn Action blue. Buttons with a deliberate custom colour, minimal buttons and x-small buttons are unchanged.
 * FEATURE: In the blue CTA bar the primary button is now white with dark text and the secondary is a white outline, instead of a dark button and a black outline.
+* FIXED: The block editor now shows the same button look as the site on existing pages and posts, instead of the old corners and colours.
 * FIXED: The service hero reads the same Action colours instead of hardcoded hex values, so the hero and the rest of the site can no longer drift apart.
 * TECHNICAL: Blueprint keeps its 6px corners. Service Hero block version 1.2.4 so cached stylesheets refresh.
 

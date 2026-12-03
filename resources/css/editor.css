@@ -8,6 +8,9 @@
 @import "tailwindcss/theme.css";
 @import "tailwindcss/utilities.css";
 
+/* Unified button rules, shared with the frontend (resources/css/app.css) */
+@import './buttons.css';
+
 /**
  * Pattern Block Styling for Editor
  * Ensures pattern styling appears correctly in the block editor
