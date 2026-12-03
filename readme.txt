@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.11.1
+Stable tag: 4.11.2
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.11.2 - 12/03/26 =
+* SECURITY: Updated symfony/http-kernel, symfony/routing and related Symfony components to patched releases (Dependabot alerts 52 and 53).
 
 = 4.11.1 - 12/03/26 =
 * DOCUMENTATION: README now points agencies to the AI agent setup page.

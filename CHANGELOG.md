@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.11.2] - 2026-12-03
+
+### Security
+
+- **`composer.lock`**: `composer update symfony/http-kernel symfony/routing --with-dependencies`. `symfony/routing` 8.1.10 → 8.1.12 (host placeholders could match the start of the path, bypassing path-based access control; alert 52, medium) and `symfony/http-kernel` 8.1.10 → 8.1.13 (inline fragments let untrusted forwarded headers set host, scheme and port; alert 53, low). Dependent Symfony packages (`http-foundation`, `error-handler`, `event-dispatcher`, `var-dumper`, polyfills) moved with them.
+
 ## [4.11.1] - 2026-12-03
 
 ### Documentation
