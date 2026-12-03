@@ -238,7 +238,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #2563eb;
+  background: var(--wp--preset--color--cta, #2563eb);
   color: #ffffff;
   border: none;
   font-weight: 600;
@@ -249,7 +249,7 @@
 }
 
 .service-hero__ctas .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
-  background: #1d4ed8;
+  background: var(--wp--preset--color--cta-dark, #1d4ed8);
   transform: translateY(-1px);
   box-shadow: 0 4px 20px rgba(37, 99, 235, 0.35);
   color: #ffffff;

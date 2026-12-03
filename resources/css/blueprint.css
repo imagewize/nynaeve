@@ -1,0 +1,234 @@
+/**
+ * Blueprint page styles
+ *
+ * Loaded only by the Blueprint page template (see layouts/app.blade.php) and
+ * scoped under body.page-blueprint, so no other page changes. Header and
+ * footer use Tailwind utilities in their Blade views; this file holds the
+ * page layer: tokens, paper background and styling hooks for core blocks.
+ *
+ * Reused theme tokens: base (white text), main (text on the cyan accent).
+ * Own tokens below exist only because the navy palette is not in theme.json.
+ * Contrast on --bp: ink 12.8, ink-dim 7.1, line 8.8, amber 8.8, green 10.7.
+ * --bp-line-dim (2.3) is for borders only, never text.
+ *
+ * Class contract for the page (core blocks plus a class):
+ *   .bp-eyebrow, .bp-lead, .bp-price-line   text in the hero
+ *   .bp-titleblock                          core/table spec block
+ *   .bp-card, .bp-ref                       card column, corner letter
+ *   .bp-pkg(--featured), .bp-price, .bp-then  package card (inside pricing-tiers)
+ *   .bp-num, .bp-teacher                    proof numbers, callout
+ *   .bp-faq                                 group of core/details
+ *   .bp-form (.bp-row)                      group holding the CF7 shortcode; two-up field rows
+ */
+
+@font-face {
+  font-display: swap;
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url('@fonts/jetbrains-mono-latin-400.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  src: url('@fonts/jetbrains-mono-latin-600.woff2') format('woff2');
+}
+
+html:has(body.page-blueprint) {
+  scroll-behavior: smooth;
+}
+
+body.page-blueprint {
+  --bp: #0a2540;
+  --bp-line: #5fd0ff;
+  --bp-line-hover: #8fe0ff;
+  --bp-line-dim: #2a5f86;
+  --bp-ink: #d8ecfb;
+  --bp-ink-dim: #8fb4d0;
+  --bp-amber: #ffb454;
+  --bp-panel: rgb(6 28 50 / .6);
+  --bp-grid-fine: rgb(95 208 255 / .07);
+  --bp-grid-coarse: rgb(95 208 255 / .14);
+  --bp-mono: 'JetBrains Mono', var(--font-menlo);
+
+  background-color: var(--bp);
+  background-image:
+    linear-gradient(var(--bp-grid-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-fine) 1px, transparent 1px),
+    linear-gradient(var(--bp-grid-coarse) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-coarse) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  color: var(--bp-ink);
+
+  :where(h1, h2, h3, h4) { color: var(--wp--preset--color--base); }
+  h1, h2, h3 { font-family: var(--font-montserrat); font-weight: 800; }
+  .bp-hero { padding-top: 5rem; }
+  :is(p, li, td) { color: inherit; }
+  /* Beats the theme's content-link rule (:is(.entry-content, ...) a:not(.wp-element-button)),
+     which would otherwise keep body links in the theme blue on the navy. */
+  main a:not(.wp-element-button) { color: var(--bp-line); }
+  main a:not(.wp-element-button):hover { color: var(--bp-line-hover); }
+  :focus-visible { outline: 2px solid var(--bp-amber); outline-offset: 3px; }
+
+  /* Hero text */
+  .bp-eyebrow {
+    font: 600 var(--wp--preset--font-size--sm) / 1 var(--bp-mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--bp-line);
+  }
+  .bp-lead,
+  .bp-price-line,
+  .bp-then { color: var(--bp-ink-dim); }
+  .bp-price-line strong { color: var(--wp--preset--color--base); }
+
+  /* The mockup's 44px button needs line-height 1; the global button style leaves it inherited */
+  .wp-block-button .wp-block-button__link { line-height: 1; border-radius: 6px; }
+
+  /* Cyan accent button; the theme's outline style stays an outline */
+  .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+    background: var(--bp-line);
+    border-color: var(--bp-line);
+    color: var(--wp--preset--color--main);
+  }
+  .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+    background: var(--bp-line-hover);
+    border-color: var(--bp-line-hover);
+  }
+  .wp-block-button.is-style-outline .wp-block-button__link {
+    background: transparent;
+    border-color: var(--bp-line-dim);
+    color: var(--bp-ink);
+  }
+  .wp-block-button.is-style-outline .wp-block-button__link:hover { border-color: var(--bp-line); }
+
+  /* Spec table */
+  .bp-titleblock table { width: auto; border-collapse: collapse; font: 400 var(--wp--preset--font-size--xs) / 1.4 var(--bp-mono); color: var(--bp-ink-dim); }
+  .bp-titleblock td { border: 1px solid var(--bp-line-dim); padding: .4rem .75rem; }
+
+  /* The pricing-tiers wrapper saves with has-base-background-color (its default),
+     which core applies with !important. That is the only !important in this file:
+     it has to beat the preset's own to keep the navy page showing through. */
+  .wp-block-imagewize-pricing-tiers.has-base-background-color { background-color: transparent !important; }
+
+  /* Cards, packages, proof */
+  .bp-card,
+  .bp-pkg {
+    position: relative;
+    border: 1px solid var(--bp-line-dim);
+    border-radius: .5rem;
+    background: var(--bp-panel);
+  }
+  .bp-card p { color: var(--bp-ink-dim); }
+  .bp-ref {
+    position: absolute;
+    top: .6rem;
+    right: .9rem;
+    margin: 0;
+    font: 400 var(--wp--preset--font-size--xs) var(--bp-mono);
+    color: var(--bp-ink-dim);
+  }
+  .bp-num { color: var(--bp-line); }
+  .bp-pkg--featured {
+    border: 2px solid var(--bp-line);
+    box-shadow: 0 0 40px -12px var(--bp-line);
+  }
+  .bp-pkg--featured::before {
+    content: 'Most useful';
+    position: absolute;
+    top: -.75rem;
+    left: 1.4rem;
+    padding: .25rem .65rem;
+    border-radius: 999px;
+    background: var(--bp-line);
+    color: var(--wp--preset--color--main);
+    font: 700 var(--wp--preset--font-size--xs) var(--font-montserrat);
+  }
+  .bp-pkg { display: flex; flex-direction: column; }
+  .bp-pkg ul { flex: 1; }
+  .bp-pkg .wp-block-buttons { margin-top: auto; }
+  .bp-pkg .wp-block-button { flex: 1 1 100%; }
+  .bp-pkg .wp-block-button__link { display: block; width: 100%; text-align: center; }
+  .bp-price { color: var(--wp--preset--color--base); }
+  .bp-teacher {
+    border-left: 4px solid var(--bp-line);
+    border-radius: 0 .5rem .5rem 0;
+    background: rgb(95 208 255 / .08);
+  }
+
+  /* FAQ: core/details */
+  .bp-faq details { border-bottom: 1px solid var(--bp-line-dim); padding-block: .75rem; }
+  .bp-faq summary {
+    position: relative;
+    min-height: 44px;
+    padding-block: .9rem;
+    padding-right: 1.75rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    color: var(--wp--preset--color--base);
+  }
+  .bp-faq summary::-webkit-details-marker { display: none; }
+  .bp-faq summary::after { content: '+'; position: absolute; right: 0; top: .6rem; font-size: var(--wp--preset--font-size--2xl); color: var(--bp-line); }
+  .bp-faq details[open] summary::after { content: '\2013'; }
+  .bp-faq details p { color: var(--bp-ink-dim); }
+
+  /* Contact Form 7 */
+  .bp-form .wpcf7-form { display: grid; gap: 1rem; }
+  .bp-form .wpcf7-form p { margin: 0; }
+  .bp-form .bp-row > p { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+  .bp-form .bp-row br { display: none; }
+  .bp-form label {
+    display: block;
+    font: 600 var(--wp--preset--font-size--xs) / 1.3 var(--bp-mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--bp-ink-dim);
+  }
+  .bp-form :is(input[type='text'], input[type='email'], input[type='url'], select, textarea) {
+    display: block;
+    width: 100%;
+    margin-top: .4rem;
+    padding: .75rem .9rem;
+    border: 1px solid var(--bp-line-dim);
+    border-radius: .4rem;
+    background: var(--bp-panel);
+    color: var(--bp-ink);
+    font: 400 var(--wp--preset--font-size--base) var(--font-open-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .bp-form :is(input, select, textarea):focus { border-color: var(--bp-line); }
+  .bp-form .wpcf7-acceptance label {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    font: 400 var(--wp--preset--font-size--sm) / 1.5 var(--font-open-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .bp-form input[type='checkbox'] { margin-top: .25rem; accent-color: var(--bp-line); }
+  .bp-form .wpcf7-submit {
+    justify-self: start;
+    cursor: pointer;
+    border: 0;
+    border-radius: .4rem;
+    padding: .9rem 1.5rem;
+    background: var(--bp-line);
+    color: var(--wp--preset--color--main);
+    font: 700 var(--wp--preset--font-size--base) / 1 var(--font-montserrat);
+  }
+  .bp-form .wpcf7-submit:hover { background: var(--bp-line-hover); }
+  .bp-form .wpcf7-response-output { margin: 0; border-color: var(--bp-line-dim); color: var(--bp-ink); }
+  .bp-form .wpcf7-not-valid-tip { color: var(--bp-amber); }
+}
+
+@media (max-width: 781px) {
+  body.page-blueprint .bp-form .wpcf7-submit { justify-self: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.page-blueprint) { scroll-behavior: auto; }
+}

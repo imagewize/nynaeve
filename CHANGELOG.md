@@ -4,6 +4,68 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.11.0] - 2026-12-03
+
+### Added
+
+- **`cta` and `cta-dark` palette colours** in `theme.json` (Action `#2563eb`, Action Dark `#1d4ed8`). The service-hero button colours become theme tokens, so they are selectable in the editor and available as `--wp--preset--color--cta` / `--cta-dark`.
+
+### Changed
+
+- **One button standard, taken from the service hero.** `styles.elements.button` in `theme.json` is now radius `10px`, padding `0.8125rem 1.625rem`, Montserrat 600 at `0.9375rem`, white text on `cta`. It replaces the 4.10.0 values (6px, `0.875rem 1.5rem`, weight 700, size 1rem).
+- **Existing content follows without re-saving.** A production audit on Dec 3, 2026 found 379 of 472 buttons with inline styles (150 on 37 of 42 pages, 229 in posts), using four radii (5px, 6px, 8px/`0.5rem`, 10px). Those inline styles and the `has-primary-background-color` preset class outrank the `theme.json` defaults, so the new `resources/css/buttons.css` adds `!important` rules scoped to `body:not(.page-blueprint)` that force the radius and padding and turn primary-filled buttons `cta` blue with a `cta-dark` hover. Buttons with a custom `has-background` colour (for example the white Upwork button on the home page), `is-style-minimal` and `has-x-small-font-size` are left alone. The `!important` rules are a stopgap: drop them once page content is re-saved without inline radius and padding.
+- **`imagewize/cta-block-blue`**: the filled button is now white with `main` text and a `primary-accent` hover, and the outline button is a 2px white outline that fills white on hover. Before, a dark button and a black outline sat on the blue bar. The selectors are prefixed `body … .wp-block-buttons … .wp-element-button` so they outrank the global rule for primary-filled buttons.
+
+### Fixed
+
+- The block editor showed the old look on existing content (8px and 5px corners, brand-blue fills, a blue primary in the CTA bar), because `editor.css` does not include `app.css`. The button rules now live in `resources/css/buttons.css`, imported by both `app.css` and `editor.css`, so the editor matches the frontend.
+- `resources/js/blocks/service-hero/style.css` used hardcoded `#2563eb` and `#1d4ed8`; it now reads the `cta` / `cta-dark` tokens with the same values as fallback. `block.json` version `1.2.3` to `1.2.4` so the one-year cached stylesheet refreshes.
+
+### Technical
+
+- `resources/css/blueprint.css` pins `border-radius: 6px` on its buttons so the Blueprint page keeps the shape it had under 4.10.0. Its cyan fill and outline colours are unchanged.
+- Checked on `imagewize.test` after a production DB and uploads pull: computed styles on `/`, `/services/managed-wordpress-hosting/`, `/services/woocommerce/` (12 buttons, all 10px and 13px 26px), `/themes/` and the AI agent landing page, plus screenshots of the hosting and WooCommerce hero, pricing cards and CTA bars, and the `/themes/` outlines. Block editor on `/services/managed-wordpress-hosting/` and `/services/woocommerce/` (18 buttons, all 10px and 13px 26px, white primary in the CTA bar). Mobile (390px) on the home page, hosting, WooCommerce, `/themes/` and the AI agent page: no horizontal overflow, no tall wrapped buttons, one radius and padding per page. Not checked: the editor on posts, and tablet widths. No `update-compare` run. Known: the Blueprint page's outline buttons are 39px tall on mobile (padding from the outline style), under the usual 44px tap target; unchanged from before.
+- Audit: `results/audits/button-audit-2026-12-03.md` in the seo-strategy repo.
+
+## [4.10.0] - 2026-12-01
+
+### Added
+
+- **Button element styles in `theme.json`** (`styles.elements.button`): border radius `6px`, padding `0.875rem 1.5rem`, Montserrat (`font-family--montserrat`) 1rem, weight 700. No line height: setting it globally shortened buttons whose patterns set their own padding. Until now Nynaeve defined no button shape, so core buttons fell back to WordPress's fully rounded pill. Matches the Blueprint mockup. Fixes #181.
+
+### Changed
+
+- Every core Button on the site changes from a pill to 6px corners (colours and the outline variant are unchanged). `resources/css/blueprint.css` no longer carries its own button shape; it keeps the colour overrides, line-height 1 for the 44px mockup button and the full-width package buttons.
+
+### Technical
+
+- `update-compare` on `imagewize.test`, 4.9.0 vs this branch, 11 pages at desktop and mobile (22 shots): contact 0%, about desktop 0.01%, home desktop 0.38%, services desktop 0.42%, cases desktop 0.03%. Mobile moves where plain core buttons changed font: `cases` hero buttons wrap to three rows (page 70px taller), `about`, `home`, `services` shift by 8 to 90px. Buttons with their own pattern radius, colour and padding are unchanged. A first run with `lineHeight: 1` in `theme.json` shortened every pattern button, so line height stays inherited and is set only on the Blueprint template.
+
+### Fixed
+
+- Blueprint links (`resources/css/blueprint.css`): `body.page-blueprint main a` (specificity 0,1,2) lost to the theme's `:is(.e-content, .entry-content, ...) a:not(.wp-element-button)` (0,2,1), so body links, the form's privacy link and card links stayed `--color-primary` (#017cb6) on the navy. The rule is now `main a:not(.wp-element-button)` with a hover colour.
+
+
+## [4.9.0] - 2026-12-01
+
+### Added
+
+- **Blueprint page template** (`resources/views/template-blueprint.blade.php`, `Template Name: Blueprint`). `app/filters.php` gains `is_blueprint_template()` and a `body_class` filter that adds `page-blueprint`. `resources/views/layouts/app.blade.php` includes `sections/header-blueprint.blade.php` and `sections/footer-blueprint.blade.php` only for that template and loads `blueprint.css` only there; every other page keeps the standard header and footer.
+- **Blueprint header and footer** (`resources/views/sections/header-blueprint.blade.php`, `footer-blueprint.blade.php`): slim header with logo, three anchor links and one CTA; slim footer with logo, four links, copyright and the back-to-top button. Tailwind utilities only.
+- **`resources/css/blueprint.css`**: a separate Vite entry (`vite.config.js`), nested under `body.page-blueprint`. Own tokens for the navy palette (not in `theme.json`), theme tokens (`base`, `main`, font sizes) elsewhere, no `!important`, no side padding (core supplies it). Styling hooks for core blocks: `bp-eyebrow`, `bp-lead`, `bp-card`, `bp-ref`, `bp-pkg`, `bp-num`, `bp-teacher`, `bp-faq` (core Details), `bp-form` (Contact Form 7). Text pairs checked for WCAG AA against `#0a2540`.
+- **`imagewize/blueprint-diagram` block** (`resources/js/blocks/blueprint-diagram/`): dynamic block (`render.php`, `save` returns null). Server-rendered SVG with four inputs, a core, four outputs, STEP tags and a training band; under 760px a list replaces the SVG. All copy is block attributes with editor sidebar fields and a server-side preview.
+- **Blueprint Diagram motion** (`resources/js/blocks/blueprint-diagram/view.js`, `style.css`): dashed traces flow and the ring turns (CSS); amber and green packets travel the traces, the blocks glow in turn and the core pulses (vanilla JS on `getPointAtLength`, no GSAP). Runs only while the diagram is on screen; skipped under `prefers-reduced-motion`; the SVG is complete without it. `render.php` adds the packet circles, `.hl` outlines and the core pulse rect.
+- **JetBrains Mono 400 and 600** (`resources/fonts/jetbrains-mono-latin-*.woff2`, SIL OFL, Latin subset from `@fontsource/jetbrains-mono` 5.3.0).
+
+### Technical
+
+- Verified on `imagewize.test` (Dec 1): page renders with the Blueprint class, diagram, form and FAQPage JSON-LD; no horizontal overflow at 390, 768 and 1280px; diagram/list swap at 760px.
+- Diagram motion checked in Chromium: packets follow the traces, no console errors.
+- Page draft passes Sentinel (without the trailing JSON-LD `wp:html` block, the known false positive). The `pricing-tiers` wrapper must carry `has-base-background-color has-background` to validate; `blueprint.css` neutralises that white with one scoped `!important` (core applies the preset with `!important`).
+- Block editor: 159 blocks on the page, 0 invalid, 0 missing, no console errors.
+- `update-compare` (production-equivalent theme 4.8.4 vs this branch, local, 9 pages at desktop and mobile): 0 of 18 shots over 0.5%. Blade's compiled-view cache must be cleared (`wp acorn view:clear`) after swapping theme files, or the compare reads stale layouts.
+- Matched the mockup: hero top padding, Montserrat 800 headings, 6px square-ish buttons (`blueprint.css`).
+
 ## [4.8.4] - 2026-11-30
 
 ### Fixed

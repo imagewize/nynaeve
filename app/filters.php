@@ -131,3 +131,22 @@ add_filter('style_loader_tag', function ($html, $handle) {
 
     return $html;
 }, 10, 2);
+
+/**
+ * Blueprint landing template: true when the Blueprint page template is active.
+ */
+function is_blueprint_template(): bool
+{
+    return is_page() && str_contains((string) get_page_template_slug(), 'template-blueprint');
+}
+
+/**
+ * Add the scoping class used by the Blueprint styles.
+ */
+add_filter('body_class', function (array $classes) {
+    if (is_blueprint_template()) {
+        $classes[] = 'page-blueprint';
+    }
+
+    return $classes;
+});

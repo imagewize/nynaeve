@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.8.4
+Stable tag: 4.11.0
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,23 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.11.0 - 12/03/26 =
+* FEATURE: One button style across the site, taken from the service hero: 10px corners, 13px by 26px padding, Montserrat 600 at 15px, white text on a new Action blue (#2563eb, with a darker hover). It is added to the editor palette as Action and Action Dark.
+* FEATURE: Existing buttons follow it without re-saving pages. Inline corner radii (5px, 8px, 0.5rem) and padding on page and post buttons are overridden, and primary-filled buttons turn Action blue. Buttons with a deliberate custom colour, minimal buttons and x-small buttons are unchanged.
+* FEATURE: In the blue CTA bar the primary button is now white with dark text and the secondary is a white outline, instead of a dark button and a black outline.
+* FIXED: The block editor now shows the same button look as the site on existing pages and posts, instead of the old corners and colours.
+* FIXED: The service hero reads the same Action colours instead of hardcoded hex values, so the hero and the rest of the site can no longer drift apart.
+* TECHNICAL: Blueprint keeps its 6px corners. Service Hero block version 1.2.4 so cached stylesheets refresh.
+
+= 4.10.0 - 12/01/26 =
+* FEATURE: Buttons are now defined once in theme.json: 6px corners, Montserrat 700, 14px by 24px padding. WordPress core's pill default no longer applies, so every core Button on the site changes shape.
+* FIXED: Body links on the Blueprint template were the theme blue instead of the cyan accent, because the theme's content-link rule outranked the Blueprint rule. Links and their hover now use the accent colour.
+
+= 4.9.0 - 12/01/26 =
+* FEATURE: Blueprint page template: a dark blueprint look for landing pages with a slim header (logo, three anchors, one button) and a slim footer. It is scoped to the template, so every other page looks the same.
+* FEATURE: New Blueprint Diagram block: an inputs, core and outputs flow drawn as server-rendered SVG, with a plain list on phones. All labels are editable in the block sidebar.
+* FEATURE: JetBrains Mono (400, 600) is now self-hosted for the Blueprint template.
 
 = 4.8.4 - 11/30/26 =
 * FIX: Newsletter signup rate limits are now counted only after Brevo accepts the signup, so a Brevo timeout, 5xx or missing config (503) no longer locks the visitor out for an hour with 429.
