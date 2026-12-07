@@ -150,3 +150,28 @@ add_filter('body_class', function (array $classes) {
 
     return $classes;
 });
+
+/**
+ * Checkup landing template: true when the Checkup page template is active.
+ */
+function is_checkup_template(): bool
+{
+    return is_page() && str_contains((string) get_page_template_slug(), 'template-checkup');
+}
+
+/**
+ * Add the scoping class used by the Checkup styles.
+ */
+add_filter('body_class', function (array $classes) {
+    if (is_checkup_template()) {
+        $classes[] = 'page-checkup';
+    }
+
+    return $classes;
+});
+
+/**
+ * Checkup template: the page is navy, so the Min auditor paints its scan reports
+ * dark too (it otherwise renders a light report panel).
+ */
+add_filter('min_report_theme', fn () => is_checkup_template() ? 'dark' : 'light');

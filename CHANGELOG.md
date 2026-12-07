@@ -4,6 +4,16 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.12.0] - 2026-12-07
+
+### Added
+
+- **Checkup page template** (`template-checkup.blade.php`, body class `page-checkup`) and **`resources/css/checkup.css`**, a separate Vite entry loaded only on that template. Same approach as Blueprint: own navy tokens (not in `theme.json`), core blocks plus class hooks, standard header and footer. Layout follows the page mockup: 1160px wrap, mono "Fig. N" eyebrows with a leading rule, left-aligned headings, a two-up "why it matters" with an overlap diagram, a numbered 3-up feature grid, a gradient CTA panel, pill-style FAQ and a dashed custom-quote strip. Dark rules apply inside `.cu-section` only, so content not yet converted keeps its light styling. The class contract is in the file header. One `!important` (the `pricing-tiers` wrapper's `has-base-background-color`). Also hosts Min's example report (`.iw-sample-report`): headings and links inside it keep the report's own colours.
+
+### Changed
+
+- **`buttons.css`**: the fill-button colour rules now skip `.page-checkup` as well as `.page-blueprint`; radius and padding stay unified.
+
 ## [4.11.2] - 2026-12-03
 
 ### Security
