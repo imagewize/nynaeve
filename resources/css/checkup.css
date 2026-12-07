@@ -216,7 +216,9 @@ body.page-checkup main {
     color: var(--cu-cyan);
   }
   .cu-section .wp-block-columns { gap: clamp(20px, 2.4vw, 32px); }
-  .cu-section .wp-block-column > .cu-card { height: 100%; }
+  /* Fill the column only when the card is alone in it: with two stacked cards (the
+     feature-list-grid) 100% each made the second overflow onto whatever follows. */
+  .cu-section .wp-block-column > .cu-card:only-child { height: 100%; }
   .cu-note {
     margin-bottom: 40px;
     border-left: 4px solid var(--cu-amber);
