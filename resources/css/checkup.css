@@ -3,26 +3,31 @@
  *
  * Loaded only by the Checkup page template (see layouts/app.blade.php) and
  * scoped under body.page-checkup, so no other page changes. The standard
- * header and footer stay; the navy field covers <main> only.
+ * header and footer stay. Values follow the page mockup (1160px wrap, mono
+ * "Fig. N" eyebrows, left-aligned headings).
  *
- * Reused theme tokens: base (white text), main (text on the cyan accent).
  * Own tokens below exist only because the navy palette is not in theme.json.
- * Contrast on --cu: ink 12.8, ink-dim 7.1, cyan 8.8, amber 8.8.
+ * Contrast on --cu: ink 12.8, dim 7.1, cyan 8.8, amber 8.8, mint 11.
  * --cu-line-dim is for borders only, never text.
  *
+ * Dark rules apply inside .cu-section only, so content that has not been
+ * converted to these classes keeps its light styling.
+ *
  * Class contract for the page (core blocks plus a class):
- *   .cu-section(--deep)   full-width group; --deep is the darker band
- *   .cu-eyebrow           "Fig. N" label above a heading
- *   .cu-lead, .cu-fine    intro paragraph, small print
- *   .cu-features, .cu-feature   numbered feature grid (group of groups)
- *   .cu-card, .cu-tag     card, and its chip
- *   .cu-band              CTA band (group)
- *   .cu-table             core/table, stacks on mobile via data-label
- *   .cu-faq               group of core/details
- *   .cu-pricing           wrapper around imagewize/pricing-tiers
- *   .cu-price(--pop)      a tier card; --pop adds the badge
- *   .cu-custom            custom-quote strip
- *   .cu-news              wrapper around imagewize/newsletter-signup
+ *   .cu-section(--deep)        full-width group; direct children are capped at the 1160px wrap
+ *   .cu-eyebrow                "Fig. N" label above a heading (paragraph)
+ *   .cu-head(--center)         group holding eyebrow, heading and .cu-sub
+ *   .cu-split, .cu-overlap(__fig|__diagram|__row|__join), .cu-pill(--core)   "why it matters" two-up and its diagram
+ *   .cu-features, .cu-feature(__n)   numbered 3-up grid
+ *   .cu-prose-grid             two paragraphs side by side
+ *   .cu-table                  core/table (figure); scrolls sideways on narrow screens
+ *   .cu-card, .cu-tag          card and its chip
+ *   .cu-band                   gradient CTA panel (text group + buttons)
+ *   .cu-faq                    group of core/details
+ *   .cu-pricing                wrapper around imagewize/pricing-tiers; .cu-price(--pop) tier card
+ *   .cu-custom                 dashed custom-quote strip (text group + buttons)
+ *   .cu-note                   callout with an amber edge
+ *   .cu-news                   wrapper around imagewize/newsletter-signup
  */
 
 body.page-checkup main {
@@ -30,42 +35,70 @@ body.page-checkup main {
   --cu-deep: #061c32;
   --cu-cyan: #5fd0ff;
   --cu-cyan-hover: #8fe0ff;
-  --cu-line-dim: #2a5f86;
+  --cu-line: #2a5f86;
+  --cu-line-dim: rgb(95 208 255 / .13);
   --cu-ink: #d8ecfb;
-  --cu-ink-dim: #8fb4d0;
+  --cu-dim: #8fb4d0;
   --cu-amber: #ffb454;
+  --cu-mint: #5eead4;
   --cu-panel: rgb(6 28 50 / .62);
   --cu-mono: 'JetBrains Mono', var(--font-menlo);
+  --cu-wrap: 72.5rem;
+  --cu-gutter: clamp(20px, 5vw, 48px);
 
-  /* Dark rules apply inside .cu-section only, so any content on the page
-     that has not been converted to the cu-* classes keeps its light styling. */
   .cu-section {
     background: var(--cu);
     color: var(--cu-ink);
     margin-block: 0; /* constrained layouts add a blockGap margin that shows as a white strip between bands */
-    padding-block: clamp(4rem, 8vw, 8rem);
+    padding: clamp(88px, 11vw, 152px) var(--cu-gutter);
   }
   .cu-section--deep { background: var(--cu-deep); }
+  .cu-section > * {
+    max-width: var(--cu-wrap);
+    margin-inline: auto;
+  }
   .cu-section :where(h1, h2, h3, h4) { color: var(--wp--preset--color--base); font-family: var(--font-montserrat); font-weight: 800; }
   .cu-section :is(p, li, td, th, summary) { color: inherit; }
   .cu-section a:not(.wp-element-button) { color: var(--cu-cyan); }
   .cu-section a:not(.wp-element-button):hover { color: var(--cu-cyan-hover); }
   .cu-section :focus-visible { outline: 2px solid var(--cu-amber); outline-offset: 3px; }
+  .cu-section > h2,
+  .cu-head h2 {
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+    line-height: 1.12;
+    max-width: 28ch;
+    margin: 0 0 clamp(32px, 4vw, 56px);
+  }
+  .cu-section h2.has-text-align-center { margin-inline: auto; }
+
+  /* Eyebrow: short cyan rule, mono caps */
   .cu-eyebrow {
-    font: 600 var(--wp--preset--font-size--sm) / 1 var(--cu-mono);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 22px;
+    font: 600 13px / 1 var(--cu-mono);
     letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--cu-cyan);
   }
-  .cu-lead { color: var(--cu-ink-dim); font-size: var(--wp--preset--font-size--lg); }
-  .cu-fine { color: var(--cu-ink-dim); font-size: var(--wp--preset--font-size--sm); }
+  .cu-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--cu-cyan); }
+  .cu-head--center { text-align: center; }
+  .cu-head--center .cu-eyebrow { justify-content: center; }
+  .cu-head--center .cu-eyebrow::before { display: none; }
+  .cu-head--center h2 { margin-inline: auto; }
+  .cu-head { margin-bottom: clamp(48px, 6vw, 80px); }
+  .cu-head h2 { margin-bottom: 0; }
+  .cu-sub { max-width: 62ch; margin: 24px 0 0; font-size: 1.1rem; color: var(--cu-dim); }
+  .cu-head--center .cu-sub { margin-inline: auto; }
+  .cu-fine { margin-top: 32px; color: var(--cu-dim); font-size: .95rem; }
 
   /* Buttons: cyan fill, theme outline style stays an outline */
   .cu-section .wp-block-button .wp-block-button__link { line-height: 1; border-radius: 6px; }
   .cu-section .wp-block-button:not(.is-style-outline) .wp-block-button__link {
     background: var(--cu-cyan);
     border-color: var(--cu-cyan);
-    color: var(--wp--preset--color--main);
+    color: #171b23;
   }
   .cu-section .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
     background: var(--cu-cyan-hover);
@@ -73,22 +106,92 @@ body.page-checkup main {
   }
   .cu-section .wp-block-button.is-style-outline .wp-block-button__link {
     background: transparent;
-    border-color: var(--cu-line-dim);
+    border-color: var(--cu-line);
     color: var(--cu-ink);
   }
   .cu-section .wp-block-button.is-style-outline .wp-block-button__link:hover { border-color: var(--cu-cyan); }
 
+  /* Why it matters: two-up with the diagram panel */
+  .cu-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: clamp(40px, 7vw, 112px);
+    align-items: start;
+  }
+  .cu-split > * { margin: 0; }
+  .cu-split h2 { margin-bottom: 32px; }
+  .cu-split p:not(.cu-eyebrow):not(.cu-pill):not(.cu-overlap__fig) { color: var(--cu-dim); font-size: 1.08rem; }
+  .cu-overlap {
+    border: 1px solid var(--cu-line-dim);
+    border-radius: 16px;
+    background: var(--cu-panel);
+    padding: clamp(28px, 3vw, 44px);
+  }
+  .cu-split .cu-overlap > p:last-child { margin: 0; font-size: 1rem; color: var(--cu-ink); }
+  .cu-overlap__fig { margin: 0 0 26px; font: 400 12px / 1.4 var(--cu-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cu-dim); }
+  .cu-overlap__diagram { display: grid; gap: 14px; margin-bottom: 30px; }
+  .cu-overlap__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cu-overlap__join {
+    height: 28px;
+    margin: 0 25%;
+    border: 1px dashed var(--cu-line);
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+  }
+  .cu-pill {
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--cu-line);
+    border-radius: 8px;
+    background: rgb(10 37 64 / .8);
+    font: 600 13px / 1.4 var(--cu-mono);
+    text-align: center;
+    color: #fff;
+  }
+  .cu-pill--core { border-color: var(--cu-cyan); background: rgb(95 208 255 / .08); color: var(--cu-cyan); }
+
   /* Numbered features */
-  .cu-features { counter-reset: cu-feature; }
-  .cu-feature { counter-increment: cu-feature; border-top: 1px solid var(--cu-line-dim); padding-top: 1rem; }
-  .cu-feature::before {
-    content: counter(cu-feature, decimal-leading-zero);
-    display: block;
-    margin-bottom: .5rem;
-    font: 600 var(--wp--preset--font-size--sm) / 1 var(--cu-mono);
+  .cu-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(28px, 4vw, 64px);
+    row-gap: clamp(36px, 4vw, 56px);
+  }
+  .cu-features > * { margin: 0; }
+  .cu-feature { padding-top: 28px; border-top: 1px solid var(--cu-line); }
+  .cu-feature__n { margin: 0; font: 400 13px / 1 var(--cu-mono); letter-spacing: .1em; color: var(--cu-cyan); }
+  .cu-feature h3 { margin: 16px 0 10px; font-size: 1.15rem; line-height: 1.3; }
+  .cu-feature p:not(.cu-feature__n) { margin: 0; color: var(--cu-dim); font-size: 15.5px; line-height: 1.65; }
+
+  /* Scope: prose pair, then the table */
+  .cu-prose-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 5vw, 72px);
+    margin-bottom: clamp(48px, 6vw, 80px);
+  }
+  .cu-prose-grid p { margin: 0; color: var(--cu-dim); font-size: 1.05rem; }
+  .cu-table {
+    margin: 0;
+    overflow-x: auto;
+    border: 1px solid var(--cu-line-dim);
+    border-radius: 16px;
+    background: var(--cu-panel);
+  }
+  .cu-table table { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: 15.5px; }
+  .cu-table :is(th, td) { border: 0; border-bottom: 1px solid var(--cu-line-dim); padding: 22px 28px; text-align: left; vertical-align: top; line-height: 1.5; }
+  .cu-table tbody tr:last-child td { border-bottom: 0; }
+  .cu-table thead th {
+    padding-block: 18px;
+    background: rgb(6 28 50 / .9);
+    font: 600 12px / 1.3 var(--cu-mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
     color: var(--cu-cyan);
   }
-  .cu-feature p { color: var(--cu-ink-dim); }
+  .cu-table tbody td:first-child { color: #fff; font-weight: 700; width: 30%; }
+  .cu-yes { color: var(--cu-mint); font-weight: 600; }
+  .cu-no { color: var(--cu-amber); font-weight: 600; }
 
   /* Cards */
   .cu-card,
@@ -97,55 +200,80 @@ body.page-checkup main {
     border: 1px solid var(--cu-line-dim);
     border-radius: 14px;
     background: var(--cu-panel);
-    padding: 1.75rem;
+    padding: clamp(28px, 3vw, 44px);
   }
-  .cu-card p { color: var(--cu-ink-dim); }
+  .cu-card h3 { margin: 24px 0 12px; font-size: 1.3rem; line-height: 1.25; }
+  .cu-card p:not(.cu-tag) { margin: 0; color: var(--cu-dim); font-size: 16px; }
   .cu-tag {
     display: inline-block;
     margin: 0;
-    padding: .25rem .6rem;
-    border: 1px solid var(--cu-line-dim);
+    padding: 7px 12px;
+    border: 1px solid var(--cu-line);
     border-radius: 999px;
-    font: 600 var(--wp--preset--font-size--xs) / 1.2 var(--cu-mono);
-    letter-spacing: .08em;
+    font: 600 11.5px / 1.2 var(--cu-mono);
+    letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--cu-cyan);
   }
-
-  /* CTA band and custom-quote strip */
-  .cu-band,
-  .cu-custom {
-    border: 1px solid var(--cu-line-dim);
-    border-radius: 14px;
+  .cu-section .wp-block-columns { gap: clamp(20px, 2.4vw, 32px); }
+  .cu-section .wp-block-column > .cu-card { height: 100%; }
+  .cu-note {
+    margin-bottom: 40px;
+    border-left: 4px solid var(--cu-amber);
+    border-radius: 0 14px 14px 0;
     background: var(--cu-panel);
-    padding: clamp(1.5rem, 4vw, 3rem);
+    padding: 1.5rem;
   }
-  .cu-custom { margin-top: 2rem; }
+  .cu-note p { margin: 0; color: var(--cu-ink); }
 
-  /* Comparison table */
-  .cu-table table { width: 100%; border-collapse: collapse; }
-  .cu-table :is(th, td) { border: 0; border-bottom: 1px solid var(--cu-line-dim); padding: .9rem 1rem; text-align: left; vertical-align: top; }
-  .cu-table thead th { font: 600 var(--wp--preset--font-size--xs) / 1.3 var(--cu-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cu-ink-dim); }
-  .cu-table tbody th { color: var(--wp--preset--color--base); font-weight: 700; }
-  .cu-yes { color: var(--cu-cyan); font-weight: 700; }
-  .cu-no { color: var(--cu-amber); font-weight: 700; }
+  /* CTA band */
+  .cu-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) auto;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+    border: 1px solid var(--cu-line);
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgb(1 124 182 / .34), rgb(6 28 50 / .7) 60%);
+    padding: clamp(36px, 6vw, 88px);
+  }
+  .cu-band > * { margin: 0; }
+  .cu-band h2 { max-width: 20ch; margin: 0 0 24px; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.12; }
+  .cu-band p:not(.cu-eyebrow) { max-width: 56ch; margin: 0; color: var(--cu-ink); font-size: 1.08rem; }
 
   /* FAQ: core/details */
-  .cu-faq details { border-bottom: 1px solid var(--cu-line-dim); padding-block: .75rem; }
+  .cu-faq { max-width: 860px; margin-inline: auto; border-top: 1px solid var(--cu-line); }
+  .cu-faq details { border-bottom: 1px solid var(--cu-line-dim); }
   .cu-faq summary {
-    position: relative;
-    min-height: 44px;
-    padding-block: .9rem;
-    padding-right: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 0;
     cursor: pointer;
     list-style: none;
     font-weight: 700;
-    color: var(--wp--preset--color--base);
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: #fff;
   }
   .cu-faq summary::-webkit-details-marker { display: none; }
-  .cu-faq summary::after { content: '+'; position: absolute; right: 0; top: .6rem; font-size: var(--wp--preset--font-size--2xl); color: var(--cu-cyan); }
-  .cu-faq details[open] summary::after { content: '\2013'; }
-  .cu-faq details p { color: var(--cu-ink-dim); }
+  .cu-faq summary:hover { color: var(--cu-cyan); }
+  .cu-faq summary::after {
+    content: '+';
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--cu-line);
+    border-radius: 50%;
+    font: 400 20px var(--cu-mono);
+    color: var(--cu-cyan);
+    transition: transform .25s, background .25s;
+  }
+  .cu-faq details[open] summary::after { transform: rotate(45deg); background: rgb(95 208 255 / .1); }
+  .cu-faq details p { max-width: 70ch; margin: 0; padding: 0 60px 30px 0; color: var(--cu-dim); font-size: 1.02rem; }
 
   /* Pricing tiers: the block saves has-base-background-color, which core
      applies with !important. That is the only !important in this file; it
@@ -157,9 +285,24 @@ body.page-checkup main {
   .cu-price .wp-block-buttons { margin-top: auto; }
   .cu-price .wp-block-button { flex: 1 1 100%; }
   .cu-price .wp-block-button__link { display: block; width: 100%; text-align: center; }
-  .cu-price--pop { border: 2px solid var(--cu-cyan); box-shadow: 0 0 40px -12px var(--cu-cyan); background: var(--cu-panel); }
+  .cu-price--pop { border: 2px solid var(--cu-cyan); box-shadow: 0 0 40px -12px var(--cu-cyan); }
   /* The "Most popular" pill is text inside the block, so no ::before badge here */
   .cu-price :is(p, .pricing-feature-item) { color: var(--cu-ink); }
+
+  /* Custom quote strip */
+  .cu-custom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    margin-top: clamp(28px, 3vw, 40px);
+    border: 1px dashed var(--cu-line);
+    border-radius: 16px;
+    padding: clamp(28px, 4vw, 48px);
+  }
+  .cu-custom > * { margin: 0; }
+  .cu-custom h3 { margin-bottom: 12px; font-size: 1.5rem; }
+  .cu-custom p { margin: 0; color: var(--cu-dim); }
 
   /* Newsletter signup: the block paints its own light card, so restate it dark */
   .cu-news .wp-block-imagewize-newsletter-signup {
@@ -175,19 +318,28 @@ body.page-checkup main {
   }
   .cu-news :is(input):focus { border-color: var(--cu-cyan); }
   .cu-news label,
-  .cu-news .newsletter-signup__intro p { color: var(--cu-ink-dim); }
+  .cu-news .newsletter-signup__intro p { color: var(--cu-dim); }
   .cu-news input[type='checkbox'] { accent-color: var(--cu-cyan); }
-  .cu-news .newsletter-signup__button { background: var(--cu-cyan); color: var(--wp--preset--color--main); }
+  .cu-news .newsletter-signup__button { background: var(--cu-cyan); color: #171b23; }
   .cu-news .newsletter-signup__button:hover { background: var(--cu-cyan-hover); }
+
+  /* "What this audit tests" cards (imagewize/feature-list-grid) */
+  .cu-section .wp-block-imagewize-feature-list-grid .wp-block-group.feature-list-grid__card {
+    border: 1px solid var(--cu-line-dim);
+    background: var(--cu-panel);
+  }
+  .cu-section .feature-list-grid__card h3 { margin-top: 0; }
+  .cu-section .feature-list-grid__card p { color: var(--cu-dim); }
+  .cu-section .feature-list-grid__card li { color: var(--cu-ink); }
+}
+
+@media (max-width: 1024px) {
+  body.page-checkup main .cu-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 781px) {
-  /* Table stacks: each cell shows its column name from data-label */
-  body.page-checkup .cu-table :is(table, thead, tbody, tr, th, td) { display: block; }
-  body.page-checkup .cu-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  body.page-checkup .cu-table td[data-label]::before {
-    content: attr(data-label) ': ';
-    font-weight: 700;
-    color: var(--wp--preset--color--base);
-  }
+  body.page-checkup main :is(.cu-split, .cu-prose-grid, .cu-band, .cu-custom, .cu-features) { grid-template-columns: minmax(0, 1fr); }
+  body.page-checkup main .cu-eyebrow { font-size: 11px; letter-spacing: .1em; gap: 10px; }
+  body.page-checkup main .cu-eyebrow::before { width: 18px; }
+  body.page-checkup main .cu-faq details p { padding-right: 0; }
 }
