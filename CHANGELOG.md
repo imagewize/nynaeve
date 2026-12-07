@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.12.1] - 2026-12-07
+
+### Fixed
+
+- **Checkup template**: cards stretched to 100% of their column, so a column holding two stacked cards (the "What this audit tests" feature grid) pushed the second card out of the grid and the note bar below it landed on top of it. The 100% height now applies only to a card that is alone in its column.
+
 ## [4.12.0] - 2026-12-07
 
 ### Added
