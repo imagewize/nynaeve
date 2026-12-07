@@ -169,3 +169,9 @@ add_filter('body_class', function (array $classes) {
 
     return $classes;
 });
+
+/**
+ * Checkup template: the page is navy, so the Min auditor paints its scan reports
+ * dark too (it otherwise renders a light report panel).
+ */
+add_filter('min_report_theme', fn () => is_checkup_template() ? 'dark' : 'light');
