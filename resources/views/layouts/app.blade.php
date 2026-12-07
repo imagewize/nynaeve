@@ -10,6 +10,9 @@
     @if (\App\is_blueprint_template())
       @vite(['resources/css/blueprint.css'])
     @endif
+    @if (\App\is_checkup_template())
+      @vite(['resources/css/checkup.css'])
+    @endif
   </head>
 
   <body @php(body_class())>

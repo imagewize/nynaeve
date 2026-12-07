@@ -150,3 +150,22 @@ add_filter('body_class', function (array $classes) {
 
     return $classes;
 });
+
+/**
+ * Checkup landing template: true when the Checkup page template is active.
+ */
+function is_checkup_template(): bool
+{
+    return is_page() && str_contains((string) get_page_template_slug(), 'template-checkup');
+}
+
+/**
+ * Add the scoping class used by the Checkup styles.
+ */
+add_filter('body_class', function (array $classes) {
+    if (is_checkup_template()) {
+        $classes[] = 'page-checkup';
+    }
+
+    return $classes;
+});
