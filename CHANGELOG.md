@@ -6,7 +6,7 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ### Added
 
-- **Checkup page template** (`template-checkup.blade.php`, body class `page-checkup`) and **`resources/css/checkup.css`**, a separate Vite entry loaded only on that template. Same approach as Blueprint: own navy tokens (not in `theme.json`), core blocks plus class hooks, standard header and footer. Dark rules apply inside `.cu-section` only, so content not yet converted keeps its light styling. Hooks: `cu-section(--deep)`, `cu-eyebrow`, `cu-lead`, `cu-fine`, `cu-features`/`cu-feature` (numbered), `cu-card`/`cu-tag`, `cu-band`, `cu-table` (stacks on mobile), `cu-faq` (core Details), `cu-pricing`/`cu-price(--pop)`, `cu-custom`, `cu-news`. One `!important` (the `pricing-tiers` wrapper's `has-base-background-color`).
+- **Checkup page template** (`template-checkup.blade.php`, body class `page-checkup`) and **`resources/css/checkup.css`**, a separate Vite entry loaded only on that template. Same approach as Blueprint: own navy tokens (not in `theme.json`), core blocks plus class hooks, standard header and footer. Layout follows the page mockup: 1160px wrap, mono "Fig. N" eyebrows with a leading rule, left-aligned headings, a two-up "why it matters" with an overlap diagram, a numbered 3-up feature grid, a gradient CTA panel, pill-style FAQ and a dashed custom-quote strip. Dark rules apply inside `.cu-section` only, so content not yet converted keeps its light styling. The class contract is in the file header. One `!important` (the `pricing-tiers` wrapper's `has-base-background-color`).
 
 ### Changed
 
