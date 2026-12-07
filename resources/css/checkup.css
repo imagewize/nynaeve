@@ -42,6 +42,7 @@ body.page-checkup main {
   .cu-section {
     background: var(--cu);
     color: var(--cu-ink);
+    margin-block: 0; /* constrained layouts add a blockGap margin that shows as a white strip between bands */
     padding-block: clamp(4rem, 8vw, 8rem);
   }
   .cu-section--deep { background: var(--cu-deep); }
@@ -156,29 +157,28 @@ body.page-checkup main {
   .cu-price .wp-block-buttons { margin-top: auto; }
   .cu-price .wp-block-button { flex: 1 1 100%; }
   .cu-price .wp-block-button__link { display: block; width: 100%; text-align: center; }
-  .cu-price--pop { border: 2px solid var(--cu-cyan); box-shadow: 0 0 40px -12px var(--cu-cyan); }
-  .cu-price--pop::before {
-    content: 'Most popular';
-    position: absolute;
-    top: -.75rem;
-    left: 1.4rem;
-    padding: .25rem .65rem;
-    border-radius: 999px;
-    background: var(--cu-cyan);
-    color: var(--wp--preset--color--main);
-    font: 700 var(--wp--preset--font-size--xs) var(--font-montserrat);
-  }
+  .cu-price--pop { border: 2px solid var(--cu-cyan); box-shadow: 0 0 40px -12px var(--cu-cyan); background: var(--cu-panel); }
+  /* The "Most popular" pill is text inside the block, so no ::before badge here */
+  .cu-price :is(p, .pricing-feature-item) { color: var(--cu-ink); }
 
-  /* Newsletter signup */
-  .cu-news :is(input[type='text'], input[type='email']) {
+  /* Newsletter signup: the block paints its own light card, so restate it dark */
+  .cu-news .wp-block-imagewize-newsletter-signup {
     border: 1px solid var(--cu-line-dim);
-    border-radius: .4rem;
     background: var(--cu-panel);
     color: var(--cu-ink);
   }
+  .cu-news :is(input[type='text'], input[type='email']) {
+    border: 1px solid var(--cu-line-dim);
+    border-radius: .4rem;
+    background: var(--cu-deep);
+    color: var(--cu-ink);
+  }
   .cu-news :is(input):focus { border-color: var(--cu-cyan); }
-  .cu-news label { color: var(--cu-ink-dim); }
+  .cu-news label,
+  .cu-news .newsletter-signup__intro p { color: var(--cu-ink-dim); }
   .cu-news input[type='checkbox'] { accent-color: var(--cu-cyan); }
+  .cu-news .newsletter-signup__button { background: var(--cu-cyan); color: var(--wp--preset--color--main); }
+  .cu-news .newsletter-signup__button:hover { background: var(--cu-cyan-hover); }
 }
 
 @media (max-width: 781px) {
