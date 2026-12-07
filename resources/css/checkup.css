@@ -323,6 +323,12 @@ body.page-checkup main {
   .cu-news .newsletter-signup__button { background: var(--cu-cyan); color: #171b23; }
   .cu-news .newsletter-signup__button:hover { background: var(--cu-cyan-hover); }
 
+  /* Example report (Min's `.iw-sample-report`): the plugin supplies a light surface for the
+     report body, so undo the dark-section heading and link colours inside it. */
+  .cu-section .iw-sample-report :where(h1, h2, h3, h4) { color: inherit; }
+  .cu-section .iw-sample-report a:not(.wp-element-button) { color: var(--brand-dark, #026492); }
+  .cu-section .iw-sample-report a:not(.wp-element-button):hover { color: var(--brand, #017cb6); }
+
   /* "What this audit tests" cards (imagewize/feature-list-grid) */
   .cu-section .wp-block-imagewize-feature-list-grid .wp-block-group.feature-list-grid__card {
     border: 1px solid var(--cu-line-dim);
