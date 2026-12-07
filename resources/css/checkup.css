@@ -311,7 +311,7 @@ body.page-checkup main {
     color: var(--cu-ink);
   }
   .cu-news :is(input[type='text'], input[type='email']) {
-    border: 1px solid var(--cu-line-dim);
+    border: 1px solid var(--cu-line);
     border-radius: .4rem;
     background: var(--cu-deep);
     color: var(--cu-ink);
