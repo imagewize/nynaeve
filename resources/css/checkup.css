@@ -1,0 +1,192 @@
+/**
+ * Checkup page styles (WooCommerce checkup landing page)
+ *
+ * Loaded only by the Checkup page template (see layouts/app.blade.php) and
+ * scoped under body.page-checkup, so no other page changes. The standard
+ * header and footer stay; the navy field covers <main> only.
+ *
+ * Reused theme tokens: base (white text), main (text on the cyan accent).
+ * Own tokens below exist only because the navy palette is not in theme.json.
+ * Contrast on --cu: ink 12.8, ink-dim 7.1, cyan 8.8, amber 8.8.
+ * --cu-line-dim is for borders only, never text.
+ *
+ * Class contract for the page (core blocks plus a class):
+ *   .cu-section(--deep)   full-width group; --deep is the darker band
+ *   .cu-eyebrow           "Fig. N" label above a heading
+ *   .cu-lead, .cu-fine    intro paragraph, small print
+ *   .cu-features, .cu-feature   numbered feature grid (group of groups)
+ *   .cu-card, .cu-tag     card, and its chip
+ *   .cu-band              CTA band (group)
+ *   .cu-table             core/table, stacks on mobile via data-label
+ *   .cu-faq               group of core/details
+ *   .cu-pricing           wrapper around imagewize/pricing-tiers
+ *   .cu-price(--pop)      a tier card; --pop adds the badge
+ *   .cu-custom            custom-quote strip
+ *   .cu-news              wrapper around imagewize/newsletter-signup
+ */
+
+body.page-checkup main {
+  --cu: #0a2540;
+  --cu-deep: #061c32;
+  --cu-cyan: #5fd0ff;
+  --cu-cyan-hover: #8fe0ff;
+  --cu-line-dim: #2a5f86;
+  --cu-ink: #d8ecfb;
+  --cu-ink-dim: #8fb4d0;
+  --cu-amber: #ffb454;
+  --cu-panel: rgb(6 28 50 / .62);
+  --cu-mono: 'JetBrains Mono', var(--font-menlo);
+
+  background-color: var(--cu);
+  color: var(--cu-ink);
+
+  :where(h1, h2, h3, h4) { color: var(--wp--preset--color--base); font-family: var(--font-montserrat); font-weight: 800; }
+  :is(p, li, td, th, summary) { color: inherit; }
+  a:not(.wp-element-button) { color: var(--cu-cyan); }
+  a:not(.wp-element-button):hover { color: var(--cu-cyan-hover); }
+  :focus-visible { outline: 2px solid var(--cu-amber); outline-offset: 3px; }
+
+  /* Sections */
+  .cu-section { background: var(--cu); padding-block: clamp(4rem, 8vw, 8rem); }
+  .cu-section--deep { background: var(--cu-deep); }
+  .cu-eyebrow {
+    font: 600 var(--wp--preset--font-size--sm) / 1 var(--cu-mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--cu-cyan);
+  }
+  .cu-lead { color: var(--cu-ink-dim); font-size: var(--wp--preset--font-size--lg); }
+  .cu-fine { color: var(--cu-ink-dim); font-size: var(--wp--preset--font-size--sm); }
+
+  /* Buttons: cyan fill, theme outline style stays an outline */
+  .wp-block-button .wp-block-button__link { line-height: 1; border-radius: 6px; }
+  .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+    background: var(--cu-cyan);
+    border-color: var(--cu-cyan);
+    color: var(--wp--preset--color--main);
+  }
+  .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+    background: var(--cu-cyan-hover);
+    border-color: var(--cu-cyan-hover);
+  }
+  .wp-block-button.is-style-outline .wp-block-button__link {
+    background: transparent;
+    border-color: var(--cu-line-dim);
+    color: var(--cu-ink);
+  }
+  .wp-block-button.is-style-outline .wp-block-button__link:hover { border-color: var(--cu-cyan); }
+
+  /* Numbered features */
+  .cu-features { counter-reset: cu-feature; }
+  .cu-feature { counter-increment: cu-feature; border-top: 1px solid var(--cu-line-dim); padding-top: 1rem; }
+  .cu-feature::before {
+    content: counter(cu-feature, decimal-leading-zero);
+    display: block;
+    margin-bottom: .5rem;
+    font: 600 var(--wp--preset--font-size--sm) / 1 var(--cu-mono);
+    color: var(--cu-cyan);
+  }
+  .cu-feature p { color: var(--cu-ink-dim); }
+
+  /* Cards */
+  .cu-card,
+  .cu-price {
+    position: relative;
+    border: 1px solid var(--cu-line-dim);
+    border-radius: 14px;
+    background: var(--cu-panel);
+    padding: 1.75rem;
+  }
+  .cu-card p { color: var(--cu-ink-dim); }
+  .cu-tag {
+    display: inline-block;
+    margin: 0;
+    padding: .25rem .6rem;
+    border: 1px solid var(--cu-line-dim);
+    border-radius: 999px;
+    font: 600 var(--wp--preset--font-size--xs) / 1.2 var(--cu-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--cu-cyan);
+  }
+
+  /* CTA band and custom-quote strip */
+  .cu-band,
+  .cu-custom {
+    border: 1px solid var(--cu-line-dim);
+    border-radius: 14px;
+    background: var(--cu-panel);
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+  .cu-custom { margin-top: 2rem; }
+
+  /* Comparison table */
+  .cu-table table { width: 100%; border-collapse: collapse; }
+  .cu-table :is(th, td) { border: 0; border-bottom: 1px solid var(--cu-line-dim); padding: .9rem 1rem; text-align: left; vertical-align: top; }
+  .cu-table thead th { font: 600 var(--wp--preset--font-size--xs) / 1.3 var(--cu-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cu-ink-dim); }
+  .cu-table tbody th { color: var(--wp--preset--color--base); font-weight: 700; }
+  .cu-yes { color: var(--cu-cyan); font-weight: 700; }
+  .cu-no { color: var(--cu-amber); font-weight: 700; }
+
+  /* FAQ: core/details */
+  .cu-faq details { border-bottom: 1px solid var(--cu-line-dim); padding-block: .75rem; }
+  .cu-faq summary {
+    position: relative;
+    min-height: 44px;
+    padding-block: .9rem;
+    padding-right: 1.75rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    color: var(--wp--preset--color--base);
+  }
+  .cu-faq summary::-webkit-details-marker { display: none; }
+  .cu-faq summary::after { content: '+'; position: absolute; right: 0; top: .6rem; font-size: var(--wp--preset--font-size--2xl); color: var(--cu-cyan); }
+  .cu-faq details[open] summary::after { content: '\2013'; }
+  .cu-faq details p { color: var(--cu-ink-dim); }
+
+  /* Pricing tiers: the block saves has-base-background-color, which core
+     applies with !important. That is the only !important in this file; it
+     has to beat the preset's own to keep the navy showing through. */
+  .cu-pricing .wp-block-imagewize-pricing-tiers.has-base-background-color,
+  .cu-pricing.has-base-background-color { background-color: transparent !important; }
+  .cu-price { display: flex; flex-direction: column; }
+  .cu-price ul { flex: 1; }
+  .cu-price .wp-block-buttons { margin-top: auto; }
+  .cu-price .wp-block-button { flex: 1 1 100%; }
+  .cu-price .wp-block-button__link { display: block; width: 100%; text-align: center; }
+  .cu-price--pop { border: 2px solid var(--cu-cyan); box-shadow: 0 0 40px -12px var(--cu-cyan); }
+  .cu-price--pop::before {
+    content: 'Most popular';
+    position: absolute;
+    top: -.75rem;
+    left: 1.4rem;
+    padding: .25rem .65rem;
+    border-radius: 999px;
+    background: var(--cu-cyan);
+    color: var(--wp--preset--color--main);
+    font: 700 var(--wp--preset--font-size--xs) var(--font-montserrat);
+  }
+
+  /* Newsletter signup */
+  .cu-news :is(input[type='text'], input[type='email']) {
+    border: 1px solid var(--cu-line-dim);
+    border-radius: .4rem;
+    background: var(--cu-panel);
+    color: var(--cu-ink);
+  }
+  .cu-news :is(input):focus { border-color: var(--cu-cyan); }
+  .cu-news label { color: var(--cu-ink-dim); }
+  .cu-news input[type='checkbox'] { accent-color: var(--cu-cyan); }
+}
+
+@media (max-width: 781px) {
+  /* Table stacks: each cell shows its column name from data-label */
+  body.page-checkup .cu-table :is(table, thead, tbody, tr, th, td) { display: block; }
+  body.page-checkup .cu-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body.page-checkup .cu-table td[data-label]::before {
+    content: attr(data-label) ': ';
+    font-weight: 700;
+    color: var(--wp--preset--color--base);
+  }
+}
