@@ -37,18 +37,19 @@ body.page-checkup main {
   --cu-panel: rgb(6 28 50 / .62);
   --cu-mono: 'JetBrains Mono', var(--font-menlo);
 
-  background-color: var(--cu);
-  color: var(--cu-ink);
-
-  :where(h1, h2, h3, h4) { color: var(--wp--preset--color--base); font-family: var(--font-montserrat); font-weight: 800; }
-  :is(p, li, td, th, summary) { color: inherit; }
-  a:not(.wp-element-button) { color: var(--cu-cyan); }
-  a:not(.wp-element-button):hover { color: var(--cu-cyan-hover); }
-  :focus-visible { outline: 2px solid var(--cu-amber); outline-offset: 3px; }
-
-  /* Sections */
-  .cu-section { background: var(--cu); padding-block: clamp(4rem, 8vw, 8rem); }
+  /* Dark rules apply inside .cu-section only, so any content on the page
+     that has not been converted to the cu-* classes keeps its light styling. */
+  .cu-section {
+    background: var(--cu);
+    color: var(--cu-ink);
+    padding-block: clamp(4rem, 8vw, 8rem);
+  }
   .cu-section--deep { background: var(--cu-deep); }
+  .cu-section :where(h1, h2, h3, h4) { color: var(--wp--preset--color--base); font-family: var(--font-montserrat); font-weight: 800; }
+  .cu-section :is(p, li, td, th, summary) { color: inherit; }
+  .cu-section a:not(.wp-element-button) { color: var(--cu-cyan); }
+  .cu-section a:not(.wp-element-button):hover { color: var(--cu-cyan-hover); }
+  .cu-section :focus-visible { outline: 2px solid var(--cu-amber); outline-offset: 3px; }
   .cu-eyebrow {
     font: 600 var(--wp--preset--font-size--sm) / 1 var(--cu-mono);
     letter-spacing: .14em;
@@ -59,22 +60,22 @@ body.page-checkup main {
   .cu-fine { color: var(--cu-ink-dim); font-size: var(--wp--preset--font-size--sm); }
 
   /* Buttons: cyan fill, theme outline style stays an outline */
-  .wp-block-button .wp-block-button__link { line-height: 1; border-radius: 6px; }
-  .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+  .cu-section .wp-block-button .wp-block-button__link { line-height: 1; border-radius: 6px; }
+  .cu-section .wp-block-button:not(.is-style-outline) .wp-block-button__link {
     background: var(--cu-cyan);
     border-color: var(--cu-cyan);
     color: var(--wp--preset--color--main);
   }
-  .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+  .cu-section .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
     background: var(--cu-cyan-hover);
     border-color: var(--cu-cyan-hover);
   }
-  .wp-block-button.is-style-outline .wp-block-button__link {
+  .cu-section .wp-block-button.is-style-outline .wp-block-button__link {
     background: transparent;
     border-color: var(--cu-line-dim);
     color: var(--cu-ink);
   }
-  .wp-block-button.is-style-outline .wp-block-button__link:hover { border-color: var(--cu-cyan); }
+  .cu-section .wp-block-button.is-style-outline .wp-block-button__link:hover { border-color: var(--cu-cyan); }
 
   /* Numbered features */
   .cu-features { counter-reset: cu-feature; }
