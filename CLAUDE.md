@@ -581,9 +581,11 @@ git log -1 --format=%s                             # must be the "Merge pull req
 grep '^Version' style.css                          # must be the version you are tagging
 # 3. Only now: tag, push, release
 git tag vX.Y.Z && git push origin vX.Y.Z
-gh release create vX.Y.Z --title vX.Y.Z --notes-file <(awk '/^## \[X.Y.Z\]/{f=1} /^## \[prev\]/{f=0} f' CHANGELOG.md)
+gh release create vX.Y.Z --title vX.Y.Z --generate-notes --notes-start-tag vPREV   # lists the merged PRs
 # 4. Check Packagist serves the right commit before running composer update
 curl -s https://packagist.org/packages/imagewize/nynaeve.json | python3 -c "import json,sys;print(json.load(sys.stdin)['package']['versions']['vX.Y.Z']['source']['reference'][:7])"   # must equal: git rev-parse --short vX.Y.Z
 ```
 
-Never chain merge and tag with `;` or `&&` in one command. If a tag ever lands on the wrong commit: **do not retag.** Bump to the next patch (`release/X.Y.Z+1`) and release that. Also create the GitHub Release (`gh release create`) for every tag; a bare tag shows no release on the repo page.
+Never chain merge and tag with `;` or `&&` in one command. If a tag ever lands on the wrong commit: **do not retag.** Bump to the next patch (`release/X.Y.Z+1`) and release that. Also create the GitHub Release for every tag; a bare tag shows no release on the repo page. **A release always lists the PRs it includes**: use `--generate-notes` (as the GitHub release page does), which builds the "What's Changed" list of merged PRs since the previous tag. Check the first line of the notes names this release's PR.
+
+**After editing `style.css`, `readme.txt` or `CHANGELOG.md` from a script, check the file is not empty** (`wc -c`) and that `git diff --stat` shows a small change. `open(f,'w').write(open(f).read()…)` truncates the file before reading it (Dec 9, 2026: it emptied `style.css`; the CI "style.css version update" check caught it).
