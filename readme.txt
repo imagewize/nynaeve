@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.12.1
+Stable tag: 4.12.2
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.12.2 - 12/09/26 =
+* FIX: Checkup template: no more double-height gap between two same-colored sections.
 
 = 4.12.1 - 12/07/26 =
 * FIX: Checkup template: stacked cards in a column no longer overflow onto the note below.
