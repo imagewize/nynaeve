@@ -86,3 +86,8 @@ composer update imagewize/nynaeve
 - Never commit `.env`, vault files, or generated credentials; use `.env.example`.
 - Work from Trellis VM for any `wp`/`wp acorn` tasks (DB lives there; host MySQL on 3306 conflicts). Theme path in VM: `/srv/www/imagewize.com/current/web/app/themes/nynaeve`; demo: `/srv/www/demo.imagewize.com/current`.
 - Flush caches with `wp cache flush` if changes look stale; prefer repo Playwright script for screenshots.
+
+## Tagging a release (CRITICAL)
+- Order: branch, bump the four places, PR, CI green, merge, **verify the merge** (`gh pr view <n> --json state` prints `MERGED`, `git pull`, `style.css` shows the new version), then tag, push the tag, `gh release create --generate-notes` (a release always lists the PRs it includes). Never chain merge and tag in one command: if the merge fails the tag lands on the pre-merge commit.
+- Packagist never forgets a tag it has seen. Deleting or moving a tag on GitHub does not update it, so `composer update` pins the stale commit (v4.12.2, Dec 9, 2026). If a tag lands wrong, don't retag: release the next patch.
+- Before `composer update` in the site, check Packagist's `source.reference` for the tag equals `git rev-parse --short vX.Y.Z`. Full procedure in `CLAUDE.md`, "Tag Only After the Merge".

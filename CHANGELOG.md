@@ -4,6 +4,16 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.12.3] - 2026-12-09
+
+### Fixed
+
+- **Release**: re-release of 4.12.2. The `v4.12.2` tag was first pushed on the pre-merge commit and Packagist cached that commit, so `composer update` installed 4.12.1 code under the 4.12.2 label. The checkup spacing fix (adjacent same-tone `.cu-section` bands, `resources/css/checkup.css`) ships here, unchanged.
+
+### Technical
+
+- **Documentation**: `CLAUDE.md` and `AGENTS.md` now spell out the tag-after-merge order and the never-retag rule.
+
 ## [4.12.2] - 2026-12-09
 
 ### Fixed
