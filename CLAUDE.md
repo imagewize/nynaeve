@@ -564,3 +564,26 @@ git checkout -b npm-security-updates
 ```
 
 Older branches (`v2.15.2`, `v2.15.3`, `v2.15.5`, `v2.15.6`) predate this rule and already collide with their tags. Do not follow them as a pattern.
+
+### Tag Only After the Merge, and Never Reuse a Tag (CRITICAL)
+
+Packagist mirrors a new `vX.Y.Z` tag within about a minute and **never forgets it**. Deleting or moving the tag on GitHub does not fix Packagist: it keeps the first commit it saw, so `composer update` installs (and `composer.lock` pins) that old commit under the new version number. This bit us on v4.12.2 (Dec 9, 2026): a chained `gh pr merge … ; git tag … && git push` ran the tag step after the merge had failed, the tag landed on the pre-merge commit, and Packagist cached it. The fix had to ship as v4.12.3.
+
+The order is fixed, and **each step is a separate command that you check before the next one**:
+
+```bash
+# 1. PR open, CI green, then merge (add --admin if the review rule blocks it)
+gh pr merge <n> --merge --delete-branch --admin
+# 2. Confirm the merge really happened BEFORE tagging
+gh pr view <n> --json state --jq .state          # must print MERGED
+git checkout main && git pull
+git log -1 --format=%s                             # must be the "Merge pull request #<n>" commit
+grep '^Version' style.css                          # must be the version you are tagging
+# 3. Only now: tag, push, release
+git tag vX.Y.Z && git push origin vX.Y.Z
+gh release create vX.Y.Z --title vX.Y.Z --notes-file <(awk '/^## \[X.Y.Z\]/{f=1} /^## \[prev\]/{f=0} f' CHANGELOG.md)
+# 4. Check Packagist serves the right commit before running composer update
+curl -s https://packagist.org/packages/imagewize/nynaeve.json | python3 -c "import json,sys;print(json.load(sys.stdin)['package']['versions']['vX.Y.Z']['source']['reference'][:7])"   # must equal: git rev-parse --short vX.Y.Z
+```
+
+Never chain merge and tag with `;` or `&&` in one command. If a tag ever lands on the wrong commit: **do not retag.** Bump to the next patch (`release/X.Y.Z+1`) and release that. Also create the GitHub Release (`gh release create`) for every tag; a bare tag shows no release on the repo page.
