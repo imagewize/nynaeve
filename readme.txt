@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.12.2
+Stable tag: 4.12.3
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,10 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.12.3 - 12/09/26 =
+* FIX: Re-release of 4.12.2 (wrong commit cached by Packagist); includes the checkup spacing fix.
+* DOCUMENTATION: Release tagging order documented.
 
 = 4.12.2 - 12/09/26 =
 * FIX: Checkup template: no more double-height gap between two same-colored sections.
