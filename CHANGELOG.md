@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.12.2] - 2026-12-09
+
+### Fixed
+
+- **Checkup template**: two `.cu-section` bands of the same tone back to back (plain+plain, deep+deep) stacked their 152px paddings into a gap of about 300px with no visible edge. The second band now drops its top padding (`resources/css/checkup.css`).
+
 ## [4.12.1] - 2026-12-07
 
 ### Fixed

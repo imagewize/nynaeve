@@ -53,6 +53,9 @@ body.page-checkup main {
     padding: clamp(88px, 11vw, 152px) var(--cu-gutter);
   }
   .cu-section--deep { background: var(--cu-deep); }
+  /* Two bands of the same tone back to back have no visible edge, so their paddings add up to one huge gap: drop the second one's top padding */
+  .cu-section:not(.cu-section--deep) + .cu-section:not(.cu-section--deep),
+  .cu-section--deep + .cu-section--deep { padding-top: 0; }
   .cu-section > * {
     max-width: var(--cu-wrap);
     margin-inline: auto;
