@@ -4,6 +4,16 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.12.4] - 2026-12-09
+
+### Fixed
+
+- **Security**: `terser` bumped from 5.51.2 to 5.51.4 (transitive dependency of `vite` and `@roots/vite-plugin`) to resolve Dependabot alert #54, where input sourcemap `sourcesContent` leaked source code. Fixed in 5.51.3.
+
+### Technical
+
+- `package-lock.json` updated; `package.json` unchanged. Production build verified.
+
 ## [4.12.3] - 2026-12-09
 
 ### Fixed

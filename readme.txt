@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.12.3
+Stable tag: 4.12.4
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.12.4 - 12/09/26 =
+* SECURITY: Update terser to 5.51.4 (Dependabot alert #54, input sourcemap sourcesContent leak).
 
 = 4.12.3 - 12/09/26 =
 * FIX: Re-release of 4.12.2 (wrong commit cached by Packagist); includes the checkup spacing fix.
