@@ -347,6 +347,8 @@ wp acorn acf:cache                  # Cache ACF Composer fields
 
 - `imagewize/about` — About section with image and content
 - `imagewize/blueprint-diagram` — Dynamic SVG flow diagram (inputs, core, outputs) with a phone list; used with the Blueprint page template (`template-blueprint.blade.php`, body class `page-blueprint`, styles in `resources/css/blueprint.css`)
+
+**Landing templates (scoped CSS, own header):** Blueprint (`template-blueprint`, `blueprint.css`), Checkup (`template-checkup`, `checkup.css`) and Webshop Offer (`template-webshop-offer`, `webshop.css`, body class `page-webshop`, Dutch in-page anchor header `sections/header-webshop.blade.php`, normal site footer). Each has an `is_*_template()` check and body class in `app/filters.php`, loads its CSS in `layouts/app.blade.php`, and is excluded by name from the colour rules in `buttons.css` so its own button colours win.
 - `imagewize/carousel` — Image carousel
 - `imagewize/case-studies` — Portfolio grid with featured highlight
 - `imagewize/contact-section` — Dark contact section with Contact Form 7 form card

@@ -10,6 +10,9 @@
     @if (\App\is_blueprint_template())
       @vite(['resources/css/blueprint.css'])
     @endif
+    @if (\App\is_webshop_offer_template())
+      @vite(['resources/css/webshop.css'])
+    @endif
     @if (\App\is_checkup_template())
       @vite(['resources/css/checkup.css'])
     @endif
@@ -23,7 +26,7 @@
         {{ __('Skip to content') }}
       </a>
 
-      @include(\App\is_blueprint_template() ? 'sections.header-blueprint' : 'sections.header')
+      @include(\App\is_blueprint_template() ? 'sections.header-blueprint' : (\App\is_webshop_offer_template() ? 'sections.header-webshop' : 'sections.header'))
 
       <main id="main" class="main">
         @yield('content')

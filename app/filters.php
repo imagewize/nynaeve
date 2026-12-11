@@ -175,3 +175,22 @@ add_filter('body_class', function (array $classes) {
  * dark too (it otherwise renders a light report panel).
  */
 add_filter('min_report_theme', fn () => is_checkup_template() ? 'dark' : 'light');
+
+/**
+ * Webshop Offer landing template: true when the Webshop Offer page template is active.
+ */
+function is_webshop_offer_template(): bool
+{
+    return is_page() && str_contains((string) get_page_template_slug(), 'template-webshop-offer');
+}
+
+/**
+ * Add the scoping class used by the Webshop Offer styles.
+ */
+add_filter('body_class', function (array $classes) {
+    if (is_webshop_offer_template()) {
+        $classes[] = 'page-webshop';
+    }
+
+    return $classes;
+});
