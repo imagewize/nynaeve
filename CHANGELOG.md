@@ -4,6 +4,22 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.13.0] - 2026-12-11
+
+### Added
+
+- **Webshop Offer page template** (`resources/views/template-webshop-offer.blade.php`) for the Dutch WooCommerce optimalisatie landing page. Same pattern as Blueprint and Checkup: `is_webshop_offer_template()` and body class `page-webshop` in `app/filters.php`, CSS loaded only for that template in `resources/views/layouts/app.blade.php`.
+- **`resources/css/webshop.css`** (new Vite input in `vite.config.js`): cream/navy/orange tokens (`--ws-*`) scoped to `body.page-webshop`, plus styling hooks for core blocks (`ws-hero`, `ws-steps`, `ws-fixes`, `ws-dark` full-width band with `ws-limit` cards, `ws-opt` order-value rows, `ws-price`, `ws-about`, `ws-note`, `ws-form`, `ws-faq`). Class contract in the file header. Body text uses the theme fonts; only JetBrains Mono 600 is declared for the badges.
+- **`resources/views/sections/header-webshop.blade.php`**: Dutch in-page anchor header (Werkwijze, Fixes, Orderwaarde, Prijs, FAQ plus a CTA button). The layout picks the header per template; the footer is unchanged.
+
+### Fixed
+
+- **`resources/css/buttons.css`**: the CTA colour rules now also exclude `.page-webshop`, otherwise the unified blue button overrode the page's orange buttons.
+
+### Technical
+
+- `CLAUDE.md`: landing templates (Blueprint, Checkup, Webshop Offer) documented in one paragraph.
+- Contrast checked: white on the CTA orange 4.7:1, orange text on cream 5.3:1; the bright `#f26a1b` is used for shapes only. No horizontal overflow at 390, 768, 1024 and 1440 px.
 ## [4.12.4] - 2026-12-09
 
 ### Fixed
