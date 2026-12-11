@@ -12,6 +12,7 @@ export default defineConfig({
         'resources/css/app.css',
         'resources/css/blueprint.css',
         'resources/css/checkup.css',
+        'resources/css/webshop.css',
         'resources/js/app.js',
         'resources/css/editor.css',
         'resources/js/editor.js',
