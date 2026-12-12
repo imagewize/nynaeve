@@ -337,9 +337,9 @@ body.page-webshop {
   .ws-svc__link:not(.ws-svc__link--2) a::after { content: ''; position: absolute; inset: 0; border-radius: var(--ws-radius); }
   .ws-svc__link--2 a { position: relative; z-index: 1; }
 
-  /* Contact row: air below before the footer; hide the honeypot's spacing */
+  /* Contact row: air below before the footer; drop the stray <br> CF7 leaves above the submit button */
   .ws-form-row { margin-bottom: 6rem; }
-  .ws-form .wpcf7-form p:has(.additional_details) { display: none; }
+  .ws-form .wpcf7-form br { display: none; }
 
   /* Form column items */
   .ws-side { margin-block: 1.1rem 0; padding-left: 1.1rem; border-left: 3px solid var(--ws-orange); color: var(--ws-muted); }
