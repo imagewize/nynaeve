@@ -14,7 +14,7 @@
  *
  * Class contract for the page (core blocks plus a class):
  *   .ws-eyebrow, .ws-lead, .ws-pill      text above/below headings
- *   .ws-hero (columns), .ws-trust (ul)   hero row and its check list
+ *   .ws-hero (columns), .ws-trust (ul)   hero row and its check list; h1.ws-h1-wrap lets a long <em> wrap
  *   .ws-card                             white rounded card (group or column)
  *   .ws-score                            example before/after report in the hero
  *   .ws-steps (columns)                  four numbered step cards
@@ -141,6 +141,8 @@ body.page-webshop {
   .ws-hero h1 { margin: 1.25rem 0; font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.1; }
   .ws-hero::before { content: ''; position: absolute; z-index: -1; right: -140px; top: -160px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, var(--ws-orange-soft), transparent 68%); pointer-events: none; }
   .ws-hero h1 em { padding: 0 .1em; color: var(--ws-cta); font-style: normal; white-space: nowrap; background: linear-gradient(transparent 72%, var(--ws-orange-soft) 72%); }
+  /* Long highlighted phrase: let it wrap and repeat the underline on each line (heading class ws-h1-wrap) */
+  .ws-hero h1.ws-h1-wrap em { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .ws-trust { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: 2rem 0 0; padding: 0; list-style: none; font-size: .92rem; color: var(--ws-muted); }
   .ws-trust li { display: flex; align-items: center; gap: .5rem; }
   .ws-trust li::before { content: ''; flex: none; width: 18px; height: 18px; background: var(--ws-i-check-green) center / contain no-repeat; }
@@ -366,7 +368,7 @@ body.page-webshop {
   /* Developer-hire page: route comparison table (core table block, class ws-table) */
   .ws-table { margin: 2.25rem 0 0; overflow-x: auto; border: 1px solid var(--ws-line); border-radius: var(--ws-radius); background: var(--ws-paper); box-shadow: var(--ws-shadow); }
   .ws-table table { width: 100%; margin: 0; border-collapse: collapse; font-size: .95rem; }
-  .ws-table th { padding: 1rem 1.25rem; background: var(--ws-navy); color: #fff; font: 600 .8rem var(--ws-mono); letter-spacing: .06em; text-align: left; text-transform: uppercase; }
+  .ws-table th { padding: 1rem 1.25rem; border: 0; background: var(--ws-navy); color: #fff; font: 600 .8rem var(--ws-mono); letter-spacing: .06em; text-align: left; text-transform: uppercase; }
   .ws-table td { padding: 1rem 1.25rem; border: 0; border-bottom: 1px solid var(--ws-line); color: var(--ws-muted); vertical-align: top; }
   .ws-table td:first-child { color: var(--ws-navy); font: 600 .95rem var(--font-montserrat); }
   .ws-table tr:last-child td { border-bottom: 0; background: var(--ws-orange-soft); color: var(--ws-ink); }

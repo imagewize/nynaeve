@@ -27,6 +27,7 @@ Export the database first and verify each dry-run count before dropping --dry-ru
 = 4.14.4 - 12/12/26 =
 * FEATURE: The Webshop Offer header has its own anchor links for /nl-wordpress-developer-inhuren/ (Hulp, Klussen, Werkwijze, Tarief, FAQ).
 * FEATURE: `ws-table` styles a core table block as the route comparison table, and `ws-job` styles job cards (pill, check list, stretched link).
+* FIXED: A long highlighted phrase in the offer hero heading can wrap (heading class `ws-h1-wrap`) instead of being cut off.
 
 = 4.14.3 - 12/12/26 =
 * FIXED: The contact row after the FAQ on Webshop Offer and Dutch Home pages gets 5.5rem of space above it, as in the design (it had 24px).

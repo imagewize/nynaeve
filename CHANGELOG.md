@@ -10,6 +10,7 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 - `app/filters.php`: `webshop_nav()` set for `nl-wordpress-developer-inhuren` (`#aanpak` Hulp, `#klussen` Klussen, `#werkwijze` Werkwijze, `#tarieven` Tarief, `#faq` FAQ; call-to-action `#aanvragen` "Boek hulp"). Without it the page would get the €65 fix links.
 - `resources/css/webshop.css`: `.ws-table` (a core table block as a navy-headed comparison table, last row highlighted) and `.ws-job` (job card on a `.ws-svc` column: light-on-navy pill, check list, stretched link). Class contract in the file header updated.
+- `.ws-hero h1.ws-h1-wrap em`: a long highlighted phrase in the hero heading wraps (and repeats the underline per line) instead of being clipped by the `nowrap` the other offer pages rely on. Opt in with the heading class `ws-h1-wrap`.
 
 ## [4.14.3] - 2026-12-12
 
