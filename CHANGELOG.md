@@ -4,6 +4,19 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.14.5] - 2026-12-12
+
+Found by comparing the live `/nl-wordpress-developer-inhuren/` page with its mockup section by section.
+
+### Added
+
+- `resources/css/webshop.css`: `.ws-dark--wide` modifier. The band's eyebrow and heading ignore the right padding that keeps them narrow on the other offer pages, so a long heading stays on one line. Three band icons, `ws-limit--clock`, `ws-limit--user` and `ws-limit--code`, next to the existing `--price`, `--night` and `--nosub`.
+
+### Fixed
+
+- `.ws-plan h3` is 1.17rem as in the mockups; it inherited the 24px theme heading size. Also applies to the speed page price cards.
+- `.ws-table table` has `min-width: 34rem`, so the comparison table scrolls sideways on phones instead of breaking words mid-word.
+
 ## [4.14.4] - 2026-12-12
 
 ### Added

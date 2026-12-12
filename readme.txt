@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.14.4
+Stable tag: 4.14.5
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,10 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.14.5 - 12/12/26 =
+* FEATURE: `ws-dark--wide` band modifier (heading and eyebrow keep the full width) and three band icons: `ws-limit--clock`, `--user`, `--code`.
+* FIXED: Price card headings use the mockup size (1.17rem), and the comparison table scrolls sideways on phones instead of breaking words mid-word.
 
 = 4.14.4 - 12/12/26 =
 * FEATURE: The Webshop Offer header has its own anchor links for /nl-wordpress-developer-inhuren/ (Hulp, Klussen, Werkwijze, Tarief, FAQ).
