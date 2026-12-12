@@ -4,6 +4,28 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.14.0] - 2026-12-12
+
+### Added
+
+- **Dutch Home page template** (`resources/views/template-dutch-home.blade.php`) for the `/nl/` Dutch hub. `is_dutch_home_template()` in `app/filters.php` adds the `page-webshop` body class and loads `webshop.css` (also wired in `resources/views/layouts/app.blade.php`), so the hub shares the cream/navy/orange system of the Webshop Offer page.
+- **`resources/views/sections/header-nl.blade.php`**: Dutch in-page anchor header (Diensten, Werkwijze, Prijs, FAQ), an `EN` link to the English home and a "Neem contact op" button.
+- **`language_switch()`** in `app/filters.php` and an `NL`/`EN` link in `resources/views/components/navigation.blade.php` (desktop and mobile). The English front page links to `/nl/`; other pages use the `seo-hreflang` mu-plugin groups (`imagewize_hreflang_alternates()`), and a page without a counterpart shows no switch.
+- **Hub styles in `resources/css/webshop.css`**: `ws-night` (hero timeline card), `ws-svcs` / `ws-svc` (linked service cards with a stretched first link), and `ws-limit--price|night|nosub` band icons.
+
+### Changed
+
+- Mastodon and GitHub icons moved from the header to the footer (`resources/views/sections/footer.blade.php`).
+
+### Fixed
+
+- `webshop.css`: `br` tags Contact Form 7 inserts no longer open a gap above the submit button, the submit button gets a small top margin, and `.ws-form-row` keeps 6rem of space above the footer.
+
+### Technical
+
+- The language switch needs the `seo-hreflang.php` mu-plugin (`imagewize_hreflang_locale()` and `imagewize_hreflang_alternates()`); without it the switch falls back to the front-page `NL` link only.
+- No new Vite input: the hub styles live in the existing `webshop.css`.
+
 ## [4.13.0] - 2026-12-11
 
 ### Added
