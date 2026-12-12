@@ -4,6 +4,13 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.14.8] - 2026-12-13
+
+### Fixed
+
+- `resources/js/blocks/service-hero/style.css`: below 640px the hero title is `min(2rem, 7vw)` with `overflow-wrap: anywhere`. "WordPress Snelheidsoptimalisatie" ran about 10% past the column at 390px on `/nl-wordpress-snelheid-optimalisatie/`.
+- `header-webshop.blade.php`: the CTA no longer wraps (`whitespace-nowrap`, gap `gap-3` below `sm`), and `webshop_nav()` accepts a short third label, "Offerte" for "Vraag een offerte aan" below 640px. At 320px both that button and "Boek hulp" wrapped onto two lines.
+
 ## [4.14.7] - 2026-12-13
 
 ### Fixed
