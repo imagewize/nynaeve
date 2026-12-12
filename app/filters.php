@@ -202,3 +202,32 @@ function is_dutch_home_template(): bool
 {
     return is_page() && str_contains((string) get_page_template_slug(), 'template-dutch-home');
 }
+
+/**
+ * Language switch for the header: ['label' => 'NL'|'EN', 'url' => ..., 'lang' => 'nl'|'en'] or null.
+ * The English front page links to the Dutch hub (/nl/); a Dutch page links to its English
+ * counterpart; other pages use the hreflang group from the seo-hreflang mu-plugin. No
+ * counterpart means no switch, so the link never lands on the wrong page.
+ */
+function language_switch(): ?array
+{
+    if (is_front_page()) {
+        return ['label' => 'NL', 'url' => home_url('/nl/'), 'lang' => 'nl'];
+    }
+
+    if (! is_singular() || ! function_exists('imagewize_hreflang_alternates')) {
+        return null;
+    }
+
+    $id = get_queried_object_id();
+    $locale = function_exists('imagewize_hreflang_locale') ? imagewize_hreflang_locale($id) : null;
+    $alternates = imagewize_hreflang_alternates($id);
+
+    if ($locale && str_starts_with($locale, 'nl')) {
+        $url = $alternates['en'] ?? (get_page_template_slug($id) === 'template-dutch-home.blade.php' ? home_url('/') : null);
+
+        return $url ? ['label' => 'EN', 'url' => $url, 'lang' => 'en'] : null;
+    }
+
+    return isset($alternates['nl-NL']) ? ['label' => 'NL', 'url' => $alternates['nl-NL'], 'lang' => 'nl'] : null;
+}
