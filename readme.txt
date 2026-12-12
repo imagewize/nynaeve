@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.13.0
+Stable tag: 4.14.0
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,13 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.14.0 - 12/12/26 =
+* FEATURE: Dutch Home page template (`template-dutch-home`) for the `/nl/` hub: reuses the Webshop Offer styles, with its own Dutch anchor header (Diensten, Werkwijze, Prijs, FAQ, EN switch, contact button).
+* FEATURE: NL/EN language switch in the main header, driven by the hreflang groups of the seo-hreflang mu-plugin. The English front page links to `/nl/`; a page with no counterpart shows no switch.
+* FEATURE: `webshop.css` gains the hub styles: `ws-night` timeline card, `ws-svc` linked service cards and three extra band icons.
+* FIXED: Contact Form 7 forms on Webshop Offer pages no longer leave a gap above the submit button, and the contact row keeps space above the footer.
+* TECHNICAL: Mastodon and GitHub icons moved from the header to the footer.
 
 = 4.13.0 - 12/11/26 =
 * FEATURE: Webshop Offer page template (`template-webshop-offer`): Dutch in-page anchor header, cream/navy/orange palette scoped to the page, normal site footer.

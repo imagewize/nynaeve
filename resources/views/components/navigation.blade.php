@@ -33,14 +33,10 @@
       </div>
       
       <div class="hidden xl:flex items-center lg:mb-5" id="nav-content">
-         <!-- mastodon icon -->
-        <a class="inline-block no-underline " href="https://mastodon.social/@jfrumau" aria-label="Mastodon" rel="me">
-        <x-fab-mastodon class="fill-current text-white hover:text-secondary w-6 h-6 ml-3" />
-        </a>
-        <!-- github icon -->
-        <a class="pl-3 inline-block no-underline" href="https://github.com/imagewize/" aria-label="Github">
-          <x-fab-github class="text-white hover:text-secondary w-5 h-5" />
-        </a>
+        @if ($langSwitch = \App\language_switch())
+          <!-- language switch (Mastodon and GitHub icons live in the footer) -->
+          <a class="mr-1 inline-block rounded border border-white/40 px-2 py-0.5 text-xs font-semibold tracking-wide text-white no-underline hover:border-white hover:text-white" href="{{ $langSwitch['url'] }}" hreflang="{{ $langSwitch['lang'] }}" lang="{{ $langSwitch['lang'] }}" aria-label="{{ $langSwitch['lang'] === 'nl' ? 'Bekijk deze pagina in het Nederlands' : 'View this page in English' }}">{{ $langSwitch['label'] }}</a>
+        @endif
         <!-- search icon -->
         <button id="search-toggle" aria-label="Open search" class="pl-3 inline-flex items-center text-white hover:text-secondary focus:outline-none">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -49,8 +45,11 @@
         </button>
       </div>
 
+      @if ($langSwitch)
+        <a class="xl:hidden ml-auto mr-3 inline-block rounded border border-white/40 px-2 py-0.5 text-xs font-semibold tracking-wide text-white no-underline" href="{{ $langSwitch['url'] }}" hreflang="{{ $langSwitch['lang'] }}" lang="{{ $langSwitch['lang'] }}">{{ $langSwitch['label'] }}</a>
+      @endif
       <!-- mobile search icon -->
-      <button id="search-toggle-mobile" aria-label="Open search" class="xl:hidden ml-auto mr-4 text-white hover:text-secondary focus:outline-none">
+      <button id="search-toggle-mobile" aria-label="Open search" class="xl:hidden @if (! $langSwitch) ml-auto @endif mr-4 text-white hover:text-secondary focus:outline-none">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
         </svg>

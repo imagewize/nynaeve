@@ -1,6 +1,14 @@
 <footer class="content-info py-20 bg-main text-main-accent font-open-sans">
   <div class="max-w-6xl mx-auto px-10 w-full">
     @php(dynamic_sidebar('sidebar-footer'))
+    <div class="mt-10 flex items-center gap-5 border-t border-white/10 pt-6">
+      <a class="inline-block no-underline text-main-accent hover:text-white" href="https://mastodon.social/@jfrumau" aria-label="Mastodon" rel="me">
+        <x-fab-mastodon class="h-6 w-6 fill-current" />
+      </a>
+      <a class="inline-block no-underline text-main-accent hover:text-white" href="https://github.com/imagewize/" aria-label="GitHub">
+        <x-fab-github class="h-5 w-5 fill-current" />
+      </a>
+    </div>
   </div>
 </footer>
 
