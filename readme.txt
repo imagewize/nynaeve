@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.14.1
+Stable tag: 4.14.2
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,10 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.14.2 - 12/12/26 =
+* FEATURE: Webshop Offer header anchors and call-to-action are now set per page (`webshop_nav()` in `app/filters.php`, filter `nynaeve/webshop_nav`), so each offer page links only to its own sections. The speed page gets Aanpak, Werkwijze, Prijs and FAQ.
+* FEATURE: `webshop.css` gains `ws-plans` / `ws-plan`: two price cards with a highlighted "most chosen" plan.
 
 = 4.14.1 - 12/12/26 =
 * FIXED: The Dutch Webshop Offer header logo now links to the `/nl/` hub instead of the English home, and a "← Alle diensten" link and an EN switch (when the page has an English counterpart) were added.
