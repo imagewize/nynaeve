@@ -26,7 +26,7 @@
         {{ __('Skip to content') }}
       </a>
 
-      @include(\App\is_blueprint_template() ? 'sections.header-blueprint' : (\App\is_webshop_offer_template() ? 'sections.header-webshop' : 'sections.header'))
+      @include(\App\is_blueprint_template() ? 'sections.header-blueprint' : (\App\is_webshop_offer_template() ? 'sections.header-webshop' : (\App\is_dutch_home_template() ? 'sections.header-nl' : 'sections.header')))
 
       <main id="main" class="main">
         @yield('content')

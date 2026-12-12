@@ -194,3 +194,11 @@ add_filter('body_class', function (array $classes) {
 
     return $classes;
 });
+
+/**
+ * Dutch Home template: true when the Dutch Home page template is active (uses the Dutch anchor header).
+ */
+function is_dutch_home_template(): bool
+{
+    return is_page() && str_contains((string) get_page_template_slug(), 'template-dutch-home');
+}
