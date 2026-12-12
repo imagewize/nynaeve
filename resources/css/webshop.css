@@ -26,6 +26,8 @@
  *   .ws-night--wide                      modifier on .ws-night for a wider time column ("Dag 2–4")
  *   .ws-plans (columns), .ws-plan (card column), .ws-plan--pop, .ws-amount (+ small)  two price cards
  *   .ws-about (group), .ws-note (group)  author card, update note
+ *   .ws-table (core table block)         route comparison table, last row highlighted
+ *   .ws-job (on .ws-svc column)          job card: pill, heading, text, check list, .ws-svc__link
  *   .ws-form (group holding the CF7 shortcode)
  *   .ws-faq (group of core/details)
  */
@@ -360,6 +362,19 @@ body.page-webshop {
   .ws-plan ul { flex: 1; display: grid; align-content: start; gap: .55rem; margin: 0; padding: 0; list-style: none; }
   .ws-plan li { padding-left: 1.7rem; background: var(--ws-i-check-green) no-repeat 0 .3em / 1.05rem; }
   .ws-plan .wp-block-buttons { margin-top: .5rem; }
+
+  /* Developer-hire page: route comparison table (core table block, class ws-table) */
+  .ws-table { margin: 2.25rem 0 0; overflow-x: auto; border: 1px solid var(--ws-line); border-radius: var(--ws-radius); background: var(--ws-paper); box-shadow: var(--ws-shadow); }
+  .ws-table table { width: 100%; margin: 0; border-collapse: collapse; font-size: .95rem; }
+  .ws-table th { padding: 1rem 1.25rem; background: var(--ws-navy); color: #fff; font: 600 .8rem var(--ws-mono); letter-spacing: .06em; text-align: left; text-transform: uppercase; }
+  .ws-table td { padding: 1rem 1.25rem; border: 0; border-bottom: 1px solid var(--ws-line); color: var(--ws-muted); vertical-align: top; }
+  .ws-table td:first-child { color: var(--ws-navy); font: 600 .95rem var(--font-montserrat); }
+  .ws-table tr:last-child td { border-bottom: 0; background: var(--ws-orange-soft); color: var(--ws-ink); }
+
+  /* Job cards: a .ws-svc card with a pill, check list and stretched link */
+  .ws-job .ws-pill { align-self: flex-start; margin-bottom: 1rem; color: #fff; font-size: .78rem; }
+  .ws-job ul { display: grid; gap: .5rem; margin: .9rem 0 0; padding: 0; list-style: none; color: var(--ws-ink); font-size: .92rem; }
+  .ws-job li { padding-left: 1.7rem; background: var(--ws-i-check-green) no-repeat 0 .3em / 1.05rem; }
 
   /* Form column items */
   .ws-side { margin-block: 1.1rem 0; padding-left: 1.1rem; border-left: 3px solid var(--ws-orange); color: var(--ws-muted); }

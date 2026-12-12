@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.14.3
+Stable tag: 4.14.4
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,10 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.14.4 - 12/12/26 =
+* FEATURE: The Webshop Offer header has its own anchor links for /nl-wordpress-developer-inhuren/ (Hulp, Klussen, Werkwijze, Tarief, FAQ).
+* FEATURE: `ws-table` styles a core table block as the route comparison table, and `ws-job` styles job cards (pill, check list, stretched link).
 
 = 4.14.3 - 12/12/26 =
 * FIXED: The contact row after the FAQ on Webshop Offer and Dutch Home pages gets 5.5rem of space above it, as in the design (it had 24px).
