@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.14.1] - 2026-12-12
+
+### Fixed
+
+- `resources/views/sections/header-webshop.blade.php`: the logo linked to the English home. It now links to `/nl/`, a "← Alle diensten" link back to the hub was added, and an `EN` switch shows when `language_switch()` finds an English counterpart (none for pages without an hreflang group).
+
 ## [4.14.0] - 2026-12-12
 
 ### Added

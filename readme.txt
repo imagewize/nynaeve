@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.14.0
+Stable tag: 4.14.1
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.14.1 - 12/12/26 =
+* FIXED: The Dutch Webshop Offer header logo now links to the `/nl/` hub instead of the English home, and a "← Alle diensten" link and an EN switch (when the page has an English counterpart) were added.
 
 = 4.14.0 - 12/12/26 =
 * FEATURE: Dutch Home page template (`template-dutch-home`) for the `/nl/` hub: reuses the Webshop Offer styles, with its own Dutch anchor header (Diensten, Werkwijze, Prijs, FAQ, EN switch, contact button).
