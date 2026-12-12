@@ -4,6 +4,14 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.14.6] - 2026-12-12
+
+Found by a parity measurement of the live developer-hire page against its mockup (heading weight and line height were not compared before).
+
+### Fixed
+
+- `resources/css/webshop.css`: `h3` in `.ws-svc`, `.ws-steps`, `.ws-limit` and `.ws-plan` cards (job cards are `.ws-svc`) is weight 700 with line height 1.65 and `padding-top: 0`, as in the mockups. The theme's `core/heading` defaults (600 weight, 1.2 line height, 1rem top padding) were applied instead. `.ws-about h2` loses the same top padding. Also changes the speed page cards the same way.
+
 ## [4.14.5] - 2026-12-12
 
 Found by comparing the live `/nl-wordpress-developer-inhuren/` page with its mockup section by section.
