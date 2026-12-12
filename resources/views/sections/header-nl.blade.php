@@ -6,7 +6,7 @@
         <a class="hidden py-3 text-sm font-medium text-(--ws-muted) no-underline hover:text-(--ws-navy) lg:inline-block" href="{{ $href }}">{{ $label }}</a>
       @endforeach
       <a class="rounded-lg border-[1.5px] border-(--ws-line) px-2.5 py-1.5 font-mono text-xs font-semibold text-(--ws-navy) no-underline hover:border-(--ws-navy)" href="{{ home_url('/') }}" hreflang="en" lang="en" aria-label="{{ __('Switch to English', 'nynaeve') }}">EN</a>
-      <a class="rounded-xl bg-(--ws-cta) px-4.5 py-2.5 font-montserrat text-sm font-semibold text-white no-underline hover:bg-(--ws-cta-hover)" href="#contact">{{ __('Neem contact op', 'nynaeve') }}</a>
+      <a class="rounded-xl bg-(--ws-cta) px-4.5 py-2.5 font-montserrat text-sm font-semibold whitespace-nowrap text-white no-underline hover:bg-(--ws-cta-hover)" href="#contact" aria-label="{{ __('Neem contact op', 'nynaeve') }}"><span class="sm:hidden" aria-hidden="true">{{ __('Contact', 'nynaeve') }}</span><span class="hidden sm:inline" aria-hidden="true">{{ __('Neem contact op', 'nynaeve') }}</span></a>
     </nav>
   </div>
 </header>

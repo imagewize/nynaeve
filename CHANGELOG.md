@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.14.7] - 2026-12-13
+
+### Fixed
+
+- `resources/views/sections/header-nl.blade.php`: the Dutch header button showed "Neem contact op" on two lines on phones. It now reads "Contact" below 640px and "Neem contact op" from `sm` up, with `whitespace-nowrap`; the `aria-label` keeps the full text.
+
 ## [4.14.6] - 2026-12-12
 
 Found by a parity measurement of the live developer-hire page against its mockup (heading weight and line height were not compared before).
