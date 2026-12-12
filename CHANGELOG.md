@@ -4,6 +4,13 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.14.2] - 2026-12-12
+
+### Added
+
+- **`webshop_nav()`** in `app/filters.php`: anchor links and call-to-action of the Webshop Offer header per page slug, with the `nynaeve/webshop_nav` filter. `/nl-woocommerce-snelheidsoptimalisatie/` gets `#aanpak`, `#werkwijze`, `#prijs`, `#faq` and `#aanvragen`; every other page keeps the €65 fix set. `resources/views/sections/header-webshop.blade.php` reads it.
+- **Price plans in `resources/css/webshop.css`**: `ws-plans` / `ws-plan` / `ws-plan--pop` (two cards, the popular one outlined with a pill) and `ws-amount` inside a plan.
+
 ## [4.14.1] - 2026-12-12
 
 ### Fixed

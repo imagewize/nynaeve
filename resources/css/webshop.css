@@ -23,6 +23,7 @@
  *   .ws-opt (group), .ws-opt__n|text|h   order-value row: number, text, hours pill
  *   .ws-side, .ws-center, .ws-avatar     form-column item, centred heading, JF tile
  *   .ws-price (columns), .ws-price-main, .ws-price-side
+ *   .ws-plans (columns), .ws-plan (card column), .ws-plan--pop, .ws-amount (+ small)  two price cards
  *   .ws-about (group), .ws-note (group)  author card, update note
  *   .ws-form (group holding the CF7 shortcode)
  *   .ws-faq (group of core/details)
@@ -341,6 +342,18 @@ body.page-webshop {
   .ws-form-row { margin-bottom: 6rem; }
   .ws-form .wpcf7-form br { display: none; }
   .ws-form .wpcf7-submit { margin-top: .75rem; }
+
+  /* Price plans (speed page): two cards, the popular one outlined */
+  .ws-plans { gap: 1.5rem; margin-top: 2.25rem; align-items: stretch; }
+  .ws-plan { position: relative; display: flex; flex-direction: column; gap: .9rem; padding: 2.25rem; }
+  .ws-plan > * { margin-block: 0; }
+  .ws-plan--pop { border: 2px solid var(--ws-orange); }
+  .ws-plan--pop .ws-pill { position: absolute; top: -.9rem; left: 2.25rem; }
+  .ws-plan .ws-amount { color: var(--ws-navy); font: 800 2.6rem / 1 var(--font-montserrat); }
+  .ws-plan .ws-amount small { display: block; margin-top: .35rem; color: var(--ws-muted); font: 400 .9rem var(--font-open-sans); }
+  .ws-plan ul { flex: 1; display: grid; align-content: start; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+  .ws-plan li { padding-left: 1.7rem; background: var(--ws-i-check-green) no-repeat 0 .3em / 1.05rem; }
+  .ws-plan .wp-block-buttons { margin-top: .5rem; }
 
   /* Form column items */
   .ws-side { margin-block: 1.1rem 0; padding-left: 1.1rem; border-left: 3px solid var(--ws-orange); color: var(--ws-muted); }
