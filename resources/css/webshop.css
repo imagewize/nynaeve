@@ -23,6 +23,7 @@
  *   .ws-opt (group), .ws-opt__n|text|h   order-value row: number, text, hours pill
  *   .ws-side, .ws-center, .ws-avatar     form-column item, centred heading, JF tile
  *   .ws-price (columns), .ws-price-main, .ws-price-side
+ *   .ws-night--wide                      modifier on .ws-night for a wider time column ("Dag 2–4")
  *   .ws-plans (columns), .ws-plan (card column), .ws-plan--pop, .ws-amount (+ small)  two price cards
  *   .ws-about (group), .ws-note (group)  author card, update note
  *   .ws-form (group holding the CF7 shortcode)
@@ -318,6 +319,10 @@ body.page-webshop {
   .ws-night__list li::before { content: ''; position: absolute; left: 4.4rem; top: .45rem; width: 12px; height: 12px; margin-left: -5px; border-radius: 50%; background: var(--ws-paper); border: 3px solid var(--ws-navy); }
   .ws-night__list li.me::before { border-color: var(--ws-orange); background: var(--ws-orange); }
   .ws-night time { font: 600 .9rem/1.6 var(--ws-mono); color: var(--ws-navy); }
+  /* Wider time column for labels like "Dag 2–4" (modifier on the card) */
+  .ws-night--wide time { white-space: nowrap; }
+  .ws-night--wide .ws-night__list li { grid-template-columns: 4.6rem 1fr; }
+  .ws-night--wide .ws-night__list::before, .ws-night--wide .ws-night__list li::before { left: 5.6rem; }
   .ws-night b { display: block; color: var(--ws-navy); font: 700 .98rem/1.35 var(--font-montserrat); }
   .ws-night li span { display: block; margin-top: .15rem; color: var(--ws-muted); font-size: .88rem; line-height: 1.5; }
   .ws-night__foot { margin: 1.5rem 0 0; padding-top: 1.1rem; border-top: 1px dashed var(--ws-line); color: var(--ws-muted); font-size: .85rem; }
@@ -340,6 +345,7 @@ body.page-webshop {
 
   /* Contact row: air below before the footer; drop the stray <br> CF7 leaves above the submit button */
   .ws-form-row { margin-bottom: 6rem; }
+  .ws-faq + .ws-form-row { margin-top: 5.5rem; }
   .ws-form .wpcf7-form br { display: none; }
   .ws-form .wpcf7-submit { margin-top: .75rem; }
 

@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.14.2
+Stable tag: 4.14.3
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,10 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.14.3 - 12/12/26 =
+* FIXED: The contact row after the FAQ on Webshop Offer and Dutch Home pages gets 5.5rem of space above it, as in the design (it had 24px).
+* FEATURE: `ws-night--wide` modifier gives the timeline card a wider time column so labels such as "Dag 2–4" stay on one line.
 
 = 4.14.2 - 12/12/26 =
 * FEATURE: Webshop Offer header anchors and call-to-action are now set per page (`webshop_nav()` in `app/filters.php`, filter `nynaeve/webshop_nav`), so each offer page links only to its own sections. The speed page gets Aanpak, Werkwijze, Prijs and FAQ.
