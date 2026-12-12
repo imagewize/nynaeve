@@ -4,6 +4,16 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.14.3] - 2026-12-12
+
+### Fixed
+
+- `resources/css/webshop.css`: `.ws-faq + .ws-form-row` gets `margin-top: 5.5rem`. The eyebrow is the first child of its column, whose margin is zeroed, so the contact row sat 24px under the FAQ on `/nl/` and the speed page.
+
+### Added
+
+- `ws-night--wide` modifier in `resources/css/webshop.css`: time column 4.6rem, no wrapping, timeline line moved to match. Used for "Dag 2–4" on the speed page; `ws-night` itself is unchanged.
+
 ## [4.14.2] - 2026-12-12
 
 ### Added
