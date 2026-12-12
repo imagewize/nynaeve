@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.14.5
+Stable tag: 4.14.6
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.14.6 - 12/12/26 =
+* FIXED: Offer page card headings (service, step, limit and price cards, job cards) use the mockup look: weight 700, line height 1.65 and no extra top padding from the theme heading default. The "about" heading loses the same padding.
 
 = 4.14.5 - 12/12/26 =
 * FEATURE: `ws-dark--wide` band modifier (heading and eyebrow keep the full width) and three band icons: `ws-limit--clock`, `--user`, `--code`.

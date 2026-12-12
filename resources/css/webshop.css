@@ -346,6 +346,9 @@ body.page-webshop {
   .ws-svc__icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 1.1rem; border-radius: 12px; background: var(--ws-orange-soft); }
   .ws-svc__icon svg { width: 22px; height: 22px; fill: none; stroke: var(--ws-orange-d); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .ws-svc h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+  /* Card headings follow the mockups: the theme's core/heading padding-top, weight and line height would otherwise apply */
+  :is(.ws-svc, .ws-steps, .ws-limit, .ws-plan) h3 { padding-top: 0; font-weight: 700; line-height: 1.65; }
+  .ws-about h2 { padding-top: 0; }
   .ws-svc p { margin: 0; color: var(--ws-muted); font-size: .95rem; }
   .ws-svc .ws-svc__link { margin-top: auto; padding-top: 1.1rem; font: 600 .92rem var(--font-montserrat); }
   .ws-svc p:not(.ws-svc__link) + .ws-svc__link { margin-top: auto; }
