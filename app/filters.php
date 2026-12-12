@@ -198,6 +198,10 @@ function webshop_nav(): array
             'links' => [['#aanpak', 'Aanpak'], ['#werkwijze', 'Werkwijze'], ['#prijs', 'Prijs'], ['#faq', 'FAQ']],
             'cta' => ['#aanvragen', 'Vraag een offerte aan'],
         ],
+        'nl-wordpress-developer-inhuren' => [
+            'links' => [['#aanpak', 'Hulp'], ['#klussen', 'Klussen'], ['#werkwijze', 'Werkwijze'], ['#tarieven', 'Tarief'], ['#faq', 'FAQ']],
+            'cta' => ['#aanvragen', 'Boek hulp'],
+        ],
     ];
 
     $default = [
