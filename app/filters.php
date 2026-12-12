@@ -187,16 +187,17 @@ function is_webshop_offer_template(): bool
 /**
  * In-page anchor nav and CTA of the Webshop Offer header, per page slug. Each offer
  * page has its own section ids, so a shared list would leave dead anchors. Pages
- * not listed get the €65 fix page set. Filter: `nynaeve/webshop_nav`.
+ * not listed get the €65 fix page set. A CTA may carry a third, shorter label shown
+ * below 640px. Filter: `nynaeve/webshop_nav`.
  *
- * @return array{links: array<int, array{0: string, 1: string}>, cta: array{0: string, 1: string}}
+ * @return array{links: array<int, array{0: string, 1: string}>, cta: array{0: string, 1: string, 2?: string}}
  */
 function webshop_nav(): array
 {
     $sets = [
         'nl-woocommerce-snelheidsoptimalisatie' => [
             'links' => [['#aanpak', 'Aanpak'], ['#werkwijze', 'Werkwijze'], ['#prijs', 'Prijs'], ['#faq', 'FAQ']],
-            'cta' => ['#aanvragen', 'Vraag een offerte aan'],
+            'cta' => ['#aanvragen', 'Vraag een offerte aan', 'Offerte'],
         ],
         'nl-wordpress-developer-inhuren' => [
             'links' => [['#aanpak', 'Hulp'], ['#klussen', 'Klussen'], ['#werkwijze', 'Werkwijze'], ['#tarieven', 'Tarief'], ['#faq', 'FAQ']],

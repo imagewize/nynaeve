@@ -670,3 +670,12 @@
     animation: none;
   }
 }
+
+/* Phones: long Dutch compounds ("Snelheidsoptimalisatie") ran past the column at
+   32px. About 7vw fits the longest one down to 320px; wider screens keep the theme size. */
+@media (max-width: 639px) {
+  .wp-block-imagewize-service-hero .service-hero__title {
+    font-size: min(2rem, 7vw);
+    overflow-wrap: anywhere;
+  }
+}
