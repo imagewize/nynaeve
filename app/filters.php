@@ -188,7 +188,7 @@ function is_webshop_offer_template(): bool
  * Add the scoping class used by the Webshop Offer styles.
  */
 add_filter('body_class', function (array $classes) {
-    if (is_webshop_offer_template()) {
+    if (is_webshop_offer_template() || is_dutch_home_template()) {
         $classes[] = 'page-webshop';
     }
 
