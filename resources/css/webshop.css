@@ -26,7 +26,8 @@
  *   .ws-night--wide                      modifier on .ws-night for a wider time column ("Dag 2–4")
  *   .ws-plans (columns), .ws-plan (card column), .ws-plan--pop, .ws-amount (+ small)  two price cards
  *   .ws-about (group), .ws-note (group)  author card, update note
- *   .ws-table (core table block)         route comparison table, last row highlighted
+ *   .ws-table (core table block)         route comparison table, last row highlighted, scrolls sideways on phones
+ *   .ws-dark--wide (modifier on .ws-dark) heading and eyebrow keep the full width; band icons also --clock|user|code|price|night|nosub
  *   .ws-job (on .ws-svc column)          job card: pill, heading, text, check list, .ws-svc__link
  *   .ws-form (group holding the CF7 shortcode)
  *   .ws-faq (group of core/details)
@@ -83,6 +84,7 @@ body.page-webshop {
   .wp-block-post-content.is-layout-constrained > :where(:not(.alignfull)) { max-width: 64rem; }
   .wp-block-post-content > :is(p, ul, ol, h1, h2, h3):not(.ws-pill),
   .ws-dark > :is(p, h2) { padding-right: clamp(0px, 100vw - 50rem, 18rem); }
+  .ws-dark.ws-dark--wide > :is(p, h2) { padding-right: 0; }
   .ws-center { text-align: center; padding-right: 0 !important; }
   :is(p, li, td) { color: inherit; }
   main a:not(.wp-element-button) { color: var(--ws-cta); }
@@ -310,9 +312,15 @@ body.page-webshop {
   --ws-i-check-o: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9a5e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   --ws-i-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9a5e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E");
   --ws-i-cal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9a5e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+  --ws-i-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9a5e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  --ws-i-user: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9a5e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E");
+  --ws-i-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9a5e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 8-5 4 5 4'/%3E%3Cpath d='m16 8 5 4-5 4'/%3E%3C/svg%3E");
   .ws-limit--price::before { background-image: var(--ws-i-check-o), none; }
   .ws-limit--night::before { background-image: var(--ws-i-moon), none; }
   .ws-limit--nosub::before { background-image: var(--ws-i-cal), none; }
+  .ws-limit--clock::before { background-image: var(--ws-i-clock), none; }
+  .ws-limit--user::before { background-image: var(--ws-i-user), none; }
+  .ws-limit--code::before { background-image: var(--ws-i-code), none; }
 
   .ws-night { padding: 1.9rem; }
   .ws-night__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font: 700 1rem var(--font-montserrat); color: var(--ws-navy); }
@@ -359,6 +367,7 @@ body.page-webshop {
   .ws-plan > * { margin-block: 0; }
   .ws-plan--pop { border: 2px solid var(--ws-orange); }
   .ws-plan--pop .ws-pill { position: absolute; top: -.9rem; left: 2.25rem; }
+  .ws-plan h3 { font-size: 1.17rem; }
   .ws-plan .ws-amount { color: var(--ws-navy); font: 800 2.6rem / 1 var(--font-montserrat); }
   .ws-plan .ws-amount small { display: block; margin-top: .35rem; color: var(--ws-muted); font: 400 .9rem var(--font-open-sans); }
   .ws-plan ul { flex: 1; display: grid; align-content: start; gap: .55rem; margin: 0; padding: 0; list-style: none; }
@@ -367,7 +376,7 @@ body.page-webshop {
 
   /* Developer-hire page: route comparison table (core table block, class ws-table) */
   .ws-table { margin: 2.25rem 0 0; overflow-x: auto; border: 1px solid var(--ws-line); border-radius: var(--ws-radius); background: var(--ws-paper); box-shadow: var(--ws-shadow); }
-  .ws-table table { width: 100%; margin: 0; border-collapse: collapse; font-size: .95rem; }
+  .ws-table table { min-width: 34rem; width: 100%; margin: 0; border-collapse: collapse; font-size: .95rem; }
   .ws-table th { padding: 1rem 1.25rem; border: 0; background: var(--ws-navy); color: #fff; font: 600 .8rem var(--ws-mono); letter-spacing: .06em; text-align: left; text-transform: uppercase; }
   .ws-table td { padding: 1rem 1.25rem; border: 0; border-bottom: 1px solid var(--ws-line); color: var(--ws-muted); vertical-align: top; }
   .ws-table td:first-child { color: var(--ws-navy); font: 600 .95rem var(--font-montserrat); }
