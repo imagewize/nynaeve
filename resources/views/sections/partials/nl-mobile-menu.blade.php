@@ -1,6 +1,6 @@
 {{-- Mobile menu for the Dutch landing pages (hamburger + dropdown with submenu). Hidden from lg up, where the inline nav shows. $links = in-page anchors, $cta = [href, label]. --}}
 @php($current = is_page() ? (string) get_post_field('post_name', get_queried_object_id()) : '')
-<button type="button" class="nl-menu-toggle grid size-11 place-items-center rounded-xl border-[1.5px] border-(--ws-line) bg-white p-0 text-(--ws-navy) lg:hidden" aria-expanded="false" aria-controls="nl-menu" aria-label="{{ __('Menu', 'nynaeve') }}">
+<button type="button" class="nl-menu-toggle -ml-2 grid size-11 place-items-center rounded-xl border-[1.5px] border-(--ws-line) bg-white p-0 text-(--ws-navy) lg:ml-0 lg:hidden" aria-expanded="false" aria-controls="nl-menu" aria-label="{{ __('Menu', 'nynaeve') }}">
   <svg class="nl-menu-icon-open size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   <svg class="nl-menu-icon-close hidden size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
 </button>
@@ -27,6 +27,7 @@
       </details>
     @endif
     @foreach ($links as [$href, $label])
+      @continue($label === 'Diensten')
       <a class="flex min-h-12 items-center border-b border-(--ws-line) px-1 font-montserrat font-semibold text-(--ws-navy) no-underline" href="{{ $href }}">{{ $label }}</a>
     @endforeach
     <div class="flex gap-2 pt-3.5">
