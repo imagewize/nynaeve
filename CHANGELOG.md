@@ -4,6 +4,21 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.16.0] - 2026-12-13
+
+### Added
+
+- `app/filters.php`: per-page `_nl_nav_links` (`#anchor|Label` per line) and `_nl_nav_cta` (`#anchor|Label[|Short]`) post meta, edited in a new "Dutch header nav" meta box on pages. `webshop_nav()` reads them first and falls back per half (links, CTA) to the slug map, then the default set; the `nynaeve/webshop_nav` filter still runs last. Parsers `parse_nl_nav_links()` / `parse_nl_nav_cta()` accept in-page `#anchors` only.
+- `app/setup.php`: `nl_navigation` menu location ("NL Header Navigation"); `app/NlHeaderMenuWalker.php` renders it as desktop links.
+
+### Changed
+
+- `header-webshop.blade.php`: shows the `nl_navigation` menu instead of the hardcoded "← Alle diensten" link once a menu is assigned; the link stays as fallback.
+
+### Technical
+
+- The per-slug `webshop_nav()` entries and `nl_network_pages()` stay for now so existing pages keep working. They can be removed once each page's meta and the menus are set on production.
+
 ## [4.15.4] - 2026-12-13
 
 ### Changed
