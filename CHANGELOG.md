@@ -4,6 +4,15 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.15.0] - 2026-12-13
+
+### Added
+
+- Mobile menu for the Dutch landing pages (`header-webshop` and `header-nl`). Below `lg` a hamburger next to the CTA opens a dropdown: menu items, an open "Diensten" submenu, the page anchors from `webshop_nav()`, NL/EN and a full-width contact button. Escape, a link tap or widening the window closes it. Desktop keeps the inline nav.
+- Menu location `nl_mobile_navigation` ("NL Mobile Navigation"), rendered by `App\NlMobileMenuWalker`: a top-level item with children becomes the accordion, and a child's Description shows as its second line. Without an assigned menu, `nl_network_pages()` (filter `nynaeve/nl_network_pages`) supplies the fallback list.
+- Partial `sections/partials/nl-mobile-menu.blade.php` and the toggle in `resources/js/app.js`.
+- On phones the language pill, CTA and hamburger sit together at the right (`ml-auto` on the nav); the in-page "Diensten" anchor is skipped in the dropdown because the submenu covers it.
+
 ## [4.14.9] - 2026-12-13
 
 ### Added

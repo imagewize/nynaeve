@@ -224,6 +224,23 @@ function webshop_nav(): array
 }
 
 /**
+ * The Dutch landing pages shown in the mobile menu submenu (slug => [label, description]).
+ *
+ * @return array<string, array{0: string, 1: string}>
+ */
+function nl_network_pages(): array
+{
+    return apply_filters('nynaeve/nl_network_pages', [
+        'nl-woocommerce-snelheidsoptimalisatie' => ['WooCommerce sneller maken', 'Vaste prijs, rapport voor én na'],
+        'nl-woocommerce-webshop-optimalisatie' => ['Webshop optimalisatie', 'Checkout, iDEAL, plugins'],
+        'nl-wordpress-website-terugzetten' => ['Website terugzetten', 'Kapot na een update of storing'],
+        'nl-wordpress-website-gehackt' => ['Website gehackt', 'Opschonen en weer online'],
+        'nl-wordpress-developer-inhuren' => ['WordPress developer inhuren', 'Klussen per uur'],
+        'nl-woocommerce-specialist-inhuren' => ['WooCommerce specialist inhuren', 'Hulp bij je webshop'],
+    ]);
+}
+
+/**
  * Add the scoping class used by the Webshop Offer styles.
  */
 add_filter('body_class', function (array $classes) {
