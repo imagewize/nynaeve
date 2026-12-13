@@ -4,6 +4,16 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.15.1] - 2026-12-13
+
+### Added
+
+- `app/filters.php`: `webshop_nav()` entry for `nl-wordpress-snelheid-optimalisatie` (anchors `#signalen`, `#aanpak`, `#werkwijze`, `#tarieven`, `#faq`, CTA "Vraag een audit aan") and an `nl_network_pages()` entry ("WordPress sneller maken") for the restyled page.
+
+### Changed
+
+- `@imwz/wp-pattern-sentinel` 1.2.2 to 1.2.3. Sentinel no longer reports `core/html` blocks (JSON-LD, inline SVG) as "migrated by a deprecation" on WordPress 7.1, so the trailing-JSON-LD workaround in page drafts is no longer needed. `npm audit` is clean.
+
 ## [4.15.0] - 2026-12-13
 
 ### Added

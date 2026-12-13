@@ -199,6 +199,10 @@ function webshop_nav(): array
             'links' => [['#aanpak', 'Aanpak'], ['#werkwijze', 'Werkwijze'], ['#prijs', 'Prijs'], ['#faq', 'FAQ']],
             'cta' => ['#aanvragen', 'Vraag een offerte aan', 'Offerte'],
         ],
+        'nl-wordpress-snelheid-optimalisatie' => [
+            'links' => [['#signalen', 'Signalen'], ['#aanpak', 'Aanpak'], ['#werkwijze', 'Werkwijze'], ['#tarieven', 'Tarief'], ['#faq', 'FAQ']],
+            'cta' => ['#aanvragen', 'Vraag een audit aan', 'Audit'],
+        ],
         'nl-wordpress-developer-inhuren' => [
             'links' => [['#aanpak', 'Hulp'], ['#klussen', 'Klussen'], ['#werkwijze', 'Werkwijze'], ['#tarieven', 'Tarief'], ['#faq', 'FAQ']],
             'cta' => ['#aanvragen', 'Boek hulp'],
@@ -233,6 +237,7 @@ function nl_network_pages(): array
     return apply_filters('nynaeve/nl_network_pages', [
         'nl-woocommerce-snelheidsoptimalisatie' => ['WooCommerce sneller maken', 'Vaste prijs, rapport voor én na'],
         'nl-woocommerce-webshop-optimalisatie' => ['Webshop optimalisatie', 'Checkout, iDEAL, plugins'],
+        'nl-wordpress-snelheid-optimalisatie' => ['WordPress sneller maken', 'Meting voor én na'],
         'nl-wordpress-website-terugzetten' => ['Website terugzetten', 'Kapot na een update of storing'],
         'nl-wordpress-website-gehackt' => ['Website gehackt', 'Opschonen en weer online'],
         'nl-wordpress-developer-inhuren' => ['WordPress developer inhuren', 'Klussen per uur'],
