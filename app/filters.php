@@ -203,6 +203,14 @@ function webshop_nav(): array
             'links' => [['#aanpak', 'Hulp'], ['#klussen', 'Klussen'], ['#werkwijze', 'Werkwijze'], ['#tarieven', 'Tarief'], ['#faq', 'FAQ']],
             'cta' => ['#aanvragen', 'Boek hulp'],
         ],
+        'nl-wordpress-website-terugzetten' => [
+            'links' => [['#signalen', 'Signalen'], ['#werkwijze', 'Werkwijze'], ['#waarom', 'Bewijs'], ['#tarieven', 'Tarief'], ['#faq', 'FAQ']],
+            'cta' => ['#aanvragen', 'Vraag hulp aan', 'Hulp'],
+        ],
+        'nl-wordpress-website-gehackt' => [
+            'links' => [['#signalen', 'Signalen'], ['#werkwijze', 'Werkwijze'], ['#waarom', 'Waarom'], ['#tarieven', 'Tarief'], ['#faq', 'FAQ']],
+            'cta' => ['#aanvragen', 'Vraag hulp aan', 'Hulp'],
+        ],
     ];
 
     $default = [
