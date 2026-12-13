@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.14.9
+Stable tag: 4.15.0
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.15.0 - 12/13/26 =
+* FEATURE: Mobile menu on the Dutch landing pages: a hamburger opens a dropdown with a "Diensten" submenu. Manage it under Appearance > Menus > "NL Mobile Navigation"; until a menu is assigned a built-in list of NL pages is used.
 
 = 4.14.9 - 12/13/26 =
 * FEATURE: Header anchors and a short "Hulp" button label on phones for the Dutch rescue pages `/nl-wordpress-website-gehackt/` and `/nl-wordpress-website-terugzetten/`.

@@ -12,5 +12,6 @@
       @endif
       <a class="rounded-xl bg-(--ws-cta) px-4.5 py-2.5 font-montserrat text-sm font-semibold whitespace-nowrap text-white no-underline hover:bg-(--ws-cta-hover)" href="{{ $nav['cta'][0] }}"@isset($nav['cta'][2]) aria-label="{{ $nav['cta'][1] }}"@endisset>@isset($nav['cta'][2])<span class="sm:hidden" aria-hidden="true">{{ $nav['cta'][2] }}</span><span class="hidden sm:inline" aria-hidden="true">{{ $nav['cta'][1] }}</span>@else{{ $nav['cta'][1] }}@endisset</a>
     </nav>
+    @include('sections.partials.nl-mobile-menu', ['links' => $nav['links'], 'cta' => $nav['cta']])
   </div>
 </header>

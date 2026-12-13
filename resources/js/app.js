@@ -5,6 +5,22 @@ import { domReady } from './utils/dom-ready';
  * Application entrypoint
  */
 domReady(async () => {
+  // Dutch landing pages: mobile menu toggle
+  const nlToggle = document.querySelector('.nl-menu-toggle');
+  const nlMenu = document.getElementById('nl-menu');
+  if (nlToggle && nlMenu) {
+    const setMenu = (open) => {
+      nlMenu.hidden = !open;
+      nlMenu.classList.toggle('hidden', !open);
+      nlToggle.setAttribute('aria-expanded', String(open));
+      nlToggle.querySelector('.nl-menu-icon-open').classList.toggle('hidden', open);
+      nlToggle.querySelector('.nl-menu-icon-close').classList.toggle('hidden', !open);
+    };
+    nlToggle.addEventListener('click', () => setMenu(nlMenu.hidden));
+    nlMenu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !nlMenu.hidden) { setMenu(false); nlToggle.focus(); } });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+  }
   // Product gallery
   const gallery = document.querySelector('.product-gallery');
   if (gallery) {
