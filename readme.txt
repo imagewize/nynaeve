@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.15.4
+Stable tag: 4.16.0
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,10 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.16.0 - 12/13/26 =
+* FEATURE: Dutch landing pages take their header anchors and CTA from a "Dutch header nav" box on the page, so a new page needs no theme release. Slug map in `filters.php` stays as fallback.
+* FEATURE: New "NL Header Navigation" menu location for the site-wide desktop links of the Dutch header (replaces the hardcoded "Alle diensten" link once a menu is assigned).
 
 = 4.15.4 - 12/13/26 =
 * DEV: Re-release of 4.15.3 (a stale Packagist entry installed 4.15.2 code under that number). No code changes.
