@@ -4,6 +4,8 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.15.1] - 2026-12-13
+
 ### Added
 
 - `app/filters.php`: `webshop_nav()` entry for `nl-wordpress-snelheid-optimalisatie` (anchors `#signalen`, `#aanpak`, `#werkwijze`, `#tarieven`, `#faq`, CTA "Vraag een audit aan") and an `nl_network_pages()` entry ("WordPress sneller maken") for the restyled page.
