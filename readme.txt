@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.15.3
+Stable tag: 4.15.4
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.15.4 - 12/13/26 =
+* DEV: Re-release of 4.15.3 (a stale Packagist entry installed 4.15.2 code under that number). No code changes.
 
 = 4.15.3 - 12/13/26 =
 * FEATURE: Header anchors and mobile-menu entry for the restyled Dutch page `/nl-wordpress-website-overnemen/`.

@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.15.4] - 2026-12-13
+
+### Changed
+
+- Re-release of 4.15.3. Packagist cached a `v4.15.3` entry that pointed at the 4.15.2 commit, so composer installed the old code under the new version number. No code changes.
+
 ## [4.15.3] - 2026-12-13
 
 ### Added
