@@ -4,6 +4,13 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.15.3] - 2026-12-13
+
+### Added
+
+- `webshop.css`: `.ws-table--plain` modifier that switches off the highlighted last row of `.ws-table` (for tables whose last row is not a recommendation).
+- `app/filters.php`: `webshop_nav()` entry for `nl-wordpress-website-overnemen` (anchors `#signalen`, `#wie-heeft-wat`, `#werkwijze`, `#tarieven`, `#faq`, CTA "Vertel over je site", short label "Aanvragen") and an `nl_network_pages()` entry ("Website overnemen") for the restyled page.
+
 ## [4.15.2] - 2026-12-13
 
 ### Added
