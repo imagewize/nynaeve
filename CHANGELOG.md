@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.15.2] - 2026-12-13
+
+### Added
+
+- `app/filters.php`: `webshop_nav()` entry for `nl-website-laten-maken-vaste-prijs` (anchors `#signalen`, `#tarieven`, `#waarom`, `#werkwijze`, `#faq`, CTA "Vraag een offerte aan", short label "Offerte") and an `nl_network_pages()` entry ("Website laten maken") for the restyled page.
+
 ## [4.15.1] - 2026-12-13
 
 ### Added
