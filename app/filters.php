@@ -187,7 +187,7 @@ function is_webshop_offer_template(): bool
 /**
  * In-page anchor nav and CTA of the Webshop Offer header, per page slug. Each offer
  * page has its own section ids, so a shared list would leave dead anchors. Pages
- * not listed get the €65 fix page set. A CTA may carry a third, shorter label shown
+ * not listed get the €65 fix page set; the page's own `_nl_nav_links` / `_nl_nav_cta` meta overrides both. A CTA may carry a third, shorter label shown
  * below 640px. Filter: `nynaeve/webshop_nav`.
  *
  * @return array{links: array<int, array{0: string, 1: string}>, cta: array{0: string, 1: string, 2?: string}}
@@ -231,9 +231,88 @@ function webshop_nav(): array
     ];
 
     $slug = is_page() ? (string) get_post_field('post_name', get_queried_object_id()) : '';
+    $nav = $sets[$slug] ?? $default;
 
-    return apply_filters('nynaeve/webshop_nav', $sets[$slug] ?? $default, $slug);
+    // Per-page meta (Page > "Dutch header nav" box) wins over the slug map; each half falls back on its own.
+    if (is_page()) {
+        $links = parse_nl_nav_links((string) get_post_meta(get_queried_object_id(), NL_NAV_LINKS_META, true));
+        $cta = parse_nl_nav_cta((string) get_post_meta(get_queried_object_id(), NL_NAV_CTA_META, true));
+        $nav = ['links' => $links ?: $nav['links'], 'cta' => $cta ?: $nav['cta']];
+    }
+
+    return apply_filters('nynaeve/webshop_nav', $nav, $slug);
 }
+
+const NL_NAV_LINKS_META = '_nl_nav_links';
+const NL_NAV_CTA_META = '_nl_nav_cta';
+
+/**
+ * Parse the `_nl_nav_links` meta: one `#anchor|Label` per line. Anything that is not an in-page anchor is dropped.
+ *
+ * @return array<int, array{0: string, 1: string}>
+ */
+function parse_nl_nav_links(string $raw): array
+{
+    $links = [];
+
+    foreach (preg_split('/\R/', $raw) ?: [] as $line) {
+        [$href, $label] = array_pad(array_map('trim', explode('|', $line, 2)), 2, '');
+
+        if (preg_match('/^#[A-Za-z0-9_-]+$/', $href) && $label !== '') {
+            $links[] = [$href, sanitize_text_field($label)];
+        }
+    }
+
+    return $links;
+}
+
+/**
+ * Parse the `_nl_nav_cta` meta: `#anchor|Label` or `#anchor|Label|Short label` (short label shows below 640px).
+ *
+ * @return array{0: string, 1: string, 2?: string}|null
+ */
+function parse_nl_nav_cta(string $raw): ?array
+{
+    $parts = array_map('trim', explode('|', trim($raw), 3));
+
+    if (! preg_match('/^#[A-Za-z0-9_-]+$/', $parts[0]) || ($parts[1] ?? '') === '') {
+        return null;
+    }
+
+    $cta = [$parts[0], sanitize_text_field($parts[1])];
+
+    if (($parts[2] ?? '') !== '') {
+        $cta[] = sanitize_text_field($parts[2]);
+    }
+
+    return $cta;
+}
+
+/**
+ * "Dutch header nav" box on pages: lets the header anchors and CTA be set per page, no theme release needed.
+ */
+add_action('add_meta_boxes_page', function () {
+    add_meta_box('nl-header-nav', __('Dutch header nav', 'nynaeve'), function (\WP_Post $post) {
+        wp_nonce_field('nl_header_nav', 'nl_header_nav_nonce');
+        echo '<p><label for="nl-nav-links"><strong>'.esc_html__('Anchors (one per line: #anchor|Label)', 'nynaeve').'</strong></label></p>';
+        echo '<textarea id="nl-nav-links" name="nl_nav_links" rows="6" class="widefat code">'.esc_textarea((string) get_post_meta($post->ID, NL_NAV_LINKS_META, true)).'</textarea>';
+        echo '<p><label for="nl-nav-cta"><strong>'.esc_html__('CTA (#anchor|Label or #anchor|Label|Short label)', 'nynaeve').'</strong></label></p>';
+        echo '<input type="text" id="nl-nav-cta" name="nl_nav_cta" class="widefat code" value="'.esc_attr((string) get_post_meta($post->ID, NL_NAV_CTA_META, true)).'">';
+        echo '<p class="description">'.esc_html__('Used on pages with the Webshop Offer template. Empty fields fall back to the theme defaults.', 'nynaeve').'</p>';
+    }, 'page', 'side');
+});
+
+add_action('save_post_page', function (int $postId) {
+    if (! isset($_POST['nl_header_nav_nonce']) || ! wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nl_header_nav_nonce'])), 'nl_header_nav')
+        || (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) || ! current_user_can('edit_post', $postId)) {
+        return;
+    }
+
+    foreach ([NL_NAV_LINKS_META => 'nl_nav_links', NL_NAV_CTA_META => 'nl_nav_cta'] as $meta => $field) {
+        $value = trim((string) wp_unslash($_POST[$field] ?? ''));
+        $value === '' ? delete_post_meta($postId, $meta) : update_post_meta($postId, $meta, sanitize_textarea_field($value));
+    }
+});
 
 /**
  * The Dutch landing pages shown in the mobile menu submenu (slug => [label, description]).

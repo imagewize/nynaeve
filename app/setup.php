@@ -84,6 +84,7 @@ add_action('after_setup_theme', function () {
      */
     register_nav_menus([
         'primary_navigation' => __('Primary Navigation', 'sage'),
+        'nl_navigation' => __('NL Header Navigation', 'nynaeve'),
         'nl_mobile_navigation' => __('NL Mobile Navigation', 'nynaeve'),
     ]);
 
