@@ -50,7 +50,5 @@ class NlMobileMenuWalker extends \Walker_Nav_Menu
             .'</a>';
     }
 
-    public function end_el(&$output, $item, $depth = 0, $args = null)
-    {
-    }
+    public function end_el(&$output, $item, $depth = 0, $args = null) {}
 }
