@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.14.9] - 2026-12-13
+
+### Added
+
+- `app/filters.php`: `webshop_nav()` entries for `nl-wordpress-website-gehackt` and `nl-wordpress-website-terugzetten`. Anchors `#signalen`, `#werkwijze`, `#waarom` (`#waarom` is labelled "Bewijs" on the restore page), `#tarieven`, `#faq`; CTA "Vraag hulp aan" to `#aanvragen`, short label "Hulp" below 640px. Without an entry these pages would get the default webshop anchors, which do not exist on them.
+
 ## [4.14.8] - 2026-12-13
 
 ### Fixed

@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.14.6
+Stable tag: 4.14.9
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,15 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.14.9 - 12/13/26 =
+* FEATURE: Header anchors and a short "Hulp" button label on phones for the Dutch rescue pages `/nl-wordpress-website-gehackt/` and `/nl-wordpress-website-terugzetten/`.
+
+= 4.14.8 - 12/13/26 =
+* FIXED: Service hero title no longer runs past the column on phones, and the offer page header button no longer wraps (it can show a short label below 640px).
+
+= 4.14.7 - 12/13/26 =
+* FIXED: The Dutch header button reads "Contact" on phones and no longer wraps onto two lines.
 
 = 4.14.6 - 12/12/26 =
 * FIXED: Offer page card headings (service, step, limit and price cards, job cards) use the mockup look: weight 700, line height 1.65 and no extra top padding from the theme heading default. The "about" heading loses the same padding.
