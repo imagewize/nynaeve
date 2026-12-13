@@ -215,6 +215,10 @@ function webshop_nav(): array
             'links' => [['#signalen', 'Signalen'], ['#werkwijze', 'Werkwijze'], ['#waarom', 'Waarom'], ['#tarieven', 'Tarief'], ['#faq', 'FAQ']],
             'cta' => ['#aanvragen', 'Vraag hulp aan', 'Hulp'],
         ],
+        'nl-website-laten-maken-vaste-prijs' => [
+            'links' => [['#signalen', 'Voor wie'], ['#tarieven', 'Prijzen'], ['#waarom', 'Voorbeeld'], ['#werkwijze', 'Werkwijze'], ['#faq', 'FAQ']],
+            'cta' => ['#aanvragen', 'Vraag een offerte aan', 'Offerte'],
+        ],
     ];
 
     $default = [
@@ -240,6 +244,7 @@ function nl_network_pages(): array
         'nl-wordpress-snelheid-optimalisatie' => ['WordPress sneller maken', 'Meting voor én na'],
         'nl-wordpress-website-terugzetten' => ['Website terugzetten', 'Kapot na een update of storing'],
         'nl-wordpress-website-gehackt' => ['Website gehackt', 'Opschonen en weer online'],
+        'nl-website-laten-maken-vaste-prijs' => ['Website laten maken', 'Zes pagina’s, vaste prijs'],
         'nl-wordpress-developer-inhuren' => ['WordPress developer inhuren', 'Klussen per uur'],
         'nl-woocommerce-specialist-inhuren' => ['WooCommerce specialist inhuren', 'Hulp bij je webshop'],
     ]);
