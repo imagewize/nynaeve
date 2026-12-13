@@ -384,6 +384,8 @@ body.page-webshop {
   .ws-table td { padding: 1rem 1.25rem; border: 0; border-bottom: 1px solid var(--ws-line); color: var(--ws-muted); vertical-align: top; }
   .ws-table td:first-child { color: var(--ws-navy); font: 600 .95rem var(--font-montserrat); }
   .ws-table tr:last-child td { border-bottom: 0; background: var(--ws-orange-soft); color: var(--ws-ink); }
+  .ws-table--plain tr:last-child td { background: transparent; color: var(--ws-muted); }
+  .ws-table--plain tr:last-child td:first-child { color: var(--ws-navy); }
 
   /* Job cards: a .ws-svc card with a pill, check list and stretched link */
   .ws-job .ws-pill { align-self: flex-start; margin-bottom: 1rem; color: #fff; font-size: .78rem; }
