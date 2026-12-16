@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.16.1] - 2026-12-16
+
+### Fixed
+
+- `app/setup.php`: SVG uploads are now allowed only for users with the `unfiltered_html` capability (Administrators and Editors on a single site, Super Admins on multisite). Previously the `upload_mimes` filter added `svg` for every role with `upload_files`, so an Author could upload an SVG containing script that runs in the site origin when an administrator opens the file URL. The filter now honours the `$user` argument core passes to `get_allowed_mime_types()`. Found while fixing the same issue in moiraine-blocks, reported by kta1kri (https://github.com/kta1kri).
+
 ## [4.16.0] - 2026-12-13
 
 ### Added

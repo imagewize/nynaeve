@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.16.0
+Stable tag: 4.16.1
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.16.1 - 12/16/26 =
+* SECURITY: SVG uploads are limited to users who can publish unfiltered HTML (Administrators, Editors). Authors could previously upload SVGs carrying script. Reported by kta1kri.
 
 = 4.16.0 - 12/13/26 =
 * FEATURE: Dutch landing pages take their header anchors and CTA from a "Dutch header nav" box on the page, so a new page needs no theme release. Slug map in `filters.php` stays as fallback.
