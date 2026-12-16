@@ -231,16 +231,27 @@ add_action('widgets_init', function () {
 });
 
 /**
- * Allow SVG uploads.
+ * Allow SVG uploads for users who may already publish unfiltered HTML.
+ *
+ * An SVG can carry script that runs in the site origin when its file URL is
+ * opened, so only users with `unfiltered_html` (who can add script anyway)
+ * get it. Authors and Contributors keep core's allowed types.
  *
  * @param  array  $mimes  Allowed mime types.
+ * @param  int|\WP_User|null  $user  User to check, or null for the current user.
  * @return array Modified mime types.
  */
-add_filter('upload_mimes', function ($mimes) {
-    $mimes['svg'] = 'image/svg+xml';
+add_filter('upload_mimes', function ($mimes, $user = null) {
+    $allowed = $user
+        ? user_can($user, 'unfiltered_html')
+        : current_user_can('unfiltered_html');
+
+    if ($allowed) {
+        $mimes['svg'] = 'image/svg+xml';
+    }
 
     return $mimes;
-});
+}, 10, 2);
 
 /**
  * ACF Options Pages
