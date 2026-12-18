@@ -4,6 +4,20 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.17.1] - 2026-12-18
+
+### Fixed
+
+- `composer.lock`: `symfony/*` updated with `composer update "symfony/*" --with-all-dependencies` (console 8.1.10 to 8.2.2, plus event-dispatcher, http-foundation, http-kernel, routing, string, translation, var-dumper, polyfills). The production deploy of 4.17.0 failed at `wp acorn optimize` with "Call to undefined method Symfony\Component\Console\Input\InputDefinition::setIgnoreExtraArguments()": the theme's own vendor loaded `InputDefinition` from its 8.1.10 copy while `HelpCommand` came from the site's 8.2.0 copy, which only shows when Acorn builds its caches from scratch (a fresh release has none). Tested on the inactive release on production: `wp acorn optimize` completes with the new lock.
+
+### Added
+
+- `resources/css/christmas.css`: `.xm-form` white card for a Contact Form 7 shortcode in the closing band (inputs, focus ring, red submit button, validation messages).
+
+### Changed
+
+- `resources/views/layouts/app.blade.php`: the Dutch header button of the Christmas NL template jumps to `#contact` (the form) instead of the checkup card.
+
 ## [4.17.0] - 2026-12-18
 
 ### Added
