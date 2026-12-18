@@ -112,6 +112,8 @@ body.page-christmas main {
 }
 .xm-hero .wp-block-button.is-style-outline .wp-block-button__link.wp-element-button:hover { background: #ffffff14; }
 .xm-hero :focus-visible, .xm-close :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.xm-close .wp-block-button .wp-block-button__link.wp-element-button { background: var(--gold); color: #1a1006; }
+.xm-close .wp-block-button .wp-block-button__link.wp-element-button:hover { background: #ffd062; }
 
 /* animated snow: three repeating dot tiles falling at different speeds */
 .xm-snow{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;background-repeat:repeat}
@@ -152,14 +154,14 @@ body.page-christmas main {
 /* garland: wire + twinkling colored bulbs */
 .xm-garland{display:block;width:100%;height:96px;position:absolute;top:0;left:0;z-index:2}
 .xm-garland path{fill:none;stroke:#3a4863;stroke-width:2}
-.xm-garland .xm-bulb{fill:#3a3a44;animation:twinkle 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.22s)}
+.xm-garland .xm-bulb{fill:var(--off,#3a3a44);animation:twinkle 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.22s)}
 .xm-garland .xm-bulb:nth-of-type(4n+1){--c:#ef4444}
 .xm-garland .xm-bulb:nth-of-type(4n+2){--c:#4ade80}
 .xm-garland .xm-bulb:nth-of-type(4n+3){--c:var(--gold)}
 .xm-garland .xm-bulb:nth-of-type(4n+4){--c:#e6f4fb}
 @keyframes twinkle{
   0%,100%{fill:var(--c);filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 14px var(--c))}
-  50%{fill:#3a3a44;filter:none}}
+  50%{fill:var(--off,#3a3a44);filter:none}}
 
 /* snow drift where the hero melts into the white page */
 .xm-drift{position:absolute;bottom:-1px;left:0;width:100%;height:64px;z-index:1;pointer-events:none}
@@ -252,10 +254,18 @@ body.page-christmas main {
 .xm-key--xmas2 { --k: var(--green); }
 
 /* ---------- closing band ---------- */
-.xm-close { position: relative; overflow: hidden; background: var(--night); color: #fff; padding-top: 140px; padding-bottom: 88px; }
+.xm-close {
+  position: relative; overflow: hidden; color: #fff; padding-top: 140px; padding-bottom: 88px;
+  background: linear-gradient(180deg, #b00e28, #7d0a1e); /* red, so it does not melt into the dark footer */
+}
+.xm-close .xm-garland path { stroke: #ffffff55; }
+/* on the red band: no red bulbs (they would vanish), and a dark-red off state */
+.xm-close .xm-garland { --off: #5a0a18; }
+.xm-close .xm-garland .xm-bulb:nth-of-type(4n+1) { --c: #ffd062; }
+.xm-close .xm-garland .xm-bulb:nth-of-type(4n+3) { --c: #fff; }
 .xm-close > .wp-block-columns { position: relative; z-index: 2; gap: 48px; align-items: center; }
 .xm-close h2 { color: #fff; font: 700 clamp(1.875rem, 3.6vw, 2.75rem) / 1.12 var(--display); max-width: 18ch; margin: 0; }
-.xm-close p { color: #c9d3e3; margin-top: 14px; max-width: 48ch; }
+.xm-close p { color: #ffe3e8; margin-top: 14px; max-width: 48ch; }
 .xm-close .wp-block-buttons { justify-content: flex-end; }
 
 @media (max-width: 900px) {

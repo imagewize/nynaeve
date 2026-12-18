@@ -30,7 +30,7 @@
       </a>
 
       @if (\App\is_christmas_nl_template())
-        @include('sections.header-nl', ['navLinks' => [['#check', 'De check'], ['#fout', 'Wat stukgaat'], ['#prijs', 'Prijs'], ['#beschikbaar', 'Beschikbaar']], 'navCta' => ['#check', 'Gratis check']])
+        @include('sections.header-nl', ['navLinks' => [['#check', 'De check'], ['#fout', 'Wat stuk gaat'], ['#prijs', 'Prijs'], ['#beschikbaar', 'Beschikbaar']], 'navCta' => ['#check', 'Gratis check']])
       @else
         @include(\App\is_blueprint_template() ? 'sections.header-blueprint' : (\App\is_webshop_offer_template() ? 'sections.header-webshop' : (\App\is_dutch_home_template() ? 'sections.header-nl' : 'sections.header')))
       @endif
