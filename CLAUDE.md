@@ -44,6 +44,7 @@ actually serves. Ship a change by branching, releasing, and letting
 Workflow](#git--release-workflow).
 **WP-CLI:** Run all `wp` / `wp acorn` commands inside the `imagewize.com`
 Trellis VM (local DB conflicts with VM) — `cd ~/code/imagewize.com/trellis && trellis vm shell`.
+**Sentinel (`npm run test:patterns`, draft `.html` checks):** needs a local `admin` user and no 2FA. Run `~/code/seo-strategy/tools/scripts/sentinel-local-admin.sh` first (creates `admin`, saves the password to `~/.config/wp-sentinel/imagewize.com-local.pass`, deactivates `wp-2fa`), then pass `--pass="$(cat ~/.config/wp-sentinel/imagewize.com-local.pass)"`. "Login rejected: unexpected URL after submit" with a correct password = production's `wp-2fa` enforcement screen is back after a `db_pull`: `wp plugin deactivate wp-2fa` in the VM, local only. Missing browser: `npx playwright install chromium-headless-shell`.
 
 ## Block Development Philosophy
 

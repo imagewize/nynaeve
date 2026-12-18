@@ -66,6 +66,7 @@ composer update imagewize/nynaeve
 - Before commits: `composer test`, `composer pint`/`npm run pint`.
 - For block/JS edits: `npm run build` once to confirm clean Vite output; use real content to catch layout issues.
 - Playwright: `npm run pw` or scoped (e.g., `npm run pw:mobile`).
+- Sentinel (`npm run test:patterns`, or `node_modules/.bin/sentinel` on a draft `.html`): needs a local `admin` user and no 2FA. Run `~/code/seo-strategy/tools/scripts/sentinel-local-admin.sh` (creates `admin`, saves the password to `~/.config/wp-sentinel/imagewize.com-local.pass`, skips the admin-email screen, deactivates `wp-2fa`), then pass `--user=admin --pass="$(cat ~/.config/wp-sentinel/imagewize.com-local.pass)"`. "Login rejected: unexpected URL after submit" with a correct password means the WP 2FA screen is back (a `db_pull` reactivates it): `wp plugin deactivate wp-2fa` in the VM, local only. If Playwright says the browser is missing: `npx playwright install chromium-headless-shell`. Run from a scratch directory (it writes a log file into the cwd).
 
 ## Commit & Pull Request Guidelines
 - **Branch per change**: never commit theme work directly to `main`. Every update (feature, fix, docs, dep bump) branches off `main` and lands via PR — the release changelog is written from the branch diff against `main`, so direct-to-`main` work leaves nothing to summarize.

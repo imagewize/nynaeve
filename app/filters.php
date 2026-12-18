@@ -381,3 +381,50 @@ function language_switch(): ?array
 
     return isset($alternates['nl-NL']) ? ['label' => 'NL', 'url' => $alternates['nl-NL'], 'lang' => 'nl'] : null;
 }
+
+/**
+ * Christmas home templates (EN and NL): true when either seasonal template is active.
+ */
+function is_christmas_template(): bool
+{
+    return is_page() && str_contains((string) get_page_template_slug(), 'template-christmas');
+}
+
+function is_christmas_nl_template(): bool
+{
+    return is_page() && str_contains((string) get_page_template_slug(), 'template-christmas-nl');
+}
+
+/**
+ * Add the scoping class used by the Christmas styles.
+ */
+add_filter('body_class', function (array $classes) {
+    if (is_christmas_template()) {
+        $classes[] = 'page-christmas';
+    }
+
+    return $classes;
+});
+
+/**
+ * Christmas templates: inject the decoration (snow, garland, sleigh, snow drift) into the
+ * .xm-hero and .xm-close groups. It is not saved in the page, so it disappears when the page
+ * goes back to a normal template and cannot be broken by editing the content.
+ */
+add_filter('render_block_core/group', function (string $html, array $block) {
+    if (! is_christmas_template()) {
+        return $html;
+    }
+
+    $classes = ' '.($block['attrs']['className'] ?? '').' ';
+    $part = str_contains($classes, ' xm-hero ') ? 'hero' : (str_contains($classes, ' xm-close ') ? 'close' : null);
+
+    if ($part === null) {
+        return $html;
+    }
+
+    $decor = \Roots\view('partials.christmas-decor', ['part' => $part])->render();
+
+    // After the opening tag of the group, so the decoration sits behind the content (z-index in CSS).
+    return preg_replace('/^(\s*<div[^>]*>)/', '$1'.addcslashes($decor, '\\$'), $html, 1) ?? $html;
+}, 10, 2);

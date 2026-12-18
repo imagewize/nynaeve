@@ -4,6 +4,25 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.17.0] - 2026-12-18
+
+### Added
+
+- `resources/views/template-christmas.blade.php` ("Christmas Home") and `template-christmas-nl.blade.php` ("Christmas Home NL", Dutch header): seasonal home templates for Dec 18 to Jan 2. Both render the page's block content, so switching back is assigning the previous template and re-importing the previous content.
+- `resources/css/christmas.css`, built as its own Vite entry and loaded only on these templates (`layouts/app.blade.php`). Scoped by an `.xm-*` class contract described in the file header: full-width `.xm-hero` / `.xm-section` / `.xm-close` bands, the checkup card as a full moon (`.xm-moon`), ruled rows, three-column offers under a candy-cane stripe, a calendar strip. The closing band is red with a gold button; its light string uses gold, green and white bulbs and a dark-red off state.
+- `resources/views/partials/christmas-decor.blade.php`: snow layers, light string, sleigh with two reindeer (CSS animated, parked under `prefers-reduced-motion`) and snow drift. Injected into groups with the class `xm-hero` / `xm-close` by a `render_block_core/group` filter in `app/filters.php`, so it is not saved in page content. New helpers `is_christmas_template()` / `is_christmas_nl_template()` and the `page-christmas` body class.
+- `resources/fonts/fraunces-v40-latin-600-700.woff2`: self-hosted Fraunces for the seasonal headlines.
+
+### Changed
+
+- `resources/css/buttons.css`: `:not(.page-christmas)` added to the four global button rules (same pattern as blueprint, checkup and webshop) so the seasonal red and gold buttons are not overridden.
+- `resources/views/sections/header-nl.blade.php`: optional `$navLinks` / `$navCta` variables for nav links and CTA; defaults unchanged for the existing Dutch pages. The Christmas NL template passes its own anchors (`#check`, `#fout`, `#prijs`, `#beschikbaar`).
+- `resources/views/layouts/app.blade.php`: loads `christmas.css`, `webshop.css` and the Dutch header for the NL template.
+
+### Documentation
+
+- `AGENTS.md`, `CLAUDE.md`: Sentinel login notes. "Login rejected: unexpected URL after submit" with a correct password is the WP 2FA enforcement screen that arrives with a production database pull; deactivate `wp-2fa` locally.
+
 ## [4.16.1] - 2026-12-16
 
 ### Fixed

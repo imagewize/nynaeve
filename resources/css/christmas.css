@@ -1,0 +1,301 @@
+/**
+ * Christmas home template styles (seasonal, Dec 18 - Jan 2).
+ *
+ * Loaded only by template-christmas / template-christmas-nl (see layouts/app.blade.php),
+ * so no other page changes. To go back to the normal home: assign the page its old
+ * template again. Nothing here touches the standard header and footer.
+ *
+ * Class contract (core blocks plus a class):
+ *   .xm-hero            full-width top group; decoration (snow, garland, sleigh, drift) is
+ *                       injected by the render_block filter in app/filters.php, not stored in content
+ *   .xm-moon(__in)      the checkup card, drawn as a full moon on desktop
+ *   .xm-section         full-width white band; .xm-breaks / .xm-offers / .xm-cal / .xm-close modifiers
+ *   .xm-row, .xm-ladder, .xm-strip(.xm-day--free|off|xmas|xmas2), .xm-legend
+ * Fraunces (headlines) is self-hosted, latin only.
+ */
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('@fonts/fraunces-v40-latin-600-700.woff2') format('woff2');
+}
+
+/* The Dutch header (sections/header-nl) reads the webshop tokens; define them for the seasonal NL page */
+body.page-christmas {
+  --ws-cream: #fff;
+  --ws-navy: #12203a;
+  --ws-muted: #5d6678;
+  --ws-line: #ebeced;
+  --ws-orange: #c8102e;
+  --ws-cta: #c8102e;
+  --ws-cta-hover: #9e0c24;
+}
+
+body.page-christmas main {
+  --xm-night: #0e1726;
+  --xm-dark: #1a2332;
+  --night: var(--xm-night);
+  --red: #c8102e;
+  --red-dark: #9e0c24;
+  --green: #15803d;
+  --gold: #f2b632;
+  --bulb-glow: #ffb35c;
+  --ink: #171b23;
+  --ink-soft: #465166;
+  --line: #ebeced;
+  --primary-accent: #e6f4fb;
+  --display: 'Fraunces', Georgia, serif;
+  --xm-wrap: 72.5rem;
+  --xm-gutter: clamp(20px, 5vw, 48px);
+}
+
+/* ---------- bands: full-width groups, children capped at the wrap ---------- */
+.xm-hero, .xm-section, .xm-close {
+  margin-block: 0; /* constrained layouts add a blockGap margin that shows as a white strip */
+  padding-inline: var(--xm-gutter);
+}
+.xm-hero > .wp-block-columns,
+.xm-close > .wp-block-columns,
+.xm-section > :not(.xm-stripe) {
+  max-width: var(--xm-wrap);
+  margin-inline: auto;
+}
+.xm-section { padding-block: clamp(64px, 8vw, 96px); }
+.xm-section :where(h2) {
+  font: 700 clamp(1.875rem, 3.6vw, 2.75rem) / 1.12 var(--display);
+  letter-spacing: -.015em;
+  max-width: 20ch;
+  margin-bottom: 0;
+}
+.xm-section :where(.xm-intro) { color: var(--ink-soft); max-width: 56ch; margin-top: 16px; }
+
+/* ---------- hero ---------- */
+.xm-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  color: #fff;
+  padding-top: 124px;
+  padding-bottom: 88px;
+}
+.xm-hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(640px 320px at 88% 4%, #c8102e22, transparent 65%),
+    radial-gradient(760px 400px at 4% 98%, #15803d2b, transparent 65%);
+}
+.xm-hero > .wp-block-columns { position: relative; z-index: 2; gap: 48px; align-items: center; }
+.xm-hero h1 {
+  font: 700 clamp(2.5rem, 5.4vw, 4.25rem) / 1.04 var(--display);
+  letter-spacing: -.02em;
+  max-width: 13ch;
+  color: #fff;
+  margin: 0;
+}
+.xm-hero h1 em { font-style: normal; color: var(--gold); }
+.xm-hero .xm-lead { font-size: 1.1875rem; color: #c9d3e3; max-width: 50ch; margin: 24px 0 0; }
+.xm-hero .xm-fine { margin: 20px 0 0; font-size: .9375rem; color: #93a1b8; }
+.xm-hero .wp-block-buttons { margin-top: 36px; gap: 14px; }
+
+/* buttons inside the seasonal bands: red fill, ghost outline */
+.xm-hero .wp-block-button .wp-block-button__link.wp-element-button,
+.xm-close .wp-block-button .wp-block-button__link.wp-element-button {
+  background: var(--red); border: 0; color: #fff; border-radius: 8px;
+  font: 600 .9375rem var(--font-montserrat, 'Montserrat', sans-serif); padding: 14px 26px; line-height: 1.2;
+}
+.xm-hero .wp-block-button .wp-block-button__link.wp-element-button:hover,
+.xm-close .wp-block-button .wp-block-button__link.wp-element-button:hover { background: var(--red-dark); }
+.xm-hero .wp-block-button.is-style-outline .wp-block-button__link.wp-element-button {
+  background: transparent; box-shadow: inset 0 0 0 1.5px #ffffff66;
+}
+.xm-hero .wp-block-button.is-style-outline .wp-block-button__link.wp-element-button:hover { background: #ffffff14; }
+.xm-hero :focus-visible, .xm-close :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.xm-close .wp-block-button .wp-block-button__link.wp-element-button { background: var(--gold); color: #1a1006; }
+.xm-close .wp-block-button .wp-block-button__link.wp-element-button:hover { background: #ffd062; }
+
+/* animated snow: three repeating dot tiles falling at different speeds */
+.xm-snow{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;background-repeat:repeat}
+.xm-snow.s1{background-image:
+    radial-gradient(2px 2px at 24px 34px,#fffa 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 130px 96px,#fff8 50%,transparent 51%),
+    radial-gradient(2.5px 2.5px at 210px 170px,#fffb 50%,transparent 51%);
+  background-size:260px 260px;animation:snowfall 8s linear infinite;opacity:.95}
+.xm-snow.s2{background-image:
+    radial-gradient(1.5px 1.5px at 60px 80px,#fff7 50%,transparent 51%),
+    radial-gradient(2px 2px at 190px 30px,#fff9 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 320px 200px,#fff6 50%,transparent 51%),
+    radial-gradient(2.5px 2.5px at 400px 120px,#fffa 50%,transparent 51%);
+  background-size:460px 460px;animation:snowfall 14s linear infinite;opacity:.7}
+.xm-snow.s3{background-image:
+    radial-gradient(1px 1px at 90px 140px,#fff6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 260px 60px,#fff5 50%,transparent 51%),
+    radial-gradient(1px 1px at 380px 260px,#fff7 50%,transparent 51%);
+  background-size:520px 520px;animation:snowfall 21s linear infinite;opacity:.5}
+@keyframes snowfall{from{background-position:0 -100%}to{background-position:0 100%}}
+/* sky layer: the sleigh flies over the whole hero, over text, moon and snow */
+.xm-sky{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.xm-sleigh{position:absolute;top:24px;left:0;width:520px;animation:fly-x 44s linear 1.4s infinite;transform:translateX(-500px);will-change:transform}
+.xm-sleigh .xm-lift{animation:fly-y 44s ease-in-out 1.4s infinite;will-change:transform}
+.xm-sleigh svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 1px #0e1726) drop-shadow(0 0 1px #0e1726) drop-shadow(0 8px 12px #0007)}
+/* one pass in ~9 s, then it rests until the next lap */
+@keyframes fly-x{0%{transform:translateX(-500px)}21%{transform:translateX(calc(100vw + 40px))}100%{transform:translateX(calc(100vw + 40px))}}
+@keyframes fly-y{0%{transform:translateY(40px)}10%{transform:translateY(0)}21%{transform:translateY(-10px)}100%{transform:translateY(-6px)}}
+.xm-team{animation:gallop .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.xm-team--b{animation-delay:-.45s}
+@keyframes gallop{from{transform:translateY(0) rotate(-1.6deg)}to{transform:translateY(-4px) rotate(1.6deg)}}
+.xm-twinkle{animation:tw 1.1s ease-in-out infinite alternate}
+.xm-twinkle:nth-child(2n){animation-delay:-.5s}
+.xm-twinkle:nth-child(3n){animation-delay:-.8s}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+.xm-nose{filter:drop-shadow(0 0 5px #ff3b4e) drop-shadow(0 0 12px #ff3b4e)}
+
+/* garland: wire + twinkling colored bulbs */
+.xm-garland{display:block;width:100%;height:96px;position:absolute;top:0;left:0;z-index:2}
+.xm-garland path{fill:none;stroke:#3a4863;stroke-width:2}
+.xm-garland .xm-bulb{fill:var(--off,#3a3a44);animation:twinkle 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.22s)}
+.xm-garland .xm-bulb:nth-of-type(4n+1){--c:#ef4444}
+.xm-garland .xm-bulb:nth-of-type(4n+2){--c:#4ade80}
+.xm-garland .xm-bulb:nth-of-type(4n+3){--c:var(--gold)}
+.xm-garland .xm-bulb:nth-of-type(4n+4){--c:#e6f4fb}
+@keyframes twinkle{
+  0%,100%{fill:var(--c);filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 14px var(--c))}
+  50%{fill:var(--off,#3a3a44);filter:none}}
+
+/* snow drift where the hero melts into the white page */
+.xm-drift{position:absolute;bottom:-1px;left:0;width:100%;height:64px;z-index:1;pointer-events:none}
+
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:124px;position:relative;z-index:2}
+.hero h1{font:700 clamp(2.5rem,5.4vw,4.25rem)/1.04 var(--display);letter-spacing:-.02em;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{font-size:1.1875rem;color:#c9d3e3;max-width:50ch;margin-top:24px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero .fine{margin-top:20px;font-size:.9375rem;color:#93a1b8}
+
+
+/* ---------- the moon is the checkup card ---------- */
+.xm-moon {
+  position: relative;
+  margin: 0 0 0 auto;
+  width: min(500px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 32% 26%, #fffef6 0 30%, #f6edd2 62%, #e9dcb6 100%);
+  box-shadow: 0 0 80px 28px #f5e9c433, 0 0 200px 80px #f5e9c41a;
+  color: var(--ink);
+}
+.xm-moon::before, .xm-moon::after { content: ''; position: absolute; border-radius: 50%; background: #7a6a3a12; }
+.xm-moon::before { width: 15%; height: 15%; right: 14%; top: 12%; }
+.xm-moon::after { width: 11%; height: 11%; left: 15%; bottom: 13%; }
+.xm-moon__in { width: 67%; position: relative; z-index: 1; margin: 0; }
+.xm-moon h2 { font: 700 1.25rem / 1.3 var(--font-montserrat, 'Montserrat', sans-serif); text-align: center; margin: 0; color: var(--ink); }
+.xm-moon .xm-sub { text-align: center; margin: 4px 0 12px; font-size: .9375rem; color: #5a5440; }
+.xm-moon ul.wp-block-list { list-style: none; padding: 0; margin: 0; }
+.xm-moon li::marker { content: ''; }
+.xm-moon li {
+  position: relative; padding: 9px 0 9px 32px; border-top: 1px solid #7a6a3a26;
+  font-size: .8125rem; line-height: 1.35; color: #5a5440; margin: 0;
+}
+.xm-moon li::before {
+  content: ''; position: absolute; left: 0; top: 11px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.xm-moon li strong { display: block; font: 600 .9375rem var(--font-montserrat, 'Montserrat', sans-serif); color: var(--ink); }
+
+/* ---------- what breaks ---------- */
+.xm-breaks { background: #fff; color: var(--ink); }
+.xm-rows { margin-top: 48px; border-top: 2px solid var(--ink); }
+.xm-row { gap: 40px; padding: 28px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.xm-row h3 { font: 700 1.3125rem / 1.3 var(--font-montserrat, 'Montserrat', sans-serif); margin: 0; }
+.xm-row p { color: var(--ink-soft); margin: 0; }
+.xm-row > .wp-block-column:first-child { flex-basis: 41.6% !important; }
+.xm-row > .wp-block-column:last-child { flex-basis: 58.4% !important; }
+
+/* ---------- offers: green band under a candy-cane stripe ---------- */
+.xm-offers { background: linear-gradient(180deg, #166534, #0d3b20); color: #fff; position: relative; padding-top: calc(clamp(64px, 8vw, 96px) + 10px); }
+.xm-offers::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 10px;
+  background: repeating-linear-gradient(-55deg, var(--red) 0 16px, #fff 16px 32px);
+}
+.xm-offers h2, .xm-offers h3 { color: #fff; }
+.xm-offers .xm-intro { color: #b9d1cb; }
+.xm-ladder { margin-top: 48px; gap: 0; border: 1px solid #ffffff2e; border-radius: 14px; overflow: hidden; }
+.xm-ladder > .wp-block-column { padding: 34px 30px; border-right: 1px solid #ffffff2e; display: flex; flex-direction: column; }
+.xm-ladder > .wp-block-column:last-child { border-right: 0; }
+.xm-ladder > .xm-pick { background: #ffffff12; }
+.xm-ladder h3 { font: 700 1.25rem var(--font-montserrat, 'Montserrat', sans-serif); margin: 0; }
+.xm-ladder .xm-price { font: 700 2.5rem / 1 var(--display); margin: 18px 0 6px; color: var(--gold); }
+.xm-ladder .xm-price small { font: 600 .9375rem var(--font-montserrat, 'Montserrat', sans-serif); color: #b9d1cb; }
+.xm-ladder p { color: #cfe0db; font-size: .9688rem; margin: 12px 0 0; }
+.xm-ladder .xm-price { margin-top: 18px; }
+.xm-ladder .xm-more { margin-top: auto; padding-top: 24px; font: 600 .9375rem var(--font-montserrat, 'Montserrat', sans-serif); }
+.xm-ladder .xm-more a { color: var(--gold); }
+.xm-ladder .xm-tag { align-self: flex-start; font: 600 .8125rem var(--font-montserrat, 'Montserrat', sans-serif); background: var(--red); color: #fff; padding: 3px 10px; border-radius: 999px; margin: 0 0 14px; }
+
+/* ---------- availability strip ---------- */
+.xm-cal { background: #fff; color: var(--ink); }
+.xm-strip { margin-top: 44px; display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; }
+.xm-strip > p {
+  aspect-ratio: 1; border-radius: 8px; margin: 0; display: grid; place-items: center;
+  font: 600 .9375rem var(--font-montserrat, 'Montserrat', sans-serif);
+}
+.xm-day--free { background: var(--primary-accent); color: #014f73; }
+.xm-day--off { background: var(--xm-dark); color: #fff; }
+.xm-day--xmas { background: var(--red); color: #fff; }
+.xm-day--xmas2 { background: var(--green); color: #fff; }
+.xm-legend { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; font-size: .9375rem; color: var(--ink-soft); }
+.xm-legend p { margin: 0; display: flex; align-items: center; gap: 8px; }
+.xm-legend p::before { content: ''; width: 14px; height: 14px; border-radius: 4px; background: var(--k); }
+.xm-key--free { --k: var(--primary-accent); }
+.xm-key--off { --k: var(--xm-dark); }
+.xm-key--xmas { --k: var(--red); }
+.xm-key--xmas2 { --k: var(--green); }
+
+/* ---------- closing band ---------- */
+.xm-close {
+  position: relative; overflow: hidden; color: #fff; padding-top: 140px; padding-bottom: 88px;
+  background: linear-gradient(180deg, #b00e28, #7d0a1e); /* red, so it does not melt into the dark footer */
+}
+.xm-close .xm-garland path { stroke: #ffffff55; }
+/* on the red band: no red bulbs (they would vanish), and a dark-red off state */
+.xm-close .xm-garland { --off: #5a0a18; }
+.xm-close .xm-garland .xm-bulb:nth-of-type(4n+1) { --c: #ffd062; }
+.xm-close .xm-garland .xm-bulb:nth-of-type(4n+3) { --c: #fff; }
+.xm-close > .wp-block-columns { position: relative; z-index: 2; gap: 48px; align-items: center; }
+.xm-close h2 { color: #fff; font: 700 clamp(1.875rem, 3.6vw, 2.75rem) / 1.12 var(--display); max-width: 18ch; margin: 0; }
+.xm-close p { color: #ffe3e8; margin-top: 14px; max-width: 48ch; }
+.xm-close .wp-block-buttons { justify-content: flex-end; }
+
+@media (max-width: 900px) {
+  .xm-ladder { flex-direction: column; }
+  .xm-ladder > .wp-block-column { border-right: 0; border-bottom: 1px solid #ffffff2e; }
+  .xm-ladder > .wp-block-column:last-child { border-bottom: 0; }
+  .xm-strip { grid-template-columns: repeat(8, 1fr); }
+  .xm-close .wp-block-buttons { justify-content: flex-start; }
+}
+@media (max-width: 781px) {
+  .xm-row { gap: 12px; }
+  .xm-row > .wp-block-column { flex-basis: 100% !important; }
+}
+@media (max-width: 700px) {
+  .xm-moon { border-radius: 24px; aspect-ratio: auto; width: auto; margin: 0; padding: 28px 22px; display: block; }
+  .xm-moon::before, .xm-moon::after { display: none; }
+  .xm-moon__in { width: 100%; }
+}
+@media (max-width: 520px) {
+  .xm-garland { height: 64px; }
+  .xm-sleigh { width: 300px; top: 20px; }
+  .xm-hero { padding-top: 124px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xm-snow { display: none; }
+  .xm-garland .xm-bulb { animation: none; fill: var(--c); filter: drop-shadow(0 0 6px var(--c)); }
+  .xm-sleigh, .xm-lift, .xm-team, .xm-twinkle { animation: none; }
+  .xm-sleigh { transform: translateX(calc(100vw - 650px)); }
+  .xm-lift { transform: translateY(8px); }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 520px) {
+  .xm-sleigh { transform: translateX(calc(100vw - 330px)); }
+}
