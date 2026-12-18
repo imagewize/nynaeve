@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.17.0
+Stable tag: 4.17.1
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,10 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.17.1 - 12/18/26 =
+* FIXED: Deploys no longer stop at "wp acorn optimize" with a Symfony Console error. The theme's Symfony packages are updated to 8.2.x so they match the site's.
+* FEATURE: The Christmas home templates carry a contact form in the closing band (Contact Form 7 in a white card), and the Dutch header button jumps to it.
 
 = 4.17.0 - 12/18/26 =
 * FEATURE: Two seasonal page templates, "Christmas Home" and "Christmas Home NL" (Dutch header). Snow, light string and a flying sleigh are added by the theme, not stored in the page, so assigning the old template brings the normal home back.
