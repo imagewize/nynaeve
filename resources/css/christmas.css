@@ -268,6 +268,23 @@ body.page-christmas main {
 .xm-close p { color: #ffe3e8; margin-top: 14px; max-width: 48ch; }
 .xm-close .wp-block-buttons { justify-content: flex-end; }
 
+/* ---------- contact form (Contact Form 7 shortcode in a white card) ---------- */
+.xm-form { background: #fff; color: var(--ink); border-radius: 14px; padding: 28px; margin: 0; box-shadow: 0 24px 50px -24px #0008; }
+.xm-close .xm-form p { color: var(--ink); max-width: none; margin: 0 0 14px; }
+.xm-form label { display: block; font: 600 .9375rem var(--font-montserrat, 'Montserrat', sans-serif); color: var(--ink); }
+.xm-form :where(input[type="text"], input[type="email"], input[type="url"], input[type="tel"], textarea, select) {
+  width: 100%; margin-top: 6px; padding: 12px 14px; border: 1px solid #cbcbcb; border-radius: 8px;
+  background: #fff; color: var(--ink); font: inherit;
+}
+.xm-form :where(input, textarea, select):focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--red); }
+body.page-christmas .xm-form .wpcf7-submit {
+  background: var(--red) !important; color: #fff !important; border: 0; border-radius: 8px; padding: 14px 26px; cursor: pointer;
+  font: 600 .9375rem var(--font-montserrat, 'Montserrat', sans-serif);
+}
+body.page-christmas .xm-form .wpcf7-submit:hover { background: var(--red-dark) !important; }
+.xm-form .wpcf7-not-valid-tip { color: #b00e28; font-size: .875rem; }
+.xm-form .wpcf7-response-output { margin: 14px 0 0; border-radius: 8px; padding: 10px 14px; }
+
 @media (max-width: 900px) {
   .xm-ladder { flex-direction: column; }
   .xm-ladder > .wp-block-column { border-right: 0; border-bottom: 1px solid #ffffff2e; }
