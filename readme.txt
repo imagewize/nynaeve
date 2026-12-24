@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.17.2
+Stable tag: 4.17.3
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.17.3 - 12/24/26 =
+* FIXED: When installed as a Composer package (e.g. Bedrock), the theme no longer loads its own vendor/ autoloader if the site's root autoloader already provides Acorn. This removes the duplicate Illuminate/Symfony classes behind the 500 errors, and the white screen after composer update wiped the theme's vendor/.
 
 = 4.17.2 - 12/24/26 =
 * FIXED: Front-end HTTP 500 ("Call to undefined method Illuminate\Support\EncodedHtmlString::encode()") when the site's composer.lock was ahead of the theme's own lock: the theme's vendor (installed from this repo's lock by the deploy hook) and the site's vendor loaded mismatched Illuminate classes. composer.lock aligned with the site (illuminate/* 13.49.0, roots/acorn 6.4.0, symfony/* 8.2.2, guzzlehttp/guzzle 8.8.1).

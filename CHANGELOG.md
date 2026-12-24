@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.17.3] - 2026-12-24
+
+### Fixed
+
+- `functions.php`: `vendor/autoload.php` inside the theme is now required only when `Roots\Acorn\Application` is not already loaded. Installed as a Composer package, the site's root autoloader supplies Acorn and the theme's `App\` namespace, so no second set of `Illuminate\*` / `Symfony\*` classes is registered (the cause of the 4.17.1 and 4.17.2 failures) and `composer update imagewize/nynaeve` no longer leaves a white screen until the theme's `composer install` is re-run. Standalone checkouts still use the theme's own vendor.
+
 ## [4.17.2] - 2026-12-24
 
 ### Fixed
