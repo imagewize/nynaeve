@@ -435,72 +435,62 @@ git push origin vX.Y.Z
 
 # in ~/code/imagewize.com/site
 composer update imagewize/nynaeve
-# ⚠️ the theme dir was just wiped and rebuilt — see below before loading the site
+# ⚠️ the theme dir was just wiped — rebuild public/build/ (npm run build) before loading the site
 # commit the composer.lock bump there, then deploy (trellis deploy production imagewize.com)
 ```
 
-### After `composer update imagewize/nynaeve`, Rebuild the Theme (CRITICAL)
+### After `composer update imagewize/nynaeve`, Rebuild the Assets (CRITICAL)
 
-Composer **deletes and re-extracts** the whole theme directory. Two things that
-are not in the git tag, and therefore not in the Composer package, go with it:
-
-| gone after update | rebuilt with | what breaks without it |
-|---|---|---|
-| `vendor/` (theme's own PHP deps) | `composer install` | **White screen / HTTP 500.** `functions.php:18` does `wp_die('Error locating autoloader…')`. WP-CLI dies with the same message, so `wp`, `wp acorn` and any wp-ops tool stop working too |
-| `public/build/` (Vite assets) | `npm install && npm run build` | No block styles, no editor JS — blocks render unregistered/unstyled |
-
-Both are `.gitignore`d here (`/vendor`, `/public`), which is correct — but it
-means a fresh Composer install of this package is **not runnable as-is**.
+Composer **deletes and re-extracts** the whole theme directory. `public/build/`
+(Vite output) is `.gitignore`d, so it is not in the git tag or the Composer
+package and goes with the wipe. Without it there are no block styles and no
+editor JS; blocks render unregistered or unstyled.
 
 ```bash
-cd ~/code/imagewize.com/trellis
-trellis vm shell --workdir /srv/www/imagewize.com/current/web/app/themes/nynaeve -- composer install
-
 # npm runs on the HOST — the Lima VM has no Node/npm
 cd ~/code/imagewize.com/site/web/app/themes/nynaeve
 npm install && npm run build
 ```
 
-**Run `composer install` inside the VM, not on the host.** The host and the VM
-run different PHP versions (8.5.x vs 8.4.x as of Aug 2026), and Composer writes a
-`vendor/composer/platform_check.php` pinned to whichever PHP resolved the
-dependencies. Resolve on the host and the VM can refuse to boot the autoloader.
-
-**Run `npm` on the host, not in the VM.** The Lima VM has no Node installed
-(`trellis vm shell -- npm` exits 127, `npm: command not found`, confirmed
-Nov 3, 2026). That's fine: the Vite output in `public/build/` is plain JS/CSS
-with no platform pinning, and the host directory is the same files the VM
-serves (Lima sync), so a host build is picked up immediately.
-
-**Production is unaffected** — `trellis/deploy-hooks/build-before.yml` runs
-`npm install && npm run build` and then asserts `public/build/manifest.json`
-exists, failing the deploy if it does not. This is a local-only trap, which is
-exactly why it keeps being missed: the deploy works, the local site 500s.
+The host directory is the same files the VM serves (Lima sync), so a host build
+is picked up immediately. **Production is unaffected:**
+`trellis/deploy-hooks/build-before.yml` runs `npm install && npm run build` and
+asserts `public/build/manifest.json` exists, failing the deploy if it does not.
+This is a local-only trap, which is exactly why it keeps being missed: the
+deploy works, the local site is unstyled.
 
 *Hit twice: Aug 2026 (v4.0.0 CTA consolidation), and once before.*
 
-### Keep `composer.lock` Aligned With the Site (CRITICAL)
+### One Autoloader: the Theme Has No Vendor on the Site (since 4.17.3)
 
-The theme boots its **own** `vendor/autoload.php` (`functions.php:18`) while
-the site boots its own — two autoloaders for the same `Illuminate\*` classes,
-and both end up active (the deploy hook installs the theme's vendor from
-**this repo's lock** via `trellis/deploy-hooks/build-after.yml`, the site's
-`composer install` hoists the same packages into the site vendor). If the
-site's lock moves ahead while this lock stays behind, the two loaders hand out
-mismatched classes and the front end 500s with `Call to undefined method
-Illuminate\Support\EncodedHtmlString::encode()` — the REST API still returns
-200, only template rendering dies. Hit Dec 24, 2026: the site lock went to
-`illuminate/*` 13.49 while this lock still held 13.39.
+Installed as a package, the theme runs on the **site's root** `vendor/`: Acorn,
+Illuminate and the other `require`d packages are hoisted there by the site's
+`composer install`, and the root autoloader maps the theme's `App\` namespace.
+`functions.php` requires the theme's own `vendor/autoload.php` **only when
+`Roots\Acorn\Application` is not already loaded** (standalone checkout, dev).
+The site runs no `composer install` inside the theme dir: the "Install theme's
+own Composer dependencies" step was removed from
+`trellis/deploy-hooks/build-after.yml`, so nothing needs rebuilding after
+`composer update imagewize/nynaeve` except the assets above.
 
-Rule: after any site-side `composer update` that touches shared packages,
-run `composer update` here, land it via PR + release, then
-`composer update imagewize/nynaeve` in the site. Check parity with:
+Why: until 4.17.3 the theme also loaded its own vendor, so two copies of
+`Illuminate\*` / `Symfony\*` were active whenever the two lock files differed.
+That broke the 4.17.0 deploy (`InputDefinition::setIgnoreExtraArguments()`
+undefined at `wp acorn optimize`) and the front end on Dec 24, 2026
+(`EncodedHtmlString::encode()` undefined, REST still 200). Keeping the locks
+aligned by hand was only a stopgap (4.17.1, 4.17.2).
 
-```bash
-for p in illuminate/support roots/acorn symfony/console guzzlehttp/guzzle monolog/monolog; do
-  echo "$p nynaeve=$(jq -r --arg p "$p" '.packages[]|select(.name==$p)|.version' composer.lock) site=$(jq -r --arg p "$p" '.packages[]|select(.name==$p)|.version' ~/code/imagewize.com/site/composer.lock)"
-done
-```
+- **Do not run `composer install` in `site/web/app/themes/nynaeve` or re-add
+  that deploy step.** A nested `vendor/` makes the guard skip it anyway, but it
+  would be dead weight and invites the old skew if the guard is ever removed.
+- Versions of shared packages are now decided by the **site's** `composer.lock`.
+  This repo's lock only governs standalone use and CI; still check that the
+  `composer.json` ranges allow what the site resolves.
+- A new runtime dependency must go in this repo's `composer.json` `require`
+  (not only the site's) so the site's install pulls it in.
+- Verify after a change to `functions.php` or packaging: delete the theme
+  `vendor/` in the Trellis VM, load `/`, `/contact/`, `/wp-json/`, run
+  `wp acorn optimize`.
 
 No rsync/mirror script and no manual copying — Composer is the only bridge
 between this repo and the site that consumes it.
