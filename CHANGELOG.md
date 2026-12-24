@@ -4,6 +4,16 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.17.2] - 2026-12-24
+
+### Fixed
+
+- `composer.lock`: aligned with `~/code/imagewize.com/site/composer.lock` — `illuminate/*` 13.39.0 to 13.49.0, `roots/acorn` 6.3.0 to 6.4.0, `symfony/*` to 8.2.2, `guzzlehttp/guzzle` to 8.8.1, `monolog/monolog` to 3.14.0, `nesbot/carbon` to 3.16.1, and the other shared packages. The site lock had moved to illuminate 13.49 while this lock still held 13.39, so the theme's own vendor (installed from this lock by `trellis/deploy-hooks/build-after.yml` on the server and by the local rebuild) autoloaded `Illuminate\Support\EncodedHtmlString` without `encode()` while the site's illuminate/support 13.49 `e()` helper called it — every front-end page 500'd with "Call to undefined method Illuminate\Support\EncodedHtmlString::encode()" while the REST API stayed 200. Verified in the Trellis VM: homepage 500 with the stale lock, 200 after aligning.
+
+### Changed
+
+- `CLAUDE.md`, `AGENTS.md`: documented the invariant — after any site-side `composer update` of shared packages, run `composer update` here and release before `composer update imagewize/nynaeve` in the site, with a parity check command.
+
 ## [4.17.1] - 2026-12-18
 
 ### Fixed
