@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.17.4] - 2026-12-24
+
+### Fixed
+
+- `app/filters.php`: the author photo is now served from the media library instead of Gravatar (blog index, admin bar, comments). Gravatar is blocked in Thailand, which left a broken image. Mapping is filterable via `nynaeve/local_avatars`; users without a mapped or uploaded photo keep their Gravatar.
+
 ## [4.17.3] - 2026-12-24
 
 ### Fixed
