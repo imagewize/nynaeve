@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 4.17.1
+Stable tag: 4.17.2
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,10 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.17.2 - 12/24/26 =
+* FIXED: Front-end HTTP 500 ("Call to undefined method Illuminate\Support\EncodedHtmlString::encode()") when the site's composer.lock was ahead of the theme's own lock: the theme's vendor (installed from this repo's lock by the deploy hook) and the site's vendor loaded mismatched Illuminate classes. composer.lock aligned with the site (illuminate/* 13.49.0, roots/acorn 6.4.0, symfony/* 8.2.2, guzzlehttp/guzzle 8.8.1).
+* TECHNICAL: Documented in CLAUDE.md and AGENTS.md that this repo's composer.lock must be re-aligned with the site's after any site-side composer update of shared packages.
 
 = 4.17.1 - 12/18/26 =
 * FIXED: Deploys no longer stop at "wp acorn optimize" with a Symfony Console error. The theme's Symfony packages are updated to 8.2.x so they match the site's.
