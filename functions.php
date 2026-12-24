@@ -14,11 +14,16 @@ use Roots\Acorn\Application;
 |
 */
 
-if (! file_exists($composer = __DIR__.'/vendor/autoload.php')) {
-    wp_die(__('Error locating autoloader. Please run <code>composer install</code>.', 'sage'));
-}
+// Installed as a Composer package (e.g. Bedrock), the site's root autoloader
+// already provides Acorn and this theme's App\ namespace. Loading a second,
+// theme-level vendor/ would register mismatched copies of the same classes.
+if (! class_exists(Application::class)) {
+    if (! file_exists($composer = __DIR__.'/vendor/autoload.php')) {
+        wp_die(__('Error locating autoloader. Please run <code>composer install</code>.', 'sage'));
+    }
 
-require $composer;
+    require $composer;
+}
 
 /*
 |--------------------------------------------------------------------------
