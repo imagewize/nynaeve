@@ -39,6 +39,15 @@ composer update imagewize/nynaeve
 # commit the resulting composer.lock change there, then deploy as usual
 ```
 
+- **Keep this repo's `composer.lock` aligned with the site's.** The theme boots
+  its own `vendor/autoload.php` (`functions.php:18`), installed from this lock
+  by the deploy hook — if the site's lock moves ahead on shared packages
+  (`illuminate/*`, `roots/acorn`, `symfony/*`, …), the two autoloaders load
+  mismatched classes and the front end 500s (`EncodedHtmlString::encode()`
+  undefined). After any site-side `composer update` of those packages, run
+  `composer update` here and release first. Details in CLAUDE.md, "Keep
+  `composer.lock` Aligned With the Site".
+
 ## Coding Style & Block Standards
 - PHP: PSR-4 under `App\\`, prefer strict types; format with Pint.
 - JS/React: ES modules, functional components; block dirs kebab-case (`cta-block-blue`), components PascalCase.

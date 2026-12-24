@@ -479,6 +479,29 @@ exactly why it keeps being missed: the deploy works, the local site 500s.
 
 *Hit twice: Aug 2026 (v4.0.0 CTA consolidation), and once before.*
 
+### Keep `composer.lock` Aligned With the Site (CRITICAL)
+
+The theme boots its **own** `vendor/autoload.php` (`functions.php:18`) while
+the site boots its own — two autoloaders for the same `Illuminate\*` classes,
+and both end up active (the deploy hook installs the theme's vendor from
+**this repo's lock** via `trellis/deploy-hooks/build-after.yml`, the site's
+`composer install` hoists the same packages into the site vendor). If the
+site's lock moves ahead while this lock stays behind, the two loaders hand out
+mismatched classes and the front end 500s with `Call to undefined method
+Illuminate\Support\EncodedHtmlString::encode()` — the REST API still returns
+200, only template rendering dies. Hit Dec 24, 2026: the site lock went to
+`illuminate/*` 13.49 while this lock still held 13.39.
+
+Rule: after any site-side `composer update` that touches shared packages,
+run `composer update` here, land it via PR + release, then
+`composer update imagewize/nynaeve` in the site. Check parity with:
+
+```bash
+for p in illuminate/support roots/acorn symfony/console guzzlehttp/guzzle monolog/monolog; do
+  echo "$p nynaeve=$(jq -r --arg p "$p" '.packages[]|select(.name==$p)|.version' composer.lock) site=$(jq -r --arg p "$p" '.packages[]|select(.name==$p)|.version' ~/code/imagewize.com/site/composer.lock)"
+done
+```
+
 No rsync/mirror script and no manual copying — Composer is the only bridge
 between this repo and the site that consumes it.
 
