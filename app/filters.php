@@ -428,3 +428,40 @@ add_filter('render_block_core/group', function (string $html, array $block) {
     // After the opening tag of the group, so the decoration sits behind the content (z-index in CSS).
     return preg_replace('/^(\s*<div[^>]*>)/', '$1'.addcslashes($decor, '\\$'), $html, 1) ?? $html;
 }, 10, 2);
+
+/**
+ * Serve team avatars from the media library instead of Gravatar, which some
+ * countries (Thailand) block, leaving a broken image. Users without a mapped
+ * or uploaded photo keep their Gravatar. Filter: `nynaeve/local_avatars`
+ * (user nicename => attachment slug).
+ */
+add_filter('pre_get_avatar_data', function (array $args, $idOrEmail): array {
+    if (! empty($args['force_default'])) {
+        return $args;
+    }
+
+    $user = match (true) {
+        $idOrEmail instanceof \WP_User => $idOrEmail,
+        $idOrEmail instanceof \WP_Post => get_userdata((int) $idOrEmail->post_author),
+        $idOrEmail instanceof \WP_Comment => $idOrEmail->user_id
+            ? get_userdata((int) $idOrEmail->user_id)
+            : get_user_by('email', $idOrEmail->comment_author_email),
+        is_numeric($idOrEmail) => get_userdata((int) $idOrEmail),
+        is_string($idOrEmail) && is_email($idOrEmail) => get_user_by('email', $idOrEmail),
+        default => false,
+    };
+
+    $avatars = apply_filters('nynaeve/local_avatars', ['jasper' => 'jasper-frumau-imagewize-square']);
+    $slug = $user ? ($avatars[$user->user_nicename] ?? null) : null;
+    // Not get_page_by_path(): it misses attachments that were uploaded to a post.
+    $ids = $slug ? get_posts(['post_type' => 'attachment', 'post_status' => 'inherit', 'name' => $slug, 'numberposts' => 1, 'fields' => 'ids']) : [];
+    $size = (int) $args['size'];
+    $url = $ids ? wp_get_attachment_image_url($ids[0], [$size, $size]) : false;
+
+    if ($url) {
+        $args['url'] = $url;
+        $args['found_avatar'] = true;
+    }
+
+    return $args;
+}, 10, 2);
