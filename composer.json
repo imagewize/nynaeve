@@ -2,7 +2,7 @@
   "name": "imagewize/nynaeve",
   "type": "wordpress-theme",
   "license": "MIT",
-  "description": "Nynaeve, the Imagewize.com production theme: Sage 11 (Roots.io stack) with Laravel Blade templating, Tailwind CSS 4, Vite, and 35 custom WordPress blocks, plus quote-based WooCommerce integration",
+  "description": "Nynaeve, the Imagewize.com production theme: Sage 11 (Roots.io stack) with Laravel Blade templating, Tailwind CSS 4, Vite, and 31 custom WordPress blocks, plus quote-based WooCommerce integration",
   "homepage": "https://github.com/imagewize/nynaeve",
   "authors": [
     {
@@ -43,7 +43,7 @@
     }
   },
   "require": {
-    "php": ">=8.3",
+    "php": ">=8.4",
     "blade-ui-kit/blade-icons": "^1.7",
     "codeat3/blade-clarity-icons": "^1.9",
     "generoi/sage-woocommerce": "^1.1",

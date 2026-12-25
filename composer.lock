@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7ea37af11c4d41a78b92aeea145fb01a",
+    "content-hash": "577a1719af514573c5e57925c991315f",
     "packages": [
         {
             "name": "blade-ui-kit/blade-icons",
@@ -7781,7 +7781,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.3"
+        "php": ">=8.4"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"
