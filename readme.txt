@@ -2,8 +2,8 @@
 Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
-Requires PHP: 8.3
-Stable tag: 4.17.3
+Requires PHP: 8.4
+Stable tag: 4.18.0
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,16 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.18.0 - 12/25/26 =
+* SECURITY: Vite updated to 8.4.6, which fixes a remote code execution issue in network-exposed development servers. Development only.
+* FIXED: Fonts and other built assets now load on a regular WordPress install. The build had the Bedrock path (/app/themes) hardcoded.
+* FIXED: The default image of the Image and Text Card block loads on a regular WordPress install.
+* BREAKING: PHP 8.4 or higher is now required. The locked Symfony 8.2 packages already needed it, so composer install failed on PHP 8.3.
+* DOCUMENTATION: Corrected the block count (31), the PHP requirement and the Author URI.
+
+= 4.17.4 - 12/24/26 =
+* FIXED: The author photo is served from the media library instead of Gravatar, which is blocked in some countries. Users without a mapped or uploaded photo keep their Gravatar.
 
 = 4.17.3 - 12/24/26 =
 * FIXED: When installed as a Composer package (e.g. Bedrock), the theme no longer loads its own vendor/ autoloader if the site's root autoloader already provides Acorn. This removes the duplicate Illuminate/Symfony classes behind the 500 errors, and the white screen after composer update wiped the theme's vendor/.

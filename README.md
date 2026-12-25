@@ -12,14 +12,14 @@
 </div>
 <div align="center">
 
-**A Roots Sage 11 theme with 30 custom Gutenberg blocks, Blade templates and Tailwind CSS 4.**<br>
+**A Roots Sage 11 theme with 31 custom Gutenberg blocks, Blade templates and Tailwind CSS 4.**<br>
 It runs [imagewize.com](https://imagewize.com) in production.
 
 </div>
 
 ## Why Nynaeve
 
-- **Blocks editors can't break.** 30 custom blocks built on InnerBlocks, so the text, images and buttons inside them are core blocks your editors already know. Layout-critical blocks such as the CTA lock their structure and leave the copy editable.
+- **Blocks editors can't break.** 31 custom blocks, nearly all built on InnerBlocks, so the text, images and buttons inside them are core blocks your editors already know. Layout-critical blocks such as the CTA lock their structure and leave the copy editable.
 - **A modern PHP stack.** Sage 11 and Acorn bring Laravel's Blade templates, service providers and Composer packages to WordPress.
 - **Fast builds, fast pages.** Vite with hot module reload in development, Tailwind CSS 4 in production, and output tuned for Core Web Vitals.
 - **WooCommerce in three modes.** Quote mode (no prices, a "Request Quote" button), catalog mode (prices without a cart) or a standard shop.
@@ -40,7 +40,7 @@ All blocks use the `imagewize/` namespace and live in [`resources/js/blocks/`](r
 ## Requirements
 
 - WordPress 6.6+ (tested up to 7.2)
-- PHP 8.3+
+- PHP 8.4+
 - Composer and Node.js 20+ to build the assets
 - Optional: ACF Pro, for the theme options page (WooCommerce mode) and the two ACF blocks. Without it, WooCommerce runs in quote mode.
 

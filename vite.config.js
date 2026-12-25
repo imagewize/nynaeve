@@ -4,7 +4,9 @@ import laravel from 'laravel-vite-plugin'
 import { wordpressPlugin, wordpressThemeJson } from '@roots/vite-plugin';
 
 export default defineConfig({
-  base: '/app/themes/nynaeve/public/build/',
+  // Relative, so fonts and images resolve on Bedrock (/app/themes) and on a
+  // regular WordPress install (/wp-content/themes).
+  base: './',
   plugins: [
     tailwindcss(),
     laravel({
