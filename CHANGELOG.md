@@ -4,6 +4,23 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.18.0] - 2026-12-25
+
+### Fixed
+
+- `vite.config.js`: `base` is now relative (`./`) instead of `/app/themes/nynaeve/public/build/`. The hardcoded Bedrock path made every font in the built CSS fail to load on a regular WordPress install (`/wp-content/themes`).
+- `resources/js/blocks/content-image-text-card/editor.jsx`: the default image no longer hardcodes `/app/themes/nynaeve`. It uses `window.imagewizeThemeUri`, which `app/setup.php` now passes to the block editor.
+- `style.css`: typo in the Author URI (`magewize.com`).
+- `readme.txt`: added the missing 4.17.4 entry; `Stable tag` was still 4.17.3.
+
+### BREAKING
+
+- PHP 8.4+ is now required (`composer.json`, `style.css`, `readme.txt`, `README.md`). The locked Symfony 8.2 packages need PHP >=8.4.1, so `composer install` already failed on PHP 8.3.
+
+### Technical
+
+- `README.md`, `composer.json`, `CLAUDE.md`, `AGENTS.md`: block count corrected to 31.
+
 ## [4.17.4] - 2026-12-24
 
 ### Fixed
