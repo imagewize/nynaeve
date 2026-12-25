@@ -12,8 +12,8 @@ export default function Edit({ attributes }) {
       'core/image',
       {
         className: 'image-text-card__image',
-        url: typeof window !== 'undefined' && window.location.origin 
-          ? `${window.location.origin}/app/themes/nynaeve/resources/images/macbook-partly-opened.jpg` 
+        url: window.imagewizeThemeUri
+          ? `${window.imagewizeThemeUri}/resources/images/macbook-partly-opened.jpg`
           : '',
         alt: __('Card image', 'nynaeve'),
         sizeSlug: 'large',

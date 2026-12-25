@@ -591,6 +591,20 @@ add_action('enqueue_block_editor_assets', function () {
 });
 
 /**
+ * Pass the theme URL to the block editor as window.imagewizeThemeUri.
+ *
+ * For template images that need a stable, unhashed URL in saved content. The
+ * path differs per install (/app/themes on Bedrock, /wp-content/themes elsewhere).
+ */
+add_action('enqueue_block_editor_assets', function () {
+    wp_add_inline_script(
+        'wp-blocks',
+        'window.imagewizeThemeUri = '.wp_json_encode(get_theme_file_uri()).';',
+        'before'
+    );
+});
+
+/**
  * Pass current Vite-resolved review-photo URLs to the block editor as
  * window.imagewizeReviewPhotos. Same rationale as window.imagewizeIcons above —
  * editor.jsx uses these as the initial url attribute so photos display
