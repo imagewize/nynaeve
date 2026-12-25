@@ -6,6 +6,10 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [4.18.0] - 2026-12-25
 
+### Security
+
+- `package.json`, `package-lock.json`: Vite updated to 8.4.6 (minimum now `^8.3.7`). Versions 8.3.0 up to 8.3.7 allow remote code execution when the dev server is exposed to the network (Dependabot alert 57). Development only; built assets are not affected.
+
 ### Fixed
 
 - `vite.config.js`: `base` is now relative (`./`) instead of `/app/themes/nynaeve/public/build/`. The hardcoded Bedrock path made every font in the built CSS fail to load on a regular WordPress install (`/wp-content/themes`).

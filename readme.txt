@@ -25,6 +25,7 @@ Export the database first and verify each dry-run count before dropping --dry-ru
 == Changelog ==
 
 = 4.18.0 - 12/25/26 =
+* SECURITY: Vite updated to 8.4.6, which fixes a remote code execution issue in network-exposed development servers. Development only.
 * FIXED: Fonts and other built assets now load on a regular WordPress install. The build had the Bedrock path (/app/themes) hardcoded.
 * FIXED: The default image of the Image and Text Card block loads on a regular WordPress install.
 * BREAKING: PHP 8.4 or higher is now required. The locked Symfony 8.2 packages already needed it, so composer install failed on PHP 8.3.
