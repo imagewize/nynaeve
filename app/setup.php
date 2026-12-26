@@ -414,29 +414,17 @@ if (class_exists('WooCommerce')) {
         }
     }, 30);
 
-    // Quote mode allows all pages to load but removes purchasing functionality
-    // Cart and checkout pages will show but without functional add-to-cart buttons
-    // This allows users to see quote buttons on all WooCommerce pages
-
-    // Intercept checkout API for quote mode
-    add_action('rest_api_init', function () {
-        $mode = get_woocommerce_mode();
-
-        if ($mode === 'quote') {
-            register_rest_route('wc/store/v1', '/checkout', [
-                'methods' => 'POST',
-                'callback' => function ($request) {
-                    error_log('Checkout endpoint was hit at: '.current_time('mysql'));
-                    error_log(print_r($request->get_params(), true));
-
-                    return new \WP_REST_Response([
-                        'message' => 'Custom intercepted.',
-                    ], 403);
-                },
-                'permission_callback' => '__return_true',
-            ]);
-        }
-    }, 99);
+    /**
+     * Block purchasing in quote and catalog mode.
+     *
+     * Removing the buttons above only hides them: `?add-to-cart=ID` and the Store
+     * API would still fill the cart. WooCommerce checks this filter on every route
+     * into the cart (variations included) and when it loads a saved cart. Cart and
+     * checkout pages still load, and paying an existing order by link still works.
+     */
+    add_filter('woocommerce_is_purchasable', function ($purchasable) {
+        return get_woocommerce_mode() === 'standard' ? $purchasable : false;
+    });
 
     /**
      * Fix WooCommerce product-collection blocks missing queryId attribute
