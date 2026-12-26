@@ -262,7 +262,7 @@ add_action('acf/init', function () {
             'page_title' => 'Theme Options',
             'menu_title' => 'Theme Options',
             'menu_slug' => 'theme-options',
-            'capability' => 'edit_posts',
+            'capability' => 'manage_options',
             'icon_url' => 'dashicons-admin-generic',
             'position' => 30,
         ]);
