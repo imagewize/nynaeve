@@ -438,35 +438,6 @@ if (class_exists('WooCommerce')) {
         }
     }, 99);
 
-    /**
-     * Fix WooCommerce product-collection blocks missing queryId attribute
-     * Prevents "WooCommerce product-collection missing queryId" warnings in debug.log
-     */
-    add_filter('render_block', function ($block_content, $block) {
-        // Only process woocommerce/product-collection blocks
-        if ($block['blockName'] !== 'woocommerce/product-collection') {
-            return $block_content;
-        }
-
-        // Check if queryId is missing from the block attributes
-        if (empty($block['attrs']['queryId'])) {
-            // Generate a unique queryId based on block position and context
-            $query_id = isset($block['attrs']['collection'])
-                ? 'collection-'.sanitize_key($block['attrs']['collection'])
-                : 'product-collection-'.wp_generate_password(8, false);
-
-            // Log the fix (only in debug mode)
-            if (defined('WP_DEBUG') && WP_DEBUG) {
-                error_log(sprintf(
-                    'WooCommerce product-collection missing queryId - auto-fixed with ID: %s',
-                    $query_id
-                ));
-            }
-        }
-
-        return $block_content;
-    }, 10, 2);
-
 }
 
 /**

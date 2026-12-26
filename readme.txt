@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 4.18.0
+Stable tag: 4.18.1
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
