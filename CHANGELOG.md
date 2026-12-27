@@ -4,6 +4,13 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.18.3] - 2026-12-27
+
+### Technical
+
+- Removed `!important` declarations from three blocks (part of #221): `related-links` (block 1.0.1, one kept to beat the hover shadow in `resources/css/buttons.css`), `icon-grid` (1.0.2) and `service-hero` (1.2.5). Files: `style.css`, `editor.css` and `block.json` under `resources/js/blocks/`.
+- Selectors are made more specific where needed to keep the same computed styles.
+
 ## [4.18.2] - 2026-12-27
 
 ### Technical
