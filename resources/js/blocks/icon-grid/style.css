@@ -9,7 +9,7 @@
 }
 
 /* Inner wrapper — centered, constrained to wideSize */
-.icon-grid__inner {
+.wp-block-imagewize-icon-grid .icon-grid__inner {
   max-width: var(--wp--style--global--wide-size, 64rem);
   margin: 0 auto;
 }
@@ -22,61 +22,61 @@
 }
 
 /* Reset WP flow layout margin on direct children */
-.icon-grid__inner > * {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
+.wp-block-imagewize-icon-grid .icon-grid__inner > * {
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 /* ── Section header ──────────────────────────────────────────────────────── */
 
-.icon-grid__label {
-  display: inline-block !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.12em !important;
-  text-transform: uppercase !important;
-  color: #2563eb !important;
-  margin-bottom: 12px !important;
-  line-height: 1.4 !important;
+.wp-block-imagewize-icon-grid .icon-grid__label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2563eb;
+  margin-bottom: 12px;
+  line-height: 1.4;
 }
 
-.icon-grid__title {
-  font-size: clamp(1.6rem, 3.5vw, 2.2rem) !important;
-  line-height: 1.2 !important;
-  color: #0e0e0e !important;
-  margin-bottom: 16px !important;
+.wp-block-imagewize-icon-grid .icon-grid__title {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  line-height: 1.2;
+  color: #0e0e0e;
+  margin-bottom: 16px;
 }
 
-.icon-grid__lead {
-  font-size: 1.05rem !important;
-  color: #555 !important;
+.wp-block-imagewize-icon-grid .icon-grid__lead {
+  font-size: 1.05rem;
+  color: #555;
   max-width: 560px;
-  line-height: 1.8 !important;
-  margin-bottom: 48px !important;
-  font-weight: 300 !important;
+  line-height: 1.8;
+  margin-bottom: 48px;
+  font-weight: 300;
 }
 
 /* ── Grid container ──────────────────────────────────────────────────────── */
 
-.icon-grid__grid {
-  display: grid !important;
+.wp-block-imagewize-icon-grid .icon-grid__grid {
+  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 16px;
-  margin-top: 0 !important;
+  margin-top: 0;
 }
 
 /* Reset is-layout-flow margin on item groups */
-.icon-grid__grid > .wp-block-group {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
+.wp-block-imagewize-icon-grid .icon-grid__grid > .wp-block-group {
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 /* ── Individual item card ────────────────────────────────────────────────── */
 
-.icon-grid__item {
-  display: flex !important;
-  align-items: center !important;
-  gap: 12px !important;
+.wp-block-imagewize-icon-grid .icon-grid__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 18px 20px;
   background: #fafaf8;
   border: 1px solid #e4e4e4;
@@ -84,20 +84,20 @@
   transition: box-shadow 0.2s, border-color 0.2s;
 }
 
-.icon-grid__item:hover {
+.wp-block-imagewize-icon-grid .icon-grid__item:hover {
   box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
   border-color: #c7d7fb;
 }
 
 /* Reset WP flow margin on item children */
-.icon-grid__item > * {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
+.wp-block-imagewize-icon-grid .icon-grid__item > * {
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 /* ── Icon wrapper ────────────────────────────────────────────────────────── */
 
-.icon-grid__icon {
+.wp-block-imagewize-icon-grid .icon-grid__icon {
   width: 36px;
   height: 36px;
   min-width: 36px;
@@ -109,7 +109,7 @@
   flex-shrink: 0;
 }
 
-.icon-grid__icon svg {
+.wp-block-imagewize-icon-grid .icon-grid__icon svg {
   width: 18px;
   height: 18px;
   color: #2563eb;
@@ -118,11 +118,11 @@
 
 /* ── Item text ───────────────────────────────────────────────────────────── */
 
-.icon-grid__text {
-  font-size: 14px !important;
-  color: #2d2d2d !important;
-  line-height: 1.5 !important;
-  font-weight: 400 !important;
+.wp-block-imagewize-icon-grid .icon-grid__text {
+  font-size: 14px;
+  color: #2d2d2d;
+  line-height: 1.5;
+  font-weight: 400;
   align-self: center;
 }
 
@@ -133,7 +133,7 @@
     padding: 52px 0;
   }
 
-  .icon-grid__grid {
+  .wp-block-imagewize-icon-grid .icon-grid__grid {
     grid-template-columns: 1fr;
   }
 }
