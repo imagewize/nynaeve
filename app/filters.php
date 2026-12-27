@@ -338,8 +338,12 @@ function nl_network_pages(): array
  * Add the scoping class used by the Webshop Offer styles.
  */
 add_filter('body_class', function (array $classes) {
-    if (is_webshop_offer_template() || is_dutch_home_template()) {
+    if (is_webshop_offer_template() || is_dutch_home_template() || is_services_home_template()) {
         $classes[] = 'page-webshop';
+    }
+
+    if (is_services_home_template()) {
+        $classes[] = 'page-services-home';
     }
 
     return $classes;
@@ -351,6 +355,14 @@ add_filter('body_class', function (array $classes) {
 function is_dutch_home_template(): bool
 {
     return is_page() && str_contains((string) get_page_template_slug(), 'template-dutch-home');
+}
+
+/**
+ * Services Home template: the English home laid out like the Dutch hub. Loads webshop.css, keeps the main header.
+ */
+function is_services_home_template(): bool
+{
+    return is_page() && str_contains((string) get_page_template_slug(), 'template-services-home');
 }
 
 /**

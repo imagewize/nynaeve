@@ -4,6 +4,13 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.19.0] - 2026-12-27
+
+### Added
+
+- "Services Home" page template (`resources/views/template-services-home.blade.php`): loads `webshop.css` and keeps the main header. Adds the `page-services-home` body class (`app/filters.php`, `resources/views/layouts/app.blade.php`).
+- Site-color overrides for that template and borderless carousel slides (`resources/css/webshop.css`).
+
 ## [4.18.3] - 2026-12-27
 
 ### Technical

@@ -10,7 +10,7 @@
     @if (\App\is_blueprint_template())
       @vite(['resources/css/blueprint.css'])
     @endif
-    @if (\App\is_webshop_offer_template() || \App\is_dutch_home_template() || \App\is_christmas_nl_template())
+    @if (\App\is_webshop_offer_template() || \App\is_dutch_home_template() || \App\is_christmas_nl_template() || \App\is_services_home_template())
       @vite(['resources/css/webshop.css'])
     @endif
     @if (\App\is_checkup_template())

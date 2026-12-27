@@ -453,3 +453,23 @@ body.page-webshop {
   html:has(body.page-webshop) { scroll-behavior: auto; }
   body.page-webshop * { transition: none !important; }
 }
+
+/* Services Home (English home): the Dutch hub layout in the site's own colors. */
+body.page-services-home {
+  --ws-cream: #fff;
+  --ws-navy: #171b23;
+  --ws-navy-2: #1a2332;
+  --ws-ink: #171b23;
+  --ws-muted: #465166;
+  --ws-line: #ebeced;
+  --ws-orange: #017cb6;
+  --ws-orange-d: #026492;
+  --ws-cta: #017cb6;
+  --ws-cta-hover: #026492;
+  --ws-orange-soft: #e6f4fb;
+  --ws-i-check-cta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23017cb6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+/* Client logos carousel: no grey card around the screenshots. */
+body.page-services-home .wp-block-imagewize-slide { padding: .5rem 0; margin-bottom: 0; border: 0; background: transparent; }
+body.page-services-home .wp-block-imagewize-slide img { width: 100%; border-radius: 12px; box-shadow: var(--ws-shadow); }
