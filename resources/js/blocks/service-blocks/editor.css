@@ -5,14 +5,14 @@
 
 /* Service list: vertical stack */
 .wp-block-imagewize-service-blocks .service-blocks__list.wp-block-group {
-	display: flex !important;
-	flex-direction: column !important;
-	gap: 2px !important;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
 }
 
 /* Prevent WP default margin on direct children of service list */
 .wp-block-imagewize-service-blocks .service-blocks__list.wp-block-group > * {
-	margin-block-start: 0 !important;
+	margin-block-start: 0;
 }
 
 /* Service card */
@@ -24,27 +24,27 @@
 }
 
 .wp-block-imagewize-service-blocks .service-block.wp-block-group > * {
-	margin-block-start: 0 !important;
+	margin-block-start: 0;
 }
 
 /* Card header: flex row for number + title */
 .wp-block-imagewize-service-blocks .service-block__header.wp-block-group {
-	display: flex !important;
-	flex-direction: row !important;
-	align-items: center !important;
-	gap: 16px !important;
-	padding: 26px 28px !important;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 16px;
+	padding: 26px 28px;
 }
 
 .wp-block-imagewize-service-blocks .service-block__header.wp-block-group > * {
-	margin-block-start: 0 !important;
+	margin-block-start: 0;
 }
 
 /* Card body */
 .wp-block-imagewize-service-blocks .service-block__body.wp-block-group {
-	padding: 0 28px 28px 84px !important;
+	padding: 0 28px 28px 84px;
 }
 
 .wp-block-imagewize-service-blocks .service-block__body.wp-block-group > * {
-	margin-block-start: 0 !important;
+	margin-block-start: 0;
 }

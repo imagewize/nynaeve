@@ -8,7 +8,7 @@
 }
 
 /* Inner wrapper — centered, constrained to wideSize */
-.service-blocks__inner {
+.wp-block-imagewize-service-blocks .service-blocks__inner {
 	max-width: var(--wp--style--global--wide-size, 64rem);
 	margin: 0 auto;
 }
@@ -20,59 +20,63 @@
 	padding-right: var(--wp--style--root--padding-right);
 }
 
+/* Selectors are scoped under the block class so they outrank core's
+   zero-specificity layout rules and theme element styles without
+   priority overrides. */
+
 /* Reset WP flow layout margin on direct children */
-.service-blocks__inner > * {
-	margin-top: 0 !important;
-	margin-bottom: 0 !important;
+.wp-block-imagewize-service-blocks .service-blocks__inner > * {
+	margin-top: 0;
+	margin-bottom: 0;
 }
 
 /* ── Section header ──────────────────────────────────────────────────────── */
 
-.service-blocks__label {
-	display: inline-block !important;
-	font-size: 11px !important;
-	font-weight: 700 !important;
-	letter-spacing: 0.12em !important;
-	text-transform: uppercase !important;
-	color: #2563eb !important;
-	margin-bottom: 12px !important;
-	line-height: 1.4 !important;
+.wp-block-imagewize-service-blocks .service-blocks__label {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #2563eb;
+	margin-bottom: 12px;
+	line-height: 1.4;
 }
 
-.service-blocks__title {
-	font-size: clamp(1.6rem, 3.5vw, 2.2rem) !important;
-	line-height: 1.2 !important;
-	color: #0e0e0e !important;
-	margin-bottom: 16px !important;
+.wp-block-imagewize-service-blocks .service-blocks__title {
+	font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+	line-height: 1.2;
+	color: #0e0e0e;
+	margin-bottom: 16px;
 }
 
-.service-blocks__lead {
-	font-size: 1.05rem !important;
-	color: #555 !important;
+.wp-block-imagewize-service-blocks .service-blocks__lead {
+	font-size: 1.05rem;
+	color: #555;
 	max-width: 560px;
-	line-height: 1.8 !important;
-	margin-bottom: 48px !important;
-	font-weight: 300 !important;
+	line-height: 1.8;
+	margin-bottom: 48px;
+	font-weight: 300;
 }
 
 /* ── Service list ────────────────────────────────────────────────────────── */
 
-.service-blocks__list {
-	display: flex !important;
-	flex-direction: column !important;
-	gap: 2px !important;
-	margin-top: 0 !important;
+.wp-block-imagewize-service-blocks .service-blocks__list {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin-top: 0;
 }
 
 /* Reset is-layout-flow margin on service card groups */
-.service-blocks__list > .wp-block-group {
-	margin-top: 0 !important;
-	margin-bottom: 0 !important;
+.wp-block-imagewize-service-blocks .service-blocks__list > .wp-block-group {
+	margin-top: 0;
+	margin-bottom: 0;
 }
 
 /* ── Individual service card ─────────────────────────────────────────────── */
 
-.service-block {
+.wp-block-imagewize-service-blocks .service-block {
 	background: #ffffff;
 	border: 1px solid #e4e4e4;
 	border-radius: 10px;
@@ -80,81 +84,82 @@
 	transition: box-shadow 0.2s;
 }
 
-.service-block:hover {
+.wp-block-imagewize-service-blocks .service-block:hover {
 	box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
 }
 
 /* Reset WP flow margin on card children */
-.service-block > * {
-	margin-top: 0 !important;
-	margin-bottom: 0 !important;
+.wp-block-imagewize-service-blocks .service-block > * {
+	margin-top: 0;
+	margin-bottom: 0;
 }
 
 /* ── Card header: number + title ─────────────────────────────────────────── */
 
-.service-block__header {
-	display: flex !important;
-	align-items: center !important;
-	gap: 16px !important;
-	padding: 26px 28px !important;
+.wp-block-imagewize-service-blocks .service-block__header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 26px 28px;
 }
 
 /* Reset WP flow margin on header children */
-.service-block__header > * {
-	margin-top: 0 !important;
-	margin-bottom: 0 !important;
+.wp-block-imagewize-service-blocks .service-block__header > * {
+	margin-top: 0;
+	margin-bottom: 0;
 }
 
-.service-block__num {
-	font-family: 'DM Serif Display', Georgia, serif !important;
-	font-size: 2rem !important;
-	font-style: italic !important;
-	color: #e4e4e4 !important;
-	line-height: 1 !important;
-	min-width: 40px !important;
-	font-weight: 400 !important;
+.wp-block-imagewize-service-blocks .service-block__num {
+	font-family: 'DM Serif Display', Georgia, serif;
+	font-size: 2rem;
+	font-style: italic;
+	color: #e4e4e4;
+	line-height: 1;
+	min-width: 40px;
+	font-weight: 400;
 }
 
-.service-block__title {
-	font-family: 'DM Serif Display', Georgia, serif !important;
-	font-size: 1.2rem !important;
-	color: #0e0e0e !important;
-	line-height: 1.3 !important;
-	font-weight: 400 !important;
+.wp-block-imagewize-service-blocks .service-block__title {
+	font-family: 'DM Serif Display', Georgia, serif;
+	font-size: 1.2rem;
+	color: #0e0e0e;
+	line-height: 1.3;
+	font-weight: 400;
 }
 
 /* ── Card body: description + checklist ─────────────────────────────────── */
 
-.service-block__body {
-	padding: 0 28px 28px 84px !important;
+.wp-block-imagewize-service-blocks .service-block__body {
+	padding: 0 28px 28px 84px;
 }
 
 /* Reset WP flow margin on body children */
-.service-block__body > * {
-	margin-top: 0 !important;
-	margin-bottom: 0 !important;
+.wp-block-imagewize-service-blocks .service-block__body > * {
+	margin-top: 0;
+	margin-bottom: 0;
 }
 
-.service-block__desc {
-	font-size: 14.5px !important;
-	color: #555 !important;
-	line-height: 1.75 !important;
-	margin-bottom: 16px !important;
-	font-weight: 300 !important;
+.wp-block-imagewize-service-blocks .service-block__desc {
+	font-size: 14.5px;
+	color: #555;
+	line-height: 1.75;
+	margin-bottom: 16px;
+	font-weight: 300;
 }
 
 /* ── Checklist ───────────────────────────────────────────────────────────── */
 
-.service-block__checklist {
-	list-style: none !important;
-	padding: 0 !important;
-	margin: 0 !important;
-	display: flex !important;
-	flex-direction: column !important;
-	gap: 8px !important;
+/* .wp-block-list raises this above the theme's `.page .main ul`. */
+.wp-block-imagewize-service-blocks .service-block__checklist.wp-block-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
 }
 
-.service-block__checklist li {
+.wp-block-imagewize-service-blocks .service-block__checklist li {
 	display: flex;
 	align-items: flex-start;
 	gap: 10px;
@@ -164,7 +169,7 @@
 	padding: 0;
 }
 
-.service-block__checklist li::before {
+.wp-block-imagewize-service-blocks .service-block__checklist li::before {
 	content: '';
 	width: 18px;
 	height: 18px;
@@ -187,11 +192,11 @@
 		padding: 52px 0;
 	}
 
-	.service-block__body {
-		padding: 0 20px 24px 20px !important;
+	.wp-block-imagewize-service-blocks .service-block__body {
+		padding: 0 20px 24px 20px;
 	}
 
-	.service-block__header {
-		padding: 20px !important;
+	.wp-block-imagewize-service-blocks .service-block__header {
+		padding: 20px;
 	}
 }
