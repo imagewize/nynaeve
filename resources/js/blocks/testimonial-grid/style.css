@@ -46,10 +46,10 @@
 /* Allow text selection within testimonial cards (override Slick's prevention) */
 .testimonial-grid__card,
 .testimonial-grid__card * {
-  user-select: text !important;
-  -webkit-user-select: text !important;
-  -moz-user-select: text !important;
-  -ms-user-select: text !important;
+  user-select: text;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
 }
 
 /* Quote styling */
@@ -81,7 +81,7 @@
 /* Carousel Mode Styles */
 .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active {
   position: relative;
-  display: block !important;
+  display: block;
 }
 
 /* Slides wrapper for carousel */
@@ -93,8 +93,8 @@
 
 /* Ensure testimonial cards don't wrap in static grid mode */
 .wp-block-imagewize-testimonial-grid:not(.testimonial-grid--carousel-active) {
-  display: flex !important;
-  flex-wrap: wrap !important;
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.875rem;
 }
 
@@ -105,33 +105,33 @@
 }
 
 /* Slick track - use flexbox for equal height slides */
-.testimonial-grid__slides-wrapper.slick-slider .slick-track {
-  display: flex !important;
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper.slick-slider .slick-track {
+  display: flex;
   align-items: stretch; /* Ensure all slides stretch to same height */
 }
 
 /* Slick slide spacing - creates gap between slides using margin */
 /* NOTE: Slick adds .slick-slide class directly to the cards, so we target the slide itself */
-.testimonial-grid__slides-wrapper.slick-slider .slick-slide {
-  height: auto !important; /* Override Slick's inline height */
-  display: flex !important; /* Make slide a flex container */
-  margin-left: calc(var(--slide-spacing, 12px) / 2) !important; /* Half spacing on left */
-  margin-right: calc(var(--slide-spacing, 12px) / 2) !important; /* Half spacing on right */
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper.slick-slider .slick-slide {
+  height: auto; /* Override Slick's inline height */
+  display: flex; /* Make slide a flex container */
+  margin-left: calc(var(--slide-spacing, 12px) / 2); /* Half spacing on left */
+  margin-right: calc(var(--slide-spacing, 12px) / 2); /* Half spacing on right */
 }
 
 /* Ensure card fills the slide height */
-.testimonial-grid__slides-wrapper.slick-slider .slick-slide > * {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper.slick-slider .slick-slide > * {
   width: 100%;
 }
 
 /* Adjust list margin to compensate for card margins */
-.testimonial-grid__slides-wrapper.slick-slider .slick-list {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper.slick-slider .slick-list {
   margin: 0 calc(var(--slide-spacing, 12px) / -2); /* Compensate for card margins */
 }
 
 /* Slick arrows - large circular buttons that overlap slide edges */
-.testimonial-grid__slides-wrapper .slick-next,
-.testimonial-grid__slides-wrapper .slick-prev {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-next,
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-prev {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -142,84 +142,84 @@
   border: none;
   border-radius: 50%;
   /* Arrow background matches the block background (primary-accent) for cutout effect */
-  background: var(--wp--preset--color--primary-accent, #d4ecf5) !important;
-  box-shadow: none !important;
+  background: var(--wp--preset--color--primary-accent, #d4ecf5);
+  box-shadow: none;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  display: flex !important;
+  display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.testimonial-grid__slides-wrapper .slick-prev {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-prev {
   left: 0; /* Overlap the left edge of slides */
 }
 
-.testimonial-grid__slides-wrapper .slick-next {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-next {
   right: 0; /* Overlap the right edge of slides */
 }
 
-.testimonial-grid__slides-wrapper .slick-next:hover,
-.testimonial-grid__slides-wrapper .slick-prev:hover {
-  background: var(--wp--preset--color--primary-accent, #d4ecf5) !important;
-  box-shadow: none !important;
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-next:hover,
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-prev:hover {
+  background: var(--wp--preset--color--primary-accent, #d4ecf5);
+  box-shadow: none;
   transform: translateY(-50%) scale(1.08);
 }
 
 /* Arrow icons - use SVG images instead of unicode */
-.testimonial-grid__slides-wrapper .slick-prev::before {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-prev::before {
   /* Remove unicode arrow, use SVG instead */
-  content: '' !important;
-  display: block !important;
-  width: 26px !important;
-  height: 26px !important;
-  background-image: url('../../../images/arrow-left.svg') !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
+  content: '';
+  display: block;
+  width: 26px;
+  height: 26px;
+  background-image: url('../../../images/arrow-left.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
   /* Background color transparent to blend with button */
-  background-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  opacity: 1 !important;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  opacity: 1;
 }
 
-.testimonial-grid__slides-wrapper .slick-next::before {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-next::before {
   /* Remove unicode arrow, use SVG instead */
-  content: '' !important;
-  display: block !important;
-  width: 26px !important;
-  height: 26px !important;
-  background-image: url('../../../images/arrow-right.svg') !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
+  content: '';
+  display: block;
+  width: 26px;
+  height: 26px;
+  background-image: url('../../../images/arrow-right.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
   /* Background color transparent to blend with button */
-  background-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  opacity: 1 !important;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  opacity: 1;
 }
 
-.testimonial-grid__slides-wrapper .slick-next:hover::before,
-.testimonial-grid__slides-wrapper .slick-prev:hover::before {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-next:hover::before,
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-prev:hover::before {
   /* Keep opacity full on hover */
-  opacity: 1 !important;
+  opacity: 1;
 }
 
 /* Slick dots or indicators */
-.testimonial-grid__slides-wrapper .slick-dots {
-  position: absolute !important;
-  left: 0 !important; /* Override Slick's inline positioning */
-  right: 0 !important; /* Ensure full width centering */
-  width: 100% !important;
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-dots {
+  position: absolute;
+  left: 0; /* Override Slick's inline positioning */
+  right: 0; /* Ensure full width centering */
+  width: 100%;
   text-align: center;
 }
 
-.testimonial-grid__slides-wrapper .slick-dots li {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-dots li {
   margin: 0 4px;
 }
 
-.testimonial-grid__slides-wrapper .slick-dots li button {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-dots li button {
   width: 12px;
   height: 12px;
   padding: 0;
@@ -229,19 +229,19 @@
   transition: all 0.2s ease;
 }
 
-.testimonial-grid__slides-wrapper .slick-dots li button::before {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-dots li button::before {
   display: none;
 }
 
-.testimonial-grid__slides-wrapper .slick-dots li:not(.slick-active) button:not(:hover):not(:active) {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-dots li:not(.slick-active) button:not(:hover):not(:active) {
   background-color: transparent;
 }
 
-.testimonial-grid__slides-wrapper .slick-dots li button:hover {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-dots li button:hover {
   background: rgba(1, 124, 182, 0.5);
 }
 
-.testimonial-grid__slides-wrapper .slick-dots li.slick-active button {
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-dots li.slick-active button {
   background: var(--wp--preset--color--primary);
 }
 
@@ -256,7 +256,7 @@
   }
 
   .testimonial-grid__quote {
-    font-size: 1rem !important;
+    font-size: 1rem;
   }
 
   /* Mobile: reduce padding for arrows (internal component spacing) */
@@ -265,14 +265,14 @@
   }
 
   /* Mobile carousel arrows - slightly smaller */
-  .testimonial-grid__slides-wrapper .slick-prev,
-  .testimonial-grid__slides-wrapper .slick-next {
+  .wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-prev,
+  .wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-next {
     width: 48px;
     height: 48px;
   }
 
-  .testimonial-grid__slides-wrapper .slick-next::before,
-  .testimonial-grid__slides-wrapper .slick-prev::before {
+  .wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-next::before,
+  .wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper .slick-prev::before {
     font-size: 22px;
   }
 }
