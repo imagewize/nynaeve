@@ -505,6 +505,10 @@ deleted with the theme there. Production served 404s for `slick.min.js` and
 restored the files. Nothing errors server-side — check the browser console for
 `$slider.slick is not a function` after any change to how the theme is packaged.
 
+### Tags Are Permanent (CRITICAL)
+
+Never delete, move or re-push a tag. Packagist versions are immutable and blocks a changed reference (v4.19.0, 2026-12-27). If a tag is wrong, leave it and release the next patch version. Run merge, tag and release as separate commands: tag only after the PR shows `MERGED`, `main` is pulled and the version headers match the tag. Every tag gets a GitHub release (`gh release create vX.Y.Z --generate-notes`).
+
 ### Branch Per Change (CRITICAL)
 
 **Never commit theme work directly to `main`.** Every update — feature, fix, docs, dependency bump — starts on its own branch off `main`, and lands via PR.
