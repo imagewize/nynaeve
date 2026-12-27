@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.19.1] - 2026-12-27
+
+### Technical
+
+- Re-release of 4.19.0 with no code changes: its tag was first pushed to the wrong commit and Packagist will not accept a moved version. Files: `style.css`, `readme.txt`, `CHANGELOG.md`.
+
 ## [4.19.0] - 2026-12-27
 
 ### Added
