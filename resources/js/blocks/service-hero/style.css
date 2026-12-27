@@ -45,11 +45,11 @@
 .wp-block-imagewize-service-hero.is-style-forest .service-hero__eyebrow {
   background: rgba(22, 163, 74, 0.15);
   border-color: rgba(22, 163, 74, 0.35);
-  color: #86efac !important;
+  color: #86efac;
 }
 
 .wp-block-imagewize-service-hero.is-style-forest .service-hero__eyebrow p {
-  color: #86efac !important;
+  color: #86efac;
 }
 
 .wp-block-imagewize-service-hero.is-style-forest .service-hero__title em {
@@ -83,11 +83,11 @@
 .wp-block-imagewize-service-hero.is-style-violet .service-hero__eyebrow {
   background: rgba(124, 58, 237, 0.15);
   border-color: rgba(124, 58, 237, 0.35);
-  color: #c4b5fd !important;
+  color: #c4b5fd;
 }
 
 .wp-block-imagewize-service-hero.is-style-violet .service-hero__eyebrow p {
-  color: #c4b5fd !important;
+  color: #c4b5fd;
 }
 
 .wp-block-imagewize-service-hero.is-style-violet .service-hero__title em {
@@ -121,11 +121,11 @@
 .wp-block-imagewize-service-hero.is-style-slate .service-hero__eyebrow {
   background: rgba(20, 184, 166, 0.15);
   border-color: rgba(20, 184, 166, 0.35);
-  color: #5eead4 !important;
+  color: #5eead4;
 }
 
 .wp-block-imagewize-service-hero.is-style-slate .service-hero__eyebrow p {
-  color: #5eead4 !important;
+  color: #5eead4;
 }
 
 .wp-block-imagewize-service-hero.is-style-slate .service-hero__title em {
@@ -154,51 +154,51 @@
 
 /* Reset WP flow layout top margin on all direct children */
 .service-hero__content > * {
-  margin-top: 0 !important;
+  margin-top: 0;
 }
 
 /* ── Eyebrow (core/group pill: bound icon + paragraph) ───────────────────── */
 
 /* Pill container — inline-flex is safe on <div> (group), not on <p> */
 .service-hero__eyebrow {
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   background: rgba(37, 99, 235, 0.15);
   border: 1px solid rgba(37, 99, 235, 0.3);
-  color: #93c5fd !important;
-  font-size: 12px !important;
+  color: #93c5fd;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 6px 14px !important;
+  padding: 6px 14px;
   border-radius: 100px;
-  margin-bottom: 28px !important;
+  margin-bottom: 28px;
   max-width: max-content;
   line-height: 1.4;
 }
 
 /* Reset figure margin on bound icon image */
 .service-hero__eyebrow .wp-block-image {
-  margin: 0 !important;
+  margin: 0;
   flex-shrink: 0;
 }
 
 .service-hero__eyebrow .wp-block-image img {
-  width: 14px !important;
-  height: 14px !important;
+  width: 14px;
+  height: 14px;
   display: block;
 }
 
 /* Paragraph text inside eyebrow inherits pill color/size */
 .service-hero__eyebrow p {
-  color: #93c5fd !important;
-  font-size: 12px !important;
+  color: #93c5fd;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   line-height: 1.4;
-  margin: 0 !important;
+  margin: 0;
 }
 
 /* ── Title ───────────────────────────────────────────────────────────────── */
@@ -208,7 +208,11 @@
   color: #ffffff;
   line-height: 1.15;
   max-width: 780px;
-  margin-bottom: 24px !important;
+}
+
+/* Scoped to outrank the theme heading margin. */
+.wp-block-imagewize-service-hero .service-hero__title {
+  margin-bottom: 24px;
 }
 
 /* Italic em → blue highlight */
@@ -222,7 +226,7 @@
   font-size: 1.1rem;
   color: rgba(255, 255, 255, 0.7);
   max-width: 560px;
-  margin-bottom: 36px !important;
+  margin-bottom: 36px;
   line-height: 1.8;
   font-weight: 300;
 }
@@ -290,7 +294,7 @@
    content to two columns: text left, portrait right; on mobile the portrait
    becomes a small round avatar above the eyebrow. */
 .service-hero__portrait.wp-block-image {
-  margin: 0 !important;
+  margin: 0;
   max-width: 320px;
 }
 
@@ -528,8 +532,8 @@
 .service-hero__promise {
   font-size: 0.95rem;
   color: rgba(255, 255, 255, 0.85);
-  margin-top: 1rem !important;
-  margin-bottom: 0 !important;
+  margin-top: 1rem;
+  margin-bottom: 0;
 }
 
 .service-hero__promise strong {
@@ -541,10 +545,14 @@
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
   list-style: none;
-  padding: 0 !important;
-  margin: 2rem 0 0 !important;
   font-size: 0.88rem;
   color: rgba(255, 255, 255, 0.55);
+}
+
+/* .wp-block-list raises this above the theme's `.page .main ul`. */
+.wp-block-imagewize-service-hero .service-hero__trust.wp-block-list {
+  padding: 0;
+  margin: 2rem 0 0;
 }
 
 .service-hero__trust li {
@@ -564,8 +572,8 @@
 .service-hero__quote {
   gap: 1rem;
   align-items: center;
-  margin-top: 1.75rem !important;
-  margin-bottom: 2rem !important;
+  margin-top: 1.75rem;
+  margin-bottom: 2rem;
   animation: service-hero-fade-up 0.5s 0.2s ease both;
 }
 
@@ -639,7 +647,7 @@
     grid-row: auto;
     order: -1;
     width: 88px;
-    margin-bottom: 20px !important;
+    margin-bottom: 20px;
   }
 
   .service-hero__portrait.wp-block-image img {
@@ -663,10 +671,7 @@
     float: none;
     width: 100%;
     max-width: 480px;
-    /* !important: the `.service-hero__content > *` flow-margin reset above is
-       !important too and would otherwise zero this gap, leaving the card
-       flush against the trust list. */
-    margin: 40px 0 0 !important;
+    margin: 40px 0 0;
     animation: none;
   }
 }
