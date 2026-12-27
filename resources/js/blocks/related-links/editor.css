@@ -2,13 +2,13 @@
 
 /* Show grid layout in the editor */
 .wp-block-imagewize-related-links .related-links__grid.wp-block-buttons {
-	display: grid !important;
-	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
-	gap: 12px !important;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
 }
 
 .wp-block-imagewize-related-links .related-links__grid.wp-block-buttons > .wp-block-button {
-	margin: 0 !important;
+	margin: 0;
 }
 
 /* No button link overrides needed — style.css uses display:block + background-image

@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 4.18.2
+Stable tag: 4.18.3
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.18.3 - 12/27/26 =
+* TECHNICAL: Removed !important declarations from the Related Links, Icon Grid and Service Hero block styles.
 
 = 4.18.2 - 12/27/26 =
 * TECHNICAL: Removed 189 !important declarations from the Service Blocks, Expect List and Testimonial Grid block styles.
