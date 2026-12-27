@@ -30,9 +30,6 @@
              aria-haspopup="true"
              aria-expanded="false"
            @endif
-           @if (str_contains($item->url, '#'))
-             data-home-anchor="true"
-           @endif
            class="inline-block no-underline uppercase whitespace-nowrap
            {{ $level === 0 ? 'text-white hover:text-white' : 'text-secondary' }}
            {{ $level === 1 ? 'hover:text-primary' : '' }}

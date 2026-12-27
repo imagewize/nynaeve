@@ -112,6 +112,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Smooth scroll for anchor links
 document.addEventListener('DOMContentLoaded', function() {
+  // Look up by ID instead of querySelector(), which throws on hashes that are
+  // not valid CSS selectors (e.g. "#" or "#2-pricing").
+  const findTarget = (hash) => {
+    const id = hash.slice(1);
+    try {
+      return document.getElementById(decodeURIComponent(id));
+    } catch {
+      return document.getElementById(id);
+    }
+  };
+
+  // True when the link points at the page we are on, ignoring the hash.
+  const isSamePage = (url) =>
+    url.origin === window.location.origin &&
+    url.pathname === window.location.pathname &&
+    url.search === window.location.search;
+
   // Helper function to handle smooth scrolling
   const smoothScrollTo = (targetId) => {
     // Special case for #top
@@ -123,7 +140,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
-    const targetElement = document.querySelector(targetId);
+    const targetElement = findTarget(targetId);
     if (!targetElement) return;
 
     const headerHeight = document.querySelector('header').offsetHeight || 0;
@@ -139,25 +156,27 @@ document.addEventListener('DOMContentLoaded', function() {
   // Handle all anchor links
   document.querySelectorAll('a[href*="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-      const href = this.getAttribute('href');
-      const isHomeAnchor = this.hasAttribute('data-home-anchor');
-      
-      // If it's a homepage anchor and we're not on homepage, let the link work normally
-      if (isHomeAnchor && !window.location.pathname.match(/^\/?$/)) {
+      let url;
+      try {
+        url = new URL(this.getAttribute('href'), document.baseURI);
+      } catch {
         return;
       }
-      
-      // Check if the href is for the current page
-      const isCurrentPage = href.startsWith('#') || 
-                          href.startsWith(window.location.origin) ||
-                          href.startsWith(window.location.pathname);
-      
-      if (!isCurrentPage) return;
-      
-      // Extract the hash part
-      const hash = href.includes('#') ? '#' + href.split('#')[1] : null;
-      if (!hash) return;
-      
+
+      // Links to another page navigate normally, hash included.
+      if (!isSamePage(url)) return;
+
+      const { hash } = url;
+
+      // Bare "#" placeholder: stay where we are.
+      if (!hash) {
+        e.preventDefault();
+        return;
+      }
+
+      // No such section on this page: leave the click to the browser.
+      if (hash !== '#top' && !findTarget(hash)) return;
+
       e.preventDefault();
       smoothScrollTo(hash);
       
