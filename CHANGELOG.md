@@ -4,6 +4,22 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.18.1] - 2026-12-26
+
+### Security
+
+- `app/setup.php`: the Theme Options page now requires `manage_options` instead of `edit_posts`. Contributors, Authors and Editors could open it and change the WooCommerce mode.
+
+### Fixed
+
+- `resources/js/app.js`: links to an anchor on another page (e.g. `https://imagewize.com/contact/#form`) navigate again. The smooth-scroll handler treated every same-origin URL, and on the homepage every root-relative URL, as the current page and cancelled the click. It now compares origin, path and query string, leaves the click alone when the section does not exist, and no longer throws on a bare `#`.
+- `app/setup.php`: quote and catalog mode now block purchasing through `woocommerce_is_purchasable`. Only the buttons were hidden, so `?add-to-cart=ID` and the Store API could still fill the cart. The old `/wc/store/v1/checkout` override is removed: WooCommerce's own handler was registered first, and the override would have written customer details to the error log.
+
+### Technical
+
+- `app/setup.php`: removed the `woocommerce/product-collection` `queryId` filter. It generated an ID and logged "auto-fixed" but never applied it.
+- `resources/views/components/menu-item.blade.php`: removed the `data-home-anchor` attribute, no longer used by `app.js`.
+
 ## [4.18.0] - 2026-12-25
 
 ### Security

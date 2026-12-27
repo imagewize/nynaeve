@@ -24,6 +24,12 @@ Export the database first and verify each dry-run count before dropping --dry-ru
 
 == Changelog ==
 
+= 4.18.1 - 12/26/26 =
+* SECURITY: Only administrators can open Theme Options and change the WooCommerce mode.
+* FIXED: Links to a section on another page (such as /contact/#form) work again.
+* FIXED: Quote and catalog mode now block purchasing itself, not only the add-to-cart buttons.
+* TECHNICAL: Removed a WooCommerce product-collection filter that had no effect.
+
 = 4.18.0 - 12/25/26 =
 * SECURITY: Vite updated to 8.4.6, which fixes a remote code execution issue in network-exposed development servers. Development only.
 * FIXED: Fonts and other built assets now load on a regular WordPress install. The build had the Bedrock path (/app/themes) hardcoded.
