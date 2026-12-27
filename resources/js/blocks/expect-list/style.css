@@ -10,7 +10,7 @@
 }
 
 /* Inner wrapper — centered, constrained to wideSize */
-.expect-list__inner {
+.wp-block-imagewize-expect-list .expect-list__inner {
 	max-width: var(--wp--style--global--wide-size, 64rem);
 	margin: 0 auto;
 	padding-left: var(--wp--preset--spacing--50);
@@ -18,133 +18,133 @@
 }
 
 /* Reset WP flow layout margin on direct children */
-.expect-list__inner > * {
-	margin-top: 0 !important;
-	margin-bottom: 0 !important;
+.wp-block-imagewize-expect-list .expect-list__inner > * {
+	margin-top: 0;
+	margin-bottom: 0;
 }
 
 /* ── Section header ──────────────────────────────────────────────────────── */
 
-.expect-list__label {
-	display: inline-block !important;
-	font-size: 11px !important;
-	font-weight: 700 !important;
-	letter-spacing: 0.12em !important;
-	text-transform: uppercase !important;
-	color: #93c5fd !important;
-	margin-bottom: 12px !important;
-	line-height: 1.4 !important;
+.wp-block-imagewize-expect-list .expect-list__label {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #93c5fd;
+	margin-bottom: 12px;
+	line-height: 1.4;
 }
 
-.expect-list__title {
-	font-size: clamp(1.6rem, 3.5vw, 2.2rem) !important;
-	line-height: 1.2 !important;
-	color: #ffffff !important;
-	margin-bottom: 16px !important;
+.wp-block-imagewize-expect-list .expect-list__title {
+	font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+	line-height: 1.2;
+	color: #ffffff;
+	margin-bottom: 16px;
 }
 
-.expect-list__lead {
-	font-size: 1.05rem !important;
-	color: rgba(255, 255, 255, 0.6) !important;
+.wp-block-imagewize-expect-list .expect-list__lead {
+	font-size: 1.05rem;
+	color: rgba(255, 255, 255, 0.6);
 	max-width: 560px;
-	line-height: 1.8 !important;
-	margin-bottom: 48px !important;
-	font-weight: 300 !important;
+	line-height: 1.8;
+	margin-bottom: 48px;
+	font-weight: 300;
 }
 
 /* ── Items list ──────────────────────────────────────────────────────────── */
 
-.expect-list__items {
-	display: flex !important;
-	flex-direction: column !important;
-	gap: 16px !important;
-	margin-top: 0 !important;
+.wp-block-imagewize-expect-list .expect-list__items {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin-top: 0;
 }
 
 /* Reset is-layout-flow margin on item groups */
-.expect-list__items > .wp-block-group {
-	margin-top: 0 !important;
-	margin-bottom: 0 !important;
+.wp-block-imagewize-expect-list .expect-list__items > .wp-block-group {
+	margin-top: 0;
+	margin-bottom: 0;
 }
 
 /* ── Individual expect item ──────────────────────────────────────────────── */
 
-.expect-item {
-	display: grid !important;
-	grid-template-columns: 40px 1fr !important;
-	gap: 16px !important;
-	align-items: start !important;
-	padding: 20px 24px !important;
-	background: rgba(255, 255, 255, 0.06) !important;
-	border: 1px solid rgba(255, 255, 255, 0.1) !important;
-	border-radius: 10px !important;
-	transition: background 0.2s !important;
+.wp-block-imagewize-expect-list .expect-item {
+	display: grid;
+	grid-template-columns: 40px 1fr;
+	gap: 16px;
+	align-items: start;
+	padding: 20px 24px;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 10px;
+	transition: background 0.2s;
 }
 
-.expect-item:hover {
-	background: rgba(255, 255, 255, 0.1) !important;
+.wp-block-imagewize-expect-list .expect-item:hover {
+	background: rgba(255, 255, 255, 0.1);
 }
 
 /* Reset WP flow margin on item children */
-.expect-item > * {
-	margin-top: 0 !important;
-	margin-bottom: 0 !important;
+.wp-block-imagewize-expect-list .expect-item > * {
+	margin-top: 0;
+	margin-bottom: 0;
 }
 
 /* ── Icon dot ────────────────────────────────────────────────────────────── */
 
-.expect-item__dot {
-	width: 40px !important;
-	height: 40px !important;
-	min-width: 40px !important;
-	background: rgba(37, 99, 235, 0.25) !important;
-	border-radius: 50% !important;
-	display: flex !important;
-	align-items: center !important;
-	justify-content: center !important;
-	margin: 0 !important;
-	padding: 0 !important;
+.wp-block-imagewize-expect-list .expect-item__dot {
+	width: 40px;
+	height: 40px;
+	min-width: 40px;
+	background: rgba(37, 99, 235, 0.25);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: 0;
 }
 
 /* Reset figure margin on the bound icon image */
-.expect-item__dot .wp-block-image {
-	margin: 0 !important;
+.wp-block-imagewize-expect-list .expect-item__dot .wp-block-image {
+	margin: 0;
 }
 
-.expect-item__dot .wp-block-image img {
-	width: 18px !important;
-	height: 18px !important;
-	display: block !important;
+.wp-block-imagewize-expect-list .expect-item__dot .wp-block-image img {
+	width: 18px;
+	height: 18px;
+	display: block;
 }
 
 /* ── Item content ────────────────────────────────────────────────────────── */
 
-.expect-item__content {
-	display: flex !important;
-	flex-direction: column !important;
-	gap: 4px !important;
-	margin: 0 !important;
-	padding: 0 !important;
+.wp-block-imagewize-expect-list .expect-item__content {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
 }
 
 /* Reset WP flow margin on content children */
-.expect-item__content > * {
-	margin-top: 0 !important;
-	margin-bottom: 0 !important;
+.wp-block-imagewize-expect-list .expect-item__content > * {
+	margin-top: 0;
+	margin-bottom: 0;
 }
 
-.expect-item__title {
-	font-weight: 600 !important;
-	font-size: 15px !important;
-	color: #ffffff !important;
-	line-height: 1.4 !important;
+.wp-block-imagewize-expect-list .expect-item__title {
+	font-weight: 600;
+	font-size: 15px;
+	color: #ffffff;
+	line-height: 1.4;
 }
 
-.expect-item__desc {
-	font-size: 14px !important;
-	color: rgba(255, 255, 255, 0.6) !important;
-	font-weight: 300 !important;
-	line-height: 1.6 !important;
+.wp-block-imagewize-expect-list .expect-item__desc {
+	font-size: 14px;
+	color: rgba(255, 255, 255, 0.6);
+	font-weight: 300;
+	line-height: 1.6;
 }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
@@ -154,7 +154,7 @@
 		padding: 56px 0;
 	}
 
-	.expect-item {
-		padding: 16px !important;
+	.wp-block-imagewize-expect-list .expect-item {
+		padding: 16px;
 	}
 }
