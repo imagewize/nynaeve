@@ -4,6 +4,13 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.18.2] - 2026-12-27
+
+### Technical
+
+- Removed 189 `!important` declarations from three blocks (part of #221): `service-blocks` (74, block 1.0.2), `expect-list` (68, block 1.0.1) and `testimonial-grid` (47, block 0.1.1). Files: `style.css`, `editor.css` and `block.json` under `resources/js/blocks/`.
+- Selectors are scoped under the block class where needed to keep the same computed styles.
+
 ## [4.18.1] - 2026-12-26
 
 ### Security
