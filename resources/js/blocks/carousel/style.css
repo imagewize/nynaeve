@@ -124,3 +124,94 @@
 .is-layout-flex .wp-block-imagewize-carousel {
     width: 100%;
 }
+
+/**
+ * Front-end scroll-snap carousel. view.js wraps the slides in .iw-track and
+ * attaches arrows/dots to the outer block, so controls never scroll with the
+ * slides. The classes only exist on the front end, never in the editor.
+ */
+.wp-block-imagewize-carousel .iw-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.wp-block-imagewize-carousel .iw-track::-webkit-scrollbar {
+    display: none;
+}
+
+.wp-block-imagewize-carousel .iw-track > .wp-block-imagewize-slide {
+    scroll-snap-align: start;
+    flex: 0 0 calc(100% / var(--iw-slides, 3));
+    min-width: 0;
+}
+
+.wp-block-imagewize-carousel.cb-padding .iw-track > .wp-block-imagewize-slide {
+    padding-left: 7.5px;
+    padding-right: 7.5px;
+}
+
+.wp-block-imagewize-carousel .iw-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 1;
+    border: none;
+    border-radius: 50%;
+    background: var(--arrow-background, rgba(255, 255, 255, 0.8));
+    color: var(--arrow-color, #000);
+    font-size: 20px;
+    line-height: 1;
+    opacity: 0.75;
+}
+
+.wp-block-imagewize-carousel .iw-arrow:hover {
+    background: var(--arrow-hover-background, #fff);
+    color: var(--arrow-hover-color, #000);
+    opacity: 1;
+}
+
+.wp-block-imagewize-carousel .iw-prev {
+    left: 25px;
+}
+
+.wp-block-imagewize-carousel .iw-next {
+    right: 25px;
+}
+
+.wp-block-imagewize-carousel .iw-prev::before {
+    content: "‹";
+}
+
+.wp-block-imagewize-carousel .iw-next::before {
+    content: "›";
+}
+
+.wp-block-imagewize-carousel .iw-dots {
+    position: absolute;
+    bottom: var(--dots-bottom, -35px);
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.wp-block-imagewize-carousel .iw-dots button {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 2px solid var(--arrow-color, #000);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.wp-block-imagewize-carousel .iw-dots button.iw-active {
+    background: var(--arrow-color, #000);
+}
