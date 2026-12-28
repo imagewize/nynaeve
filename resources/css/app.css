@@ -10,6 +10,7 @@
  *   3.3. Navigation Links
  * 4. Code & Block Styling
  * 5. Page & Post Styling
+ *   5.1. Tables in Single Post Content
  * 6. Form Styling (Gravity Forms)
  * 7. WooCommerce Styling
  *   7.1. Single Product
@@ -644,6 +645,53 @@ pre {
 /* Page list styling */
 .page .main ul {
   @apply list-disc pl-5 my-3;
+}
+
+/* -----------------------------------------------------------------------------
+ * 5.1. Tables in Single Post Content
+ *
+ * Default look for core/table blocks in blog posts: no vertical grid lines,
+ * hairline row dividers in border-light, a tinted header row with a slightly
+ * bolder label, generous left-aligned cell padding, rounded outer corners,
+ * and sideways scrolling on narrow screens instead of squeezed columns.
+ * Scoped to .e-content (the single-post content wrapper) so pages and the
+ * landing-page stylesheets (checkup.css, webshop.css) keep their own tables.
+ * -------------------------------------------------------------------------- */
+
+.e-content .wp-block-table {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--color-border-light);
+  border-radius: 0.75rem;
+}
+
+.e-content .wp-block-table table {
+  width: 100%;
+  min-width: 34rem;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-main-accent);
+}
+
+.e-content .wp-block-table :is(th, td) {
+  padding: 0.9rem 1.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+.e-content .wp-block-table thead th {
+  background: var(--color-tertiary);
+  color: var(--color-main);
+  font-weight: 600;
+}
+
+.e-content .wp-block-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
 }
 
 /* -----------------------------------------------------------------------------
