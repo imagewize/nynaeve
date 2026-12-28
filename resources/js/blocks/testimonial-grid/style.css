@@ -277,16 +277,25 @@
   }
 }
 
-/* Front-end scroll-snap carousel (view.js adds .iw-snap to the wrapper and
-   .testimonial-grid--carousel-active to the block; neither exists in the
-   editor, so the Slick rules above stay inert there) */
+/* Front-end scroll-snap carousel. view.js wraps the cards in the slides
+   wrapper (the scrolling track) and attaches arrows/dots to the outer block;
+   the classes only exist on the front end, never in the editor. The wrapper
+   keeps its max-width + auto margins from the base rule above, so it stays
+   centered; the side padding moves to the block so arrows never cover cards
+   and snapping aligns flush to the first card. */
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active {
+  padding-left: 3rem;
+  padding-right: 3rem;
+}
+
 .wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper.iw-snap {
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  margin: 0 calc(var(--slide-spacing, 12px) / -2);
+  gap: var(--slide-spacing, 12px);
+  padding: 0;
 }
 
 .wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper.iw-snap::-webkit-scrollbar {
@@ -299,8 +308,6 @@
   min-width: 0;
   height: auto;
   display: flex;
-  margin-left: calc(var(--slide-spacing, 12px) / 2);
-  margin-right: calc(var(--slide-spacing, 12px) / 2);
 }
 
 .wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper.iw-snap > * > * {
@@ -314,35 +321,47 @@
   width: 64px;
   height: 64px;
   cursor: pointer;
-  z-index: 1;
+  z-index: 10;
   border: none;
   border-radius: 50%;
-  background: var(--arrow-background, #fff);
-  color: var(--arrow-color, #017cb6);
-  font-size: 28px;
-  line-height: 1;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-arrow:hover {
-  background: var(--arrow-hover-background, #fff);
-  color: var(--arrow-hover-color, #015a87);
+  background: var(--arrow-background, var(--wp--preset--color--primary-accent));
+  box-shadow: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-prev {
-  left: 0.5rem;
+  left: 0;
 }
 
 .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-next {
-  right: 0.5rem;
+  right: 0;
+}
+
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-arrow:hover {
+  background: var(--arrow-hover-background, var(--wp--preset--color--primary-accent));
+  transform: translateY(-50%) scale(1.08);
+}
+
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-prev::before,
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-next::before {
+  content: '';
+  display: block;
+  width: 26px;
+  height: 26px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-prev::before {
-  content: "‹";
+  background-image: url('../../../images/arrow-left.svg');
 }
 
 .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-next::before {
-  content: "›";
+  background-image: url('../../../images/arrow-right.svg');
 }
 
 .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-dots {
@@ -367,14 +386,30 @@
   transition: all 0.2s ease;
 }
 
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-dots button:hover {
+  background: var(--wp--preset--color--primary);
+  opacity: 0.5;
+}
+
 .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-dots button.iw-active {
   background: var(--wp--preset--color--primary);
+  opacity: 1;
 }
 
 @media (max-width: 782px) {
+  .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
   .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-arrow {
     width: 48px;
     height: 48px;
-    font-size: 22px;
+  }
+
+  .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-prev::before,
+  .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-next::before {
+    width: 22px;
+    height: 22px;
   }
 }

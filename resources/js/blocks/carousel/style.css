@@ -124,11 +124,13 @@
 .is-layout-flex .wp-block-imagewize-carousel {
     width: 100%;
 }
+
 /**
- * Front-end scroll-snap carousel. view.js adds .iw-snap; the class never
- * exists in the editor, so the Slick-era rules above stay inert there.
+ * Front-end scroll-snap carousel. view.js wraps the slides in .iw-track and
+ * attaches arrows/dots to the outer block, so controls never scroll with the
+ * slides. The classes only exist on the front end, never in the editor.
  */
-.wp-block-imagewize-carousel.iw-snap {
+.wp-block-imagewize-carousel .iw-track {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -136,17 +138,17 @@
     -webkit-overflow-scrolling: touch;
 }
 
-.wp-block-imagewize-carousel.iw-snap::-webkit-scrollbar {
+.wp-block-imagewize-carousel .iw-track::-webkit-scrollbar {
     display: none;
 }
 
-.wp-block-imagewize-carousel.iw-snap > .wp-block-imagewize-slide {
+.wp-block-imagewize-carousel .iw-track > .wp-block-imagewize-slide {
     scroll-snap-align: start;
     flex: 0 0 calc(100% / var(--iw-slides, 3));
     min-width: 0;
 }
 
-.wp-block-imagewize-carousel.iw-snap.cb-padding > .wp-block-imagewize-slide {
+.wp-block-imagewize-carousel.cb-padding .iw-track > .wp-block-imagewize-slide {
     padding-left: 7.5px;
     padding-right: 7.5px;
 }

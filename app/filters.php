@@ -129,10 +129,9 @@ add_filter('style_loader_tag', function ($html, $handle) {
         'imagewize-newsletter-signup-style',
         'imagewize-feature-cards-style',
         'imagewize-slide-style',
-        'imagewize-quick-summary-style',
         'imagewize-site-analyzer-style',
-        // Other
-        'slick-carousel',
+        // NOTE: imagewize-quick-summary-style stays render-blocking: the summary
+        // box sits near the top of posts, async would flash/shift it.
     ];
 
     if (in_array($handle, $async_styles, true)) {

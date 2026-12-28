@@ -3,8 +3,10 @@
  * Native scroll-snap replacement for the old Slick behavior:
  * - Desktop (>=768px): carousel when 4+ cards, static grid otherwise
  * - Mobile: carousel when 2+ cards, single column otherwise
- * Cards are wrapped in .testimonial-grid__slides-wrapper, which gets .iw-snap
- * while the carousel is active. Block markup and data-* attributes are unchanged.
+ * Cards are wrapped in .testimonial-grid__slides-wrapper (the scrolling track);
+ * arrows and dots are attached to the outer block, and the arrow color
+ * variables are set on the block too, so the controls pick them up.
+ * Block markup and data-* attributes are unchanged.
  */
 (function () {
     const DESKTOP_BREAKPOINT = 768;
@@ -39,10 +41,14 @@
         const settings = JSON.parse(block.getAttribute('data-slick') || '{}');
         const slideSpacing = parseFloat(block.dataset.slideSpacing || '12') || 12;
         const cardCount = cardsOf(block).length;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const behavior = reducedMotion ? 'auto' : 'smooth';
+        const perClick = settings.slidesToScroll || 1;
         let wrapper = null;
         let dotsNav = null;
         let prevBtn = null;
         let nextBtn = null;
+        let timer = null;
 
         function perView() {
             const responsive = settings.responsive || [];
@@ -65,7 +71,36 @@
         }
 
         function scrollAmount() {
-            return slideWidth() * (settings.slidesToScroll || 1);
+            return slideWidth() * perClick;
+        }
+
+        function stopAutoplay() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        function go(direction) {
+            if (!wrapper) {
+                return;
+            }
+            const max = wrapper.scrollWidth - wrapper.clientWidth;
+            const atStart = wrapper.scrollLeft <= 1;
+            const atEnd = wrapper.scrollLeft >= max - 1;
+            if (settings.infinite !== false) {
+                if (direction > 0 && atEnd) {
+                    wrapper.scrollTo({ left: 0, behavior });
+
+                    return;
+                }
+                if (direction < 0 && atStart) {
+                    wrapper.scrollTo({ left: max, behavior });
+
+                    return;
+                }
+            }
+            wrapper.scrollBy({ left: direction * scrollAmount(), behavior });
         }
 
         function updateDots() {
@@ -84,42 +119,21 @@
             });
         }
 
-        function go(direction) {
-            if (!wrapper) {
-                return;
-            }
-            const max = wrapper.scrollWidth - wrapper.clientWidth;
-            const atStart = wrapper.scrollLeft <= 1;
-            const atEnd = wrapper.scrollLeft >= max - 1;
-            if (settings.infinite !== false) {
-                if (direction > 0 && atEnd) {
-                    wrapper.scrollTo({ left: 0, behavior: 'smooth' });
-
-                    return;
-                }
-                if (direction < 0 && atStart) {
-                    wrapper.scrollTo({ left: max, behavior: 'smooth' });
-
-                    return;
-                }
-            }
-            wrapper.scrollBy({ left: direction * scrollAmount(), behavior: 'smooth' });
-        }
-
         function buildControls() {
-            const perClick = settings.slidesToScroll || 1;
+            // One dot per reachable scroll position, not per card.
             if (settings.dots && cardCount > 0) {
-                const count = Math.ceil(cardCount / perClick);
+                const positions = Math.max(1, Math.floor((cardCount - perView()) / perClick) + 1);
                 dotsNav = document.createElement('nav');
                 dotsNav.className = 'iw-dots';
-                for (let i = 0; i < count; i++) {
+                for (let i = 0; i < positions; i++) {
                     const dot = document.createElement('button');
                     dot.type = 'button';
                     dot.setAttribute('aria-label', 'Go to slide group ' + (i + 1));
                     dot.addEventListener('click', function () {
+                        stopAutoplay();
                         const target = wrapper.children[Math.min(i * perClick, wrapper.children.length - 1)];
                         if (target) {
-                            target.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+                            target.scrollIntoView({ behavior, inline: 'start', block: 'nearest' });
                         }
                     });
                     dotsNav.appendChild(dot);
@@ -131,19 +145,17 @@
                 prevBtn.type = 'button';
                 prevBtn.className = 'iw-arrow iw-prev';
                 prevBtn.setAttribute('aria-label', 'Previous slide');
-                prevBtn.addEventListener('click', function () { go(-1); });
+                prevBtn.addEventListener('click', function () { stopAutoplay(); go(-1); });
                 nextBtn = document.createElement('button');
                 nextBtn.type = 'button';
                 nextBtn.className = 'iw-arrow iw-next';
                 nextBtn.setAttribute('aria-label', 'Next slide');
-                nextBtn.addEventListener('click', function () { go(1); });
+                nextBtn.addEventListener('click', function () { stopAutoplay(); go(1); });
                 block.append(prevBtn, nextBtn);
             }
-            if (wrapper) {
-                wrapper.addEventListener('scroll', function () {
-                    requestAnimationFrame(updateDots);
-                }, { passive: true });
-            }
+            wrapper.addEventListener('scroll', function () {
+                requestAnimationFrame(updateDots);
+            }, { passive: true });
         }
 
         function enable() {
@@ -156,17 +168,27 @@
                 buildControls();
             }
             block.classList.add('testimonial-grid--carousel-active');
+            // Arrow/dot color variables live on the block so the controls (siblings
+            // of the track) inherit them.
+            block.style.setProperty('--arrow-color', block.dataset.arrowColor || '');
+            block.style.setProperty('--arrow-background', block.dataset.arrowBackground || '');
+            block.style.setProperty('--arrow-hover-color', block.dataset.arrowHoverColor || '');
+            block.style.setProperty('--arrow-hover-background', block.dataset.arrowHoverBackground || '');
+            block.style.setProperty('--dots-bottom', block.dataset.dotsBottom || '-45px');
             wrapper.style.setProperty('--slide-spacing', slideSpacing + 'px');
             wrapper.style.setProperty('--iw-slides', perView());
-            wrapper.style.setProperty('--arrow-color', block.dataset.arrowColor || '');
-            wrapper.style.setProperty('--arrow-background', block.dataset.arrowBackground || '');
-            wrapper.style.setProperty('--arrow-hover-color', block.dataset.arrowHoverColor || '');
-            wrapper.style.setProperty('--arrow-hover-background', block.dataset.arrowHoverBackground || '');
-            block.style.setProperty('--dots-bottom', block.dataset.dotsBottom || '-45px');
             updateDots();
+
+            if (settings.autoplay && !reducedMotion) {
+                stopAutoplay();
+                timer = setInterval(function () { go(1); }, settings.autoplaySpeed || 3000);
+                block.addEventListener('pointerdown', stopAutoplay);
+                block.addEventListener('touchstart', stopAutoplay, { passive: true });
+            }
         }
 
         function disable() {
+            stopAutoplay();
             if (!wrapper) {
                 return;
             }

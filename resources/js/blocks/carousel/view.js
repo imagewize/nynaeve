@@ -1,21 +1,11 @@
 /**
  * Carousel Block - Frontend Initialization
- * Native scroll-snap carousel (replaces Slick/jQuery). Adds .iw-snap to the
- * saved container; style.css lays it out as a snap flex row. Arrows and dots
- * are built from the saved data-* attributes, so existing block markup and
- * editor settings keep working unchanged.
+ * Native scroll-snap carousel (replaces Slick/jQuery). view.js wraps the saved
+ * slides in an inner .iw-track that scrolls; arrows and dots are attached to the
+ * outer block, so the controls never scroll away with the slides. Existing
+ * block markup and data-* attributes are unchanged.
  */
 (function () {
-    function slideWidth(track) {
-        const first = track.children[0];
-        if (!first) {
-            return track.clientWidth;
-        }
-        const gap = parseFloat(getComputedStyle(track).columnGap || '0') || 0;
-
-        return first.getBoundingClientRect().width + gap;
-    }
-
     function perView(settings) {
         const responsive = settings.responsive || [];
         for (const bp of responsive) {
@@ -28,9 +18,11 @@
     }
 
     function initCarousel(block) {
-        if (block.classList.contains('iw-snap')) {
+        if (block.dataset.iwSnapInit) {
             return;
         }
+        block.dataset.iwSnapInit = '1';
+
         const settings = JSON.parse(block.getAttribute('data-slick') || '{}');
         const slides = Array.from(block.children);
         if (!slides.length) {
@@ -39,52 +31,81 @@
 
         const rtl = block.getAttribute('dir') === 'rtl';
         const dir = rtl ? -1 : 1;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const behavior = reducedMotion ? 'auto' : 'smooth';
 
-        block.classList.add('iw-snap');
+        // Inner scrolling track; controls stay on the outer block.
+        const track = document.createElement('div');
+        track.className = 'iw-track iw-snap';
+        slides.forEach(function (slide) { track.appendChild(slide); });
+        block.appendChild(track);
+
         block.style.setProperty('--arrow-color', block.dataset.arrowColor || '');
         block.style.setProperty('--arrow-background', block.dataset.arrowBackground || '');
         block.style.setProperty('--arrow-hover-color', block.dataset.arrowHoverColor || '');
         block.style.setProperty('--arrow-hover-background', block.dataset.arrowHoverBackground || '');
         block.style.setProperty('--dots-bottom', block.dataset.dotsBottom || '');
-        block.style.setProperty('--iw-slides', perView(settings));
+
+        const perClick = settings.slidesToScroll || 1;
+
+        function applyPerView() {
+            track.style.setProperty('--iw-slides', perView(settings));
+        }
+        applyPerView();
+
+        function slideWidth() {
+            const first = track.children[0];
+            if (!first) {
+                return track.clientWidth;
+            }
+            const gap = parseFloat(getComputedStyle(track).columnGap || '0') || 0;
+
+            return first.getBoundingClientRect().width + gap;
+        }
 
         function scrollAmount() {
-            return slideWidth(block) * (settings.slidesToScroll || 1);
+            return slideWidth() * perClick;
+        }
+
+        function maxScroll() {
+            return track.scrollWidth - track.clientWidth;
         }
 
         function go(direction) {
-            const max = block.scrollWidth - block.clientWidth;
-            const atStart = rtl ? block.scrollLeft >= -1 : block.scrollLeft <= 1;
-            const atEnd = rtl ? block.scrollLeft <= -(max - 1) : block.scrollLeft >= max - 1;
+            const max = maxScroll();
+            const atStart = rtl ? track.scrollLeft >= -1 : track.scrollLeft <= 1;
+            const atEnd = rtl ? track.scrollLeft <= -(max - 1) : track.scrollLeft >= max - 1;
             if (settings.infinite !== false) {
                 if (direction > 0 && atEnd) {
-                    block.scrollTo({ left: 0, behavior: 'smooth' });
+                    track.scrollTo({ left: 0, behavior });
 
                     return;
                 }
                 if (direction < 0 && atStart) {
-                    block.scrollTo({ left: rtl ? -max : max, behavior: 'smooth' });
+                    track.scrollTo({ left: rtl ? -max : max, behavior });
 
                     return;
                 }
             }
-            block.scrollBy({ left: direction * scrollAmount(), behavior: 'smooth' });
+            track.scrollBy({ left: direction * scrollAmount(), behavior });
         }
 
+        // One dot per reachable scroll position, not per slide.
         let dotsNav = null;
         if (settings.dots) {
-            const perClick = settings.slidesToScroll || 1;
-            const count = Math.ceil(slides.length / perClick);
+            const positions = Math.max(1, Math.floor((slides.length - perView(settings)) / perClick) + 1);
             dotsNav = document.createElement('nav');
             dotsNav.className = 'iw-dots';
-            for (let i = 0; i < count; i++) {
+            for (let i = 0; i < positions; i++) {
                 const dot = document.createElement('button');
                 dot.type = 'button';
                 dot.setAttribute('aria-label', 'Go to slide group ' + (i + 1));
                 dot.addEventListener('click', function () {
                     stopAutoplay();
-                    const target = slides[Math.min(i * perClick, slides.length - 1)];
-                    target.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+                    const target = track.children[Math.min(i * perClick, track.children.length - 1)];
+                    if (target) {
+                        target.scrollIntoView({ behavior, inline: 'start', block: 'nearest' });
+                    }
                 });
                 dotsNav.appendChild(dot);
             }
@@ -96,7 +117,7 @@
                 return;
             }
             const w = scrollAmount() || 1;
-            const raw = rtl ? -block.scrollLeft : block.scrollLeft;
+            const raw = rtl ? -track.scrollLeft : track.scrollLeft;
             const index = Math.min(dotsNav.children.length - 1, Math.max(0, Math.round(raw / w)));
             Array.from(dotsNav.children).forEach(function (dot, i) {
                 dot.classList.toggle('iw-active', i === index);
@@ -107,7 +128,7 @@
                 }
             });
         }
-        block.addEventListener('scroll', function () {
+        track.addEventListener('scroll', function () {
             requestAnimationFrame(updateDots);
         }, { passive: true });
         updateDots();
@@ -133,7 +154,7 @@
                 timer = null;
             }
         }
-        if (settings.autoplay) {
+        if (settings.autoplay && !reducedMotion) {
             timer = setInterval(function () { go(dir); }, settings.autoplaySpeed || 3000);
             block.addEventListener('pointerdown', stopAutoplay);
             block.addEventListener('touchstart', stopAutoplay, { passive: true });
@@ -142,9 +163,7 @@
         let resizeTimer;
         window.addEventListener('resize', function () {
             clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(function () {
-                block.style.setProperty('--iw-slides', perView(settings));
-            }, 150);
+            resizeTimer = setTimeout(applyPerView, 150);
         });
     }
 
