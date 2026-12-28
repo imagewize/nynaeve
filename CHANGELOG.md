@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.19.4] - 2026-12-28
+
+### Fixed
+
+- Stop loading `wp-block-library` asynchronously (`app/filters.php`). Core layouts such as columns depend on it, so the homepage hero painted stacked and then rearranged (layout shift).
+
 ## [4.19.3] - 2026-12-28
 
 ### Changed

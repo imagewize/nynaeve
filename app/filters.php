@@ -95,8 +95,9 @@ add_filter('style_loader_tag', function ($html, $handle) {
         // WooCommerce Blocks styles
         'wc-blocks-style',
         'wc-blocks-vendors-style',
-        // WordPress core block library
-        'wp-block-library',
+        // NOTE: wp-block-library is deliberately absent. Columns, buttons and other
+        // core layouts depend on it; async loading painted the homepage hero
+        // stacked and then rearranged it (CLS up to 1.7, Dec 28 2026).
         // Custom block styles (below-the-fold on homepage)
         'imagewize-feature-list-grid-style',
         'imagewize-testimonial-grid-style',
