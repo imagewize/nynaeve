@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 4.19.2
+Stable tag: 4.19.3
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.19.3 - 12/28/26 =
+* Performance: preload the webshop template fonts, load more block styles asynchronously, and replace Slick/jQuery in the carousel and testimonial grid with native scroll-snap.
 
 = 4.19.2 - 12/28/26 =
 * FIXED: Default styling for core table blocks in single post content: no vertical grid lines, thin border-light row dividers, tinted header row with semibold labels, rounded outer corners, and sideways scrolling on narrow screens.

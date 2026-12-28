@@ -4,6 +4,17 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.19.3] - 2026-12-28
+
+### Changed
+
+- `carousel` (block 1.1.0) and `testimonial-grid` (block 0.2.0) use native CSS scroll-snap with a vanilla `view.js` instead of Slick and jQuery. Saved block markup is unchanged.
+- 13 more block stylesheets load asynchronously (`app/filters.php`).
+
+### Fixed
+
+- Preload Montserrat 800/700 and JetBrains Mono 600 on `page-webshop` templates to stop the hero heading re-wrapping on font swap.
+
 ## [4.19.2] - 2026-12-28
 
 ### Fixed
