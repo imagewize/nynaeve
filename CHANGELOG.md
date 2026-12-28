@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.19.2] - 2026-12-28
+
+### Fixed
+
+- Default style for `core/table` blocks in single post content (`resources/css/app.css`, new section 5.1, scoped to `.e-content` so pages and landing-page stylesheets keep their own table styles): no vertical grid lines, thin `border-light` row dividers, tinted `tertiary` header row with semibold `main` labels, larger left-aligned cell padding, rounded outer corners, and sideways scrolling below the 34rem table minimum instead of squeezed columns. Verified at 390px/768px/1440px with no page overflow; header contrast 15.8:1. Fixes #226.
+
 ## [4.19.1] - 2026-12-27
 
 ### Technical
