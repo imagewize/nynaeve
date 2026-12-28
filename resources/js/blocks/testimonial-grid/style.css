@@ -333,11 +333,12 @@
 }
 
 .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-prev {
-  left: 0;
+  /* Stay beside the centered 80rem track (+3rem padding) on wide screens. */
+  left: max(0px, calc(50% - 43rem));
 }
 
 .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-next {
-  right: 0;
+  right: max(0px, calc(50% - 43rem));
 }
 
 .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-arrow:hover {

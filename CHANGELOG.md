@@ -9,7 +9,7 @@ All notable changes to the Nynaeve theme will be documented in this file.
 ### Changed
 
 - `carousel` (block 1.1.0) and `testimonial-grid` (block 0.2.0) use native CSS scroll-snap with a vanilla `view.js` instead of Slick and jQuery. Saved block markup is unchanged.
-- 13 more block stylesheets load asynchronously (`app/filters.php`).
+- 12 more block stylesheets load asynchronously (`app/filters.php`).
 
 ### Fixed
 
