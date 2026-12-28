@@ -614,35 +614,9 @@ add_action('init', function () {
         $block_json_path = $blocks_dir.'/'.$folder.'/block.json';
 
         if (file_exists($block_json_path)) {
-            // Special handling for blocks that use Slick Carousel
-            if ($folder === 'carousel' || $folder === 'testimonial-grid') {
-                register_block_type($block_json_path, [
-                    'render_callback' => function ($attributes, $content) {
-                        if (! is_admin()) {
-                            // Enqueue Slick Carousel CSS
-                            wp_enqueue_style(
-                                'slick-carousel',
-                                get_template_directory_uri().'/resources/vendor/slick/slick.min.css',
-                                [],
-                                '1.8.1'
-                            );
-
-                            // Enqueue Slick Carousel JS
-                            wp_enqueue_script(
-                                'slick-carousel',
-                                get_template_directory_uri().'/resources/vendor/slick/slick.min.js',
-                                ['jquery'],
-                                '1.8.1',
-                                true
-                            );
-                        }
-
-                        return $content;
-                    },
-                ]);
-            } else {
-                register_block_type($block_json_path);
-            }
+            // Plain registration for all blocks: carousel and testimonial-grid use
+            // native scroll-snap in their view.js, so no Slick/jQuery on the front end.
+            register_block_type($block_json_path);
         }
     }
 }, 10);
@@ -769,5 +743,21 @@ add_action('wp_head', function () {
     if (isset($manifest[$font_key_600]['file'])) {
         $font_url_600 = get_theme_file_uri('public/build/'.$manifest[$font_key_600]['file']);
         echo '<link rel="preload" as="font" type="font/woff2" href="'.esc_url($font_url_600).'" crossorigin="anonymous">'."\n";
+    }
+
+    // Webshop templates (webshop.css) render headings in Montserrat 800 and time
+    // pills in JetBrains Mono 600. Preload them there so the hero H1 does not
+    // re-wrap on font swap (mobile homepage CLS 1.1, PSI read Dec 28 2026).
+    if (in_array('page-webshop', get_body_class(), true)) {
+        foreach ([
+            'resources/fonts/montserrat-v29-latin-800.woff2',
+            'resources/fonts/montserrat-v29-latin-700.woff2',
+            'resources/fonts/jetbrains-mono-latin-600.woff2',
+        ] as $webshop_font_key) {
+            if (isset($manifest[$webshop_font_key]['file'])) {
+                $webshop_font_url = get_theme_file_uri('public/build/'.$manifest[$webshop_font_key]['file']);
+                echo '<link rel="preload" as="font" type="font/woff2" href="'.esc_url($webshop_font_url).'" crossorigin="anonymous">'."\n";
+            }
+        }
     }
 }, 1); // Priority 1 to run very early in <head>

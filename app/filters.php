@@ -115,6 +115,22 @@ add_filter('style_loader_tag', function ($html, $handle) {
         'imagewize-two-column-card-style',
         'imagewize-multi-column-content-style',
         'imagewize-page-heading-blue-style',
+        // Below-the-fold section blocks. The homepage renders ~12 of these as
+        // separate render-blocking files; async them to shorten the mobile
+        // request chain (PSI read Dec 28 2026). Hero blocks stay blocking.
+        'imagewize-icon-grid-style',
+        'imagewize-service-blocks-style',
+        'imagewize-service-intro-style',
+        'imagewize-expect-list-style',
+        'imagewize-case-studies-style',
+        'imagewize-contact-section-style',
+        'imagewize-blueprint-diagram-style',
+        'imagewize-related-links-style',
+        'imagewize-newsletter-signup-style',
+        'imagewize-feature-cards-style',
+        'imagewize-slide-style',
+        'imagewize-quick-summary-style',
+        'imagewize-site-analyzer-style',
         // Other
         'slick-carousel',
     ];
