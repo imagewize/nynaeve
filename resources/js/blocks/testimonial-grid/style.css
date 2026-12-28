@@ -276,3 +276,105 @@
     font-size: 22px;
   }
 }
+
+/* Front-end scroll-snap carousel (view.js adds .iw-snap to the wrapper and
+   .testimonial-grid--carousel-active to the block; neither exists in the
+   editor, so the Slick rules above stay inert there) */
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper.iw-snap {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 calc(var(--slide-spacing, 12px) / -2);
+}
+
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper.iw-snap::-webkit-scrollbar {
+  display: none;
+}
+
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper.iw-snap > * {
+  scroll-snap-align: start;
+  flex: 0 0 calc((100% - (var(--iw-slides, 1) - 1) * var(--slide-spacing, 12px)) / var(--iw-slides, 1));
+  min-width: 0;
+  height: auto;
+  display: flex;
+  margin-left: calc(var(--slide-spacing, 12px) / 2);
+  margin-right: calc(var(--slide-spacing, 12px) / 2);
+}
+
+.wp-block-imagewize-testimonial-grid .testimonial-grid__slides-wrapper.iw-snap > * > * {
+  width: 100%;
+}
+
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 64px;
+  height: 64px;
+  cursor: pointer;
+  z-index: 1;
+  border: none;
+  border-radius: 50%;
+  background: var(--arrow-background, #fff);
+  color: var(--arrow-color, #017cb6);
+  font-size: 28px;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-arrow:hover {
+  background: var(--arrow-hover-background, #fff);
+  color: var(--arrow-hover-color, #015a87);
+}
+
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-prev {
+  left: 0.5rem;
+}
+
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-next {
+  right: 0.5rem;
+}
+
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-prev::before {
+  content: "‹";
+}
+
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-next::before {
+  content: "›";
+}
+
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-dots {
+  position: absolute;
+  bottom: var(--dots-bottom, -45px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid var(--wp--preset--color--primary);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-dots button.iw-active {
+  background: var(--wp--preset--color--primary);
+}
+
+@media (max-width: 782px) {
+  .wp-block-imagewize-testimonial-grid.testimonial-grid--carousel-active .iw-arrow {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+}
