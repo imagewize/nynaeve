@@ -21,7 +21,7 @@
   column 1, groups 2 and 3 stack in column 2, group 4 fills column 3, an optional
   group 5 fills column 4. Keep the shortest group third. imagewize.com order
   (Dec 2026): Fix or take over · Webshops · Hosting & search · New site or
-  theme · AI for developers.
+  theme · AI.
 --}}
 
 @php($groups = is_array($item->children) ? $item->children : [])
