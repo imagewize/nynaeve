@@ -759,5 +759,13 @@ add_action('wp_head', function () {
                 echo '<link rel="preload" as="font" type="font/woff2" href="'.esc_url($webshop_font_url).'" crossorigin="anonymous">'."\n";
             }
         }
+    } elseif (is_singular() && preg_match('/<h1[^>]*has-montserrat-font-family[^>]*font-weight:800/', (string) get_post_field('post_content', get_queried_object_id()))) {
+        // Pages whose H1 block is set in Montserrat 800: same re-wrap on font swap
+        // (/local-ai-coding-setup/ mobile CLS 0.053, PSI read Dec 29 2026).
+        $heading_font_key = 'resources/fonts/montserrat-v29-latin-800.woff2';
+        if (isset($manifest[$heading_font_key]['file'])) {
+            $heading_font_url = get_theme_file_uri('public/build/'.$manifest[$heading_font_key]['file']);
+            echo '<link rel="preload" as="font" type="font/woff2" href="'.esc_url($heading_font_url).'" crossorigin="anonymous">'."\n";
+        }
     }
 }, 1); // Priority 1 to run very early in <head>

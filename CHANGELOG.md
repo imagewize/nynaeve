@@ -4,6 +4,12 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.20.1] - 2026-12-29
+
+### Fixed
+
+- Preload Montserrat 800 on pages whose H1 block is set in it. The heading re-wrapped when the font loaded late (mobile CLS 0.053 on `/local-ai-coding-setup/`). Throttled local test: CLS 0.035 before, 0 after; LCP unchanged.
+
 ## [4.20.0] - 2026-12-29
 
 ### Added

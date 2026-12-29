@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 4.20.0
+Stable tag: 4.20.1
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,9 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.20.1 - 12/29/26 =
+* Performance: preload Montserrat 800 on pages whose H1 block uses it, so the heading no longer re-wraps when the font loads.
 
 = 4.20.0 - 12/29/26 =
 * FEATURE: Mega menu supports a fifth group in column 4; the quote card becomes a strip below the columns. Four groups are unchanged.
