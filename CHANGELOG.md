@@ -4,6 +4,21 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+## [4.21.0] - 2026-12-29
+
+### Added
+
+- Mobile menu (`resources/views/components/mobile-menu.blade.php`, `app.css` 3.5) for screens below 1024px: service groups at the first level, one open at a time, with the same icons and descriptions as the desktop mega menu, the other links below them, and a "Get a Free Quote" button (#230). Built on `<details>`, no JavaScript.
+
+### Fixed
+
+- Dutch mobile menu (`nl-mobile-menu.blade.php`): the panel was taller than the screen and did not scroll, so the button was out of reach. The links now scroll and the button stays in view.
+- Back-to-top and the Warder cookie button no longer cover the menu button while a mobile menu is open.
+
+### Technical
+
+- Removed the checkbox accordion and the second copy of the mega menu links from `navigation.blade.php`, `menu-item.blade.php` and `mega-menu.blade.php`. These render the desktop menu only; it looks the same as before.
+
 ## [4.20.1] - 2026-12-29
 
 ### Fixed
