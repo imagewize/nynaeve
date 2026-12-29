@@ -4,6 +4,11 @@ All notable changes to the Nynaeve theme will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Mega menu icons `icon-agent`, `icon-ollama` and `icon-draft`, as SVG files in `resources/images/icons/`, inlined by `resources/views/components/mega-icon.blade.php`. The Ollama mark comes from Simple Icons (CC0).
+- Mega menu supports a fifth group in column 4. The quote card then becomes a strip below the columns; with four groups nothing changes (`mega-menu.blade.php`, `app.css`).
+
 ## [4.19.4] - 2026-12-28
 
 ### Fixed
