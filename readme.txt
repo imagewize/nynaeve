@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 4.20.1
+Stable tag: 4.21.0
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,10 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.21.0 - 12/29/26 =
+* FEATURE: New mobile menu: service groups at the first level, with icons, descriptions and a quote button. No JavaScript.
+* FIXED: Dutch mobile menu: the button was below the screen on phones and could not be reached. It now stays in view while the links scroll.
 
 = 4.20.1 - 12/29/26 =
 * Performance: preload Montserrat 800 on pages whose H1 block uses it, so the heading no longer re-wraps when the font loads.

@@ -5,17 +5,12 @@
   (CSS class `mega-menu`). All link data still lives in the WordPress menu and
   is edited in nav-menus.php — this only changes how it is displayed.
 
-  Root reuses `.submenu-list` so the existing CSS does the work for free:
-    - mobile (<lg): the parent checkbox accordion expands this panel
-    - desktop (lg+): `.group:hover > .submenu-list` reveals it + the hover bridge
+  Desktop only (lg and up); mobile-menu.blade.php renders the same children below lg.
+  Root reuses `.submenu-list`: `.group:hover > .submenu-list` reveals it, plus the
+  hover bridge.
 
-  Two renderings of the same `$item->children`:
-    - Desktop grid (`.mega-grid`, hidden on mobile): labelled columns with icons,
-      descriptions and a hardcoded CTA: a card in column 4, or a strip below
-      the columns when a fifth group fills column 4.
-    - Mobile accordion (`lg:hidden`): recurses <x-menu-item> so group headers
-      become the same collapsible rows used everywhere else — one behaviour,
-      no forked accordion logic.
+  Labelled columns with icons, descriptions and a hardcoded CTA: a card in
+  column 4, or a strip below the columns when a fifth group fills column 4.
 
   Column layout (see app.css "3.4 Mega Menu") is positional: group 1 fills
   column 1, groups 2 and 3 stack in column 2, group 4 fills column 3, an optional
@@ -27,16 +22,13 @@
 @php($groups = is_array($item->children) ? $item->children : [])
 @php($hasFifthGroup = count($groups) > 4)
 
-<ul class="submenu-list mega-menu-panel
-    grid grid-rows-[0fr] lg:block!
-    transition-[grid-template-rows] lg:transition-none duration-500 ease-in-out
-    text-sm text-white"
+<ul class="submenu-list mega-menu-panel text-sm text-white"
     role="menu"
     aria-label="{{ $item->label }} submenu">
-    <div class="overflow-hidden lg:overflow-visible">
+    <div>
 
         {{-- ===== Desktop grid panel ===== --}}
-        <div class="mega-inner hidden lg:block">
+        <div class="mega-inner">
             <div class="mega-grid">
                 @foreach ($groups as $group)
                     <div class="mega-group">
@@ -83,13 +75,6 @@
                     <a href="{{ home_url('/contact/') }}" class="btn btn-primary">Get a Free Quote</a>
                 </div>
             @endif
-        </div>
-
-        {{-- ===== Mobile accordion (reuses the standard nested menu) ===== --}}
-        <div class="lg:hidden">
-            @foreach ($groups as $group)
-                <x-menu-item :item="$group" :level="1" />
-            @endforeach
         </div>
 
     </div>
