@@ -3,7 +3,7 @@ Contributors: jasperfrumau
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 4.19.4
+Stable tag: 4.20.0
 License: MIT License
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,10 @@ wp search-replace 'wp-block-imagewize-cta-woocommerce' 'wp-block-imagewize-cta i
 Export the database first and verify each dry-run count before dropping --dry-run.
 
 == Changelog ==
+
+= 4.20.0 - 12/29/26 =
+* FEATURE: Mega menu supports a fifth group in column 4; the quote card becomes a strip below the columns. Four groups are unchanged.
+* FEATURE: Mega menu icons icon-agent, icon-ollama and icon-draft, as SVG files.
 
 = 4.19.4 - 12/28/26 =
 * Performance: load the WordPress block library CSS normally to stop the layout shifting on first paint.

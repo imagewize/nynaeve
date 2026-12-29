@@ -42,4 +42,10 @@
     @case('icon-server')
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h.01M6 10h.01"/><rect x="2" y="4" width="20" height="8" rx="2"/><path d="M6 16h12a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2z"/></svg>
         @break
+    @case('icon-agent')
+    @case('icon-ollama')
+    @case('icon-draft')
+        {{-- SVG files in resources/images/icons/, inlined so currentColor works. --}}
+        {!! Illuminate\Support\Facades\Vite::content("resources/images/icons/{$icon}.svg") !!}
+        @break
 @endswitch
